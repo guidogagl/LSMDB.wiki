@@ -9,11 +9,7 @@
 
 # Software Architecture
 
-
-
 ## Database Modeling
-
-## Class Modeling
 Lo schema ER in figura mostra la struttura relazionare del database implementato dal Mysql server dell'applicazione
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/ER.png)
 
@@ -57,6 +53,8 @@ In seguito sono riportate quattro tabelle con la spiegazione nel dettaglio dei l
 - **stake** - somma di denaro che si richiede per finanziare il progetto oggetto del messaggio.
 - **data** - data di invio del messaggio.
 
+
+## Class Modeling
 
 # Implementation
 
