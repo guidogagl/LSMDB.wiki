@@ -24,7 +24,12 @@ the description and the stake insered until then, and also it can update the sta
 
 **6)View Messages** The chief agency will see, in a table, all the requests made to it. If it's interested, by clicking a row, it will automatically receive the additional information of the description, and also it can accept or decline
  the request.
- Software Architecture
+
+At the opening, the application shows the interface rapresented in the figure below.
+
+![archetture diagram](https://github.com/guidogagl/LSMDB/blob/master/img/StartingInterface.PNG)
+
+# Software Architecture
 
 ## Database Modeling
 Lo schema ER in figura mostra la struttura relazionare del database implementato dal Mysql server dell'applicazione
