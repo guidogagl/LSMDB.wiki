@@ -26,7 +26,7 @@ In seguito sono riportate quattro tabelle con la spiegazione nel dettaglio dei l
 
 ### Azienda
 - **nomeAzienda** - chiave primaria, si suppone che ogni azienda abbia un nome diverso.
-- **urlLogo** - rappresenta il riferimento ( relativo o assoluto ) al logo dell'a-zione che viene visualizzato nell'applicazione.
+- **urlLogo** - rappresenta il riferimento ( relativo o assoluto ) al logo dell'azienda che viene visualizzato nell'applicazione.
 - **urlSito** - rappresenta il riferimento al sito web dell'azienda.
 - **indirizzo** 
 - **cap**
@@ -64,11 +64,13 @@ In seguito sono riportate quattro tabelle con la spiegazione nel dettaglio dei l
 ### Back End
 Le classi sono state strutturate usando il linguaggio Java 
 
-![archetture diagram](https://github.com/guidogagl/LSMDB/blob/master/img/class_diagram1.png)
+![archetture diagram](https://github.com/guidogagl/LSMDB/blob/master/img/backend_diagram.png)
 
-Il meccanismo software è stato implementato così per nascondere del tutto a DepositoDati qualsiasi informazione relativa al database e nascondergli il back-end che è lasciato così unicamente a Connect.
+Il meccanismo software è stato implementato così per nascondere del tutto a DepositoDati qualsiasi informazione relativa alla connessione al database che è lasciata così unicamente a Connect.
 
-Nello specifico DepositoDati fornisce una serie di metodi application-dependent per interrogare il database e restituire al front-end le informazioni di cui ha bisogno.
+Nello specifico DepositoDati fornisce una serie di metodi application-dependent per interrogare il database e restituire al front-end le informazioni di cui ha bisogno. In questo modo virtualizza il database specifico che supporta l'applicazione.
+
+Connect invece virtualizza un database generico e fornisce metodi per connettersi in maniera sicura al database, chiudere la connessione ed effettuare una query passandole semplicemente il codice sql.
 
 Il metodo classico con il quale DepositoDati interroga il database consiste nello scrivere la query desiderata dall'utente, costruire un'istanza di Connect, chiamare un metodo di Connect e chiudere la connessione:
 
