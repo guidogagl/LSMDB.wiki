@@ -145,6 +145,8 @@ Le classi sono state strutturate usando il linguaggio Java
 ![archetture diagram](https://github.com/guidogagl/LSMDB/blob/master/img/class_diagram1.png)
 
 **Connect**
+
+
 Attributi privati
 - **username : String = root** 
 - **password : String = root**
