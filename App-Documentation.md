@@ -1,7 +1,15 @@
 # Overview
 
 ## Requirements
+### Functional Requirements
 
-## Use Case
+### Not-Functional Requirements
+
+# Use Case
+
+# Software Architecture
+
+# Implementation
+
 
 
