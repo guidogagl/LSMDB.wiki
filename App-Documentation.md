@@ -165,6 +165,8 @@ Metodi pubblici
 
 
 **DepositoDati**
+
+
 Attributi privati
 - **conn : Connect = null**
 
