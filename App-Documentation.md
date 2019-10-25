@@ -1,8 +1,9 @@
 # Overview
 
-## Requirements
 
 My Fundraicing is an application that allows the creation of a network of companies, to allow them to participate in a fundraising program for co-financed projects. A company that wants to join the network can register by filling out a forum where they are asked for their private information such as company name, password, address, cap, url of their site and url of the proptio logo. When the application is launched, the user is shown the list of projects in the network within the NetworkProjects table. After logging in the user can see, within the table NetworkProjects, a list containing the projects funded and those not yet funded. In this way the user can decide to modify his own funding or to insert a new one for a project that has never been funded. The user also has the possibility to insert a new project into the network, using the fields below the table NetworkProjects. The application also allows the user to view the list of messages received from other companies, containing requests for funding for specific projects. The user can decide to refuse a received request or to accept it, financing the project specified in the message with the required stake. The user can decide to refuse a received request or to accept it, financing the project specified in the message with the required stake.
+
+## Requirements
 
 
 ### Functional Requirements
