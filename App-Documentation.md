@@ -14,9 +14,30 @@ The application also allows the user to view the list of messages received from 
 ## Requirements
 
 
-### Functional Requirements
+### Requirements(i)
 
-### Not-Functional Requirements
+The system has to performs, every 5 seconds, the following operations:
+
+**(i)** Real-time fetching of the projects insered in the network by all the agencies and consequential update of the personal project table
+
+**(ii)** Real-time fetching of the requests received by the agency that logged in and their insertion in the message table
+
+**(iii)** Real-time fetching of new agency subscribed in the network 
+
+
+### Requirements(ii)
+
+The system has to allow the users to carry out basic functions such as:
+
+**(i)** to login
+
+**(ii)** to read or insert projects, request messages or companies
+
+**(iii)** to accept or refuse request messages
+
+**(iiii)** to update,delete a stake or delete a project
+
+The fundracing application has to manage several projects, with relative informations, insered by a network of agencies
 
 # Use Case
 ![archetture diagram](https://github.com/guidogagl/LSMDB/blob/master/img/usecase.png)
