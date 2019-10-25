@@ -3,13 +3,13 @@
 
 My Fundraicing is an application that allows the users to connect to a network of companies, allowing them to participate in a fundraising program for co-financed projects. 
 
-A company that wants to join the network can register itself by pressing a register button and then filling the registration forms where they are asked for their private information such as company name, password, address, cap, url of their site and url of the proptio logo.
+A company that wants to join the network can register itself by pressing a register button and then filling in the registration forms where they are asked for their private informations such as company name, password, address, cap, url of their site and url of the proptio logo.
 
-When the application is launched, the user is shown the list of projects in the network within the NetworkProjects table. After logging in the user can see, within the table NetworkProjects, a list containing the projects funded and those not yet funded. In this way the user can decide to modify his own funding or to insert a new one for a project that has never been funded by it0.
+When the application is launched, the list of the projects in the network is shown to the user inside the NetworkProjects table. After logging in the user can see, in the table NetworkProjects, a list containing the projects funded and those not yet funded(non è una ripetizione?). The user can so decide to modify his own funding or to insert a new one for a project that has never been funded by it.
 
-The user also has the possibility to insert a new project into the network, using the fields below the table NetworkProjects. 
+The user also has the possibility to insert a new project into the network, using the fields below the table NetworkProjects(ripetizione con sopra). 
 
-The application also allows the user to view the list of messages received from other companies, containing requests for funding for specific projects. The user can decide to refuse a received request or to accept it, financing the project specified in the message with the required stake. The user can decide to refuse a received request or to accept it, financing the project specified in the message with the required stake.
+The application also allows the user to view the list of messages received from other companies, containing requests of funding for specific projects. The user can then decide to  accept or refuse a received request, financing the project with the required stake. The user can decide to refuse a received request or to accept it, financing the project specified in the message with the required stake(altra ripetizione,no?).
 
 ## Requirements
 
