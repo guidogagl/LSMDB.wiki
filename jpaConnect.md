@@ -44,3 +44,16 @@ MessaggioEntity me = fm.createMessage( val.get(3), Integer.parseInt(val.get(4)),
 # FundracingManager
 
 Class _FundracingManager_, responsability-wise, represents an intermediary between _DepositoDati_, which is more intertwined with the frontend application side, and _FundracingEntityManager_, which deals directly with the various entities of _jpaEntity_ package.
+It has a set of private parametric methods which allow CRUD operations (insert, delete, update and read) by passying to its reference of class _FundracingEntityManager_ to concretely carry out those functionalities by handling entities belonging to the jpaEntities package. This is made possible by the means of an EntityManagerFactory which gets initialised inside the public constructor of the class, by invocking a dedicated private method:
+```
+factory = Persistence.createEntityManagerFactory("esercizio1");
+```
+Before each CRUD function, the reference to class FundracingEntityManager will be initialized by passing to its contructor the _factory_ attribute: 
+```
+fem = new FundracingEntityManager(factory);
+        if(fem == null){
+            System.out.print("Impossibile costruire connessione con il database");
+            return null;
+        }
+```
+As an example, here is reported the mechanism in the case of the 
