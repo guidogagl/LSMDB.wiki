@@ -486,41 +486,6 @@ The main aim of class RegistrationForm is to provide the user with a mechanism t
 - The ZIP code, as for the specifi constraints given to attribute _cap_ in the scheme of table _Agenzia_, must be a numeric sequence.
 - All fields must be filled before submitting the form.
 
-Class _RegistrationForm_ extends class _JFrame_ from _javax.swing_ package.
-
-
-Package-visibility attributes:
-
-
--**nameAgency:Label**
--**address:JLabel**
--**ZIP:JLabel**
--**password:JPasswordField**
--**confirm_password:JPasswordField**
--**name_field:JTextField**
--**address_field:JTextField**
--**ZIP_field:JTextField**
--**url:JTextField**
--**insertUrl:JLabel**
--**urlLogo:JLabel**
--**urlLogo_field:JTextField()**
-
-Private attributes
-
-
--**submit:JButton**
--**discard:JButton**
--**deposito:DepositoDati**
-
-Public attribute
-
-
--**interfaccia:Interface**
-
-Public methods
-
-- **subimit(void):JButton
-- **discard(void):JButton**
 
 
 ### Back End
@@ -652,46 +617,50 @@ Metodi pubblici
 - deleteMyStake(int, String): void
 - updateStake(int, String, int): void
 
-The main aim of class RegistrationForm is to provide the user with a mechanism to insert all the information concerning its agency, in order to joint the foundraising scheme. Checks are performed on all the inserted data before allowing the insert, that is:
-
-
-- The agency musn't already be enrolled with the same business name in the network.
-- The entered information regarding the password, in fields _password_ and _confirm password_ of the form, must coincide. In return, the class will provide the user with a mechanism to insert the password without showing the single characters;
-- The ZIP code, as for the specifi constraints given to attribute _cap_ in the scheme of table _Agenzia_, must be a numeric sequence.
-- All fields must be filled before submitting the form.
 
 
 
 
 # RegistrationForm
-![Class RegistrationForm](https://github.com/guidogagl/LSMDB/blob/Amaryllis/Untitled%20Diagram.jpg)
-
-Attributi privati 
 
 
-- **nameAgency:JLabel**
-- **address:JLabel**
-- **ZIP: JLabel**
-- **insertPassword:JLabel**
-- **urlLogo:JLabel**
-- **insertUrl:JLabel**
-- **url:JTextField**
-- **name_field:JTextField**
-- **address_field:JTextField**
-- **ZIP_field:JTextField**
-- **url:JTextField**
-- **urlLogo_field:JTextField**
-- **password:JPasswordField**
-- **confirm_password: JPasswordField**
-- **submit: JButton**
-- **discard: JButton**
-- **interface:Interface**
-- **deposito:DepositoDati**
+Class _RegistrationForm_ extends class _JFrame_ from _javax.swing_ package.
 
-Metodi pubblici
 
+Package-visibility attributes:
+
+
+-**nameAgency:Label**
+-**address:JLabel**
+-**ZIP:JLabel**
+-**password:JPasswordField**
+-**confirm_password:JPasswordField**
+-**name_field:JTextField**
+-**address_field:JTextField**
+-**ZIP_field:JTextField**
+-**url:JTextField**
+-**insertUrl:JLabel**
+-**urlLogo:JLabel**
+-**urlLogo_field:JTextField()**
+
+Private attributes
+
+
+-**submit:JButton**
+-**discard:JButton**
+-**deposito:DepositoDati**
+
+Public attribute
+
+
+-**interfaccia:Interface**
+
+Public methods
+
+- **subimit(void):JButton
+- **discard(void):JButton**
 -  **public RegistrationForm()** - the constructors sets the events associated with the _submit_ and _discard_ buttons and delegates the setting of its view to its instance of class _Interface_. 
-- **getaddress(void):JLabel**
+
 
 # Interface
 
