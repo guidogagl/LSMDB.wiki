@@ -564,9 +564,7 @@ Nel caso in cui si voglia effettuare una chiamata con statement di tipo Prepared
 
 # Implementation
 
-## Database Implementation (JPA)
-
-# jpaConnect
+## Database Implementation (JPA)## jpaConnect
 JpaConnect is a package containing three classes (_DepositoDati_, _FundracingManager_, _FundracingEntityManager_) which act as intermediaries between package _application_ and package _jpaEntities_.
 Class _DepositoDati_ operates closest to the front-end layer and shields from class Fundracing the other two classes, as _Fundracing_ will only use instances of _FundracingManager_ (and through a deference mechanism, of _FundracingEntityManager_) through _DepositoDati_. On the other hand, _DepositoDati_ relies on a reference to _FundracingManager_, a private attribute of its, to interact with FundracingEntityManager, which operates closest to jpaEntities and thus the bottom part of the backend layer.
 
@@ -625,6 +623,16 @@ fem = new FundracingEntityManager(factory);
         }
 ```
 The parametrisation <T> allows the decuplication between the core operations, which remain the same regardless of the actual Entity employed (Azienda, Progetto, Messaggio or Finanziamento) and the use of FundracingManager's public crud methods, which have different name and signature depending on the DepositoDatis's method they are invocked in.
+Let us analyse as an example the case of _agency deletion_.
+The public method will receive as parameter the name of the agency to be deleted and shall invoke method delete, 
+```
+        AziendaEntity ret = fem.delete(AziendaEntity.class, nomeAzienda);
+```
+whose parametrized corrispondent requires the specification of a class and of a String, both of parametrized type T.
+```
+private <T> T delete(Class<T> classTable, int id){
+```
+
 ## Class Implementation 
 
 ### Backend
