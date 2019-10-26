@@ -163,6 +163,8 @@ the description and the stake insered until then, and also it can update the sta
 
 # Software Architecture
 
+MyFoundracing is a distributed application based on a centralized server. The application was developed using the Java programming language, and uses a relational database. The relational database was created using SQL language and it is managed through MySQL 8.0.17.
+
 ## Database Modeling
 Lo schema ER in figura mostra la struttura relazionare del database implementato dal Mysql server dell'applicazione
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/ER.png)
