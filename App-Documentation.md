@@ -421,9 +421,9 @@ public class Interface {
 ```
 
 
-**4) GestoreMessaggi**
+**4) Gestore**
 
-The class GestoreMessaggi has the purpose of creating a "scheduler" that will update the messages'table every 5 seconds
+The class Gestore has the purpose of creating a "scheduler" that will update the messages table,projects table and agencies box, every 5 seconds
 
 Private attributes:
 
