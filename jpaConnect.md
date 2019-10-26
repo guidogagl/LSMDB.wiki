@@ -87,3 +87,5 @@ A method is also presented for checking whether the update or delete operation w
       System.out.print("DELETE OR UPDATE FAILED \n");
 return res;
 ```
+
+# FundracingEntitiesManager
