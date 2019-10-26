@@ -1,5 +1,5 @@
 ## jpaConnect
-JpaConnect is a package containing three classes (_DepositoDati_, _FundracingManager_, FundracingEntityManager_) which act as intermediaries between package _application_ and package _jpaEntities_.
+JpaConnect is a package containing three classes (_DepositoDati_, _FundracingManager_, _FundracingEntityManager_) which act as intermediaries between package _application_ and package _jpaEntities_.
 Class _DepositoDati_ operates closest to the front-end layer and shields from class Fundracing the other two classes, as _Fundracing_ will only use instances of _FundracingManager_ (and through a deference mechanism, of _FundracingEntityManager_) through _DepositoDati_. On the other hand, _DepositoDati_ relies on a reference to _FundracingManager_, a private attribute of its, to interact with FundracingEntityManager, which operates closest to jpaEntities and thus the bottom part of the backend layer.
 
 ![jpaConnect Class Scheme](https://github.com/guidogagl/LSMDB/blob/master/img/jpaConnect.png)
@@ -16,8 +16,24 @@ fm = new FundracingManager();
 ```
 Through this reference, it can:
 
--	retrieve information from the Entity Progetto in the database and expose it to _Fundracing_, which will then expose them in the Project Table. As discussed in the documentation of the application package, the information shown in the table changes with respect to wheter the user has logged in as an authenticated company or not.
-- insert a new progect, by fetching the agency responsible through it (represented in the database as a Azienda Entity) and exploiting the dedicated method of class _Fundracing Manager_:
+-	retrieve information from the Entity Progetto Table in the database and expose it to _Fundracing_, which will then expose them in the Project Table. As discussed in the documentation of the application package, the information shown in the table changes with respect to wheter the user has logged in as an authenticated company or not.
+- insert a new project, by fetching the agency responsible through it (represented in the database as a Azienda Entity) and exploiting the dedicated method of class _Fundracing Manager_:
 ```
         fm.createProject(val.get(0), Integer.parseInt(val.get(1)), val.get(2), ae );
 ```
+- delete an existing project which the requesting agency owns: 
+```
+        fm.deleteProject(projectId);
+```
+- update the stake given to the project. An update will trigger also the update of the overall current funding to the project itself.
+
+- insert a new agency. This happens after receiving a _submit_ trigger from class _RegistrationForm_ of package _application_.
+- check if an agency is already in the network, by overriding a method which is also employed for the login mechanism, but with a different signature.
+
+- insert a message to another agency in the network, submitting a funding request; the _date_ in which message was sent:
+```
+java.util.Date utilDate = new java.util.Date();
+java.sql.Date date = new java.sql.Date(utilDate.getTime());
+MessaggioEntity me = fm.createMessage( val.get(3), Integer.parseInt(val.get(4)), date, aeMitt, aeDest, pe );
+```
+- delete a message;
