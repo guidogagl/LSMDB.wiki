@@ -120,7 +120,7 @@ By selecting the row of the table 'MessagesReceived' and pressing the button 'Ac
 
 
 
-!["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/AfterAccept.PNG)
+!["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/AfterAccepting.PNG)
 *Fig. 12: The picture represents how the interface will appear after accepting a received message*
 
 
