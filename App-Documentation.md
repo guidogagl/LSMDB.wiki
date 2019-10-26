@@ -566,6 +566,65 @@ Nel caso in cui si voglia effettuare una chiamata con statement di tipo Prepared
 
 ## Database Implementation (JPA)
 
+# jpaConnect
+JpaConnect is a package containing three classes (_DepositoDati_, _FundracingManager_, _FundracingEntityManager_) which act as intermediaries between package _application_ and package _jpaEntities_.
+Class _DepositoDati_ operates closest to the front-end layer and shields from class Fundracing the other two classes, as _Fundracing_ will only use instances of _FundracingManager_ (and through a deference mechanism, of _FundracingEntityManager_) through _DepositoDati_. On the other hand, _DepositoDati_ relies on a reference to _FundracingManager_, a private attribute of its, to interact with FundracingEntityManager, which operates closest to jpaEntities and thus the bottom part of the backend layer.
+
+![jpaConnect Class Scheme](https://github.com/guidogagl/LSMDB/blob/master/img/jpaConnect-1.png)
+# DepositoDati
+
+Class DepositoDati inherits some characteristics from the Task0 implementation of the same class, which for further reference can be found in the _SQLConnect_ package. Unlike what happened before, now the reference of _DepositoDati_ used by _Fundracing_ will create first thing a reference to _FundracingManager_ that works as an handler:
+```
+fm = new FundracingManager();
+        if( !fm.isSetup() ){
+            System.out.print("Impossibile creare il manager del database \n");
+            return null;
+        }
+
+```
+Through this reference, it can:
+
+-	retrieve information from the Entity Progetto Table in the database and expose it to _Fundracing_, which will then expose them in the Project Table. As discussed in the documentation of the application package, the information shown in the table changes with respect to wheter the user has logged in as an authenticated company or not.
+- insert a new project, by fetching the agency responsible through it (represented in the database as a Azienda Entity) and exploiting the dedicated method of class _Fundracing Manager_:
+```
+        fm.createProject(val.get(0), Integer.parseInt(val.get(1)), val.get(2), ae );
+```
+- delete an existing project which the requesting agency owns: 
+```
+        fm.deleteProject(projectId);
+```
+- update the stake given to the project. An update will trigger also the update of the overall current funding to the project itself.
+
+- insert a new agency. This happens after receiving a _submit_ trigger from class _RegistrationForm_ of package _application_.
+- check if an agency is already in the network, by overriding a method which is also employed for the login mechanism, but with a different signature.
+
+- insert a message to another agency in the network, submitting a funding request; the _date_ in which message was sent:
+```
+java.util.Date utilDate = new java.util.Date();
+java.sql.Date date = new java.sql.Date(utilDate.getTime());
+MessaggioEntity me = fm.createMessage( val.get(3), Integer.parseInt(val.get(4)), date, aeMitt, aeDest, pe );
+```
+- delete a message;
+
+- handle the stakes given to the various projects by the agency;
+- handle each project's information which will be shown in the visible interface beneath the Project Table.
+
+# FundracingManager
+
+Class _FundracingManager_, responsability-wise, represents an intermediary between _DepositoDati_, which is more intertwined with the frontend application side, and _FundracingEntityManager_, which deals directly with the various entities of _jpaEntity_ package.
+It has a set of private parametric methods which allow CRUD operations (insert, delete, update and read) by passying to its reference of class _FundracingEntityManager_ to concretely carry out those functionalities by handling entities belonging to the jpaEntities package. This is made possible by the means of an EntityManagerFactory which gets initialised inside the public constructor of the class, by invocking a dedicated private method:
+```
+factory = Persistence.createEntityManagerFactory("esercizio1");
+```
+Before each CRUD function, the reference to class FundracingEntityManager will be initialized by passing to its contructor the _factory_ attribute: 
+```
+fem = new FundracingEntityManager(factory);
+        if(fem == null){
+            System.out.print("Impossibile costruire connessione con il database");
+            return null;
+        }
+```
+The parametrisation <T> allows the decuplication between the core operations, which remain the same regardless of the actual Entity employed (Azienda, Progetto, Messaggio or Finanziamento) and the use of FundracingManager's public crud methods, which have different name and signature depending on the DepositoDatis's method they are invocked in.
 ## Class Implementation 
 
 ### Backend
