@@ -618,9 +618,9 @@ factory = Persistence.createEntityManagerFactory("esercizio1");
 Before each CRUD function, the reference to class FundracingEntityManager will be initialized by passing to its contructor the _factory_ attribute: 
 ```
 fem = new FundracingEntityManager(factory);
-        if(fem == null){
-            System.out.print("Impossibile costruire connessione con il database");
-            return null;
+if(fem == null){
+     System.out.print("Impossibile costruire connessione con il database");
+     return null;
         }
 ```
 The parametrisation <T> allows the decuplication between the core operations, which remain the same regardless of the actual Entity employed (Azienda, Progetto, Messaggio or Finanziamento) and the use of FundracingManager's public crud methods, which have different name and signature depending on the DepositoDatis's method they are invocked in.
@@ -638,13 +638,17 @@ It is presented one method that delegates to an instance of FundracingEntityMana
 ```
 List<T> res = fem.query( tableClass, sql);
 ```
-It is also made possible to return an entity instance (that is a table) of type T containing only those rows which satisfy the accluded SQL query. 
+It is also made possible to return an element of type T, e.g. a table containing only those rows which satisfy the accluded SQL query. 
 ```
 T res = fem.singleResultQuery( tableClass, sql );
 ```
-In the unparametrized methods, specified for each kind of entity involved, it will appear as such (here as an example we consider a fragment from the method updating the stakes of a given project used in DepositoDati).
+In the unparametrized methods, specified for each kind of actual type (long or entity) involved, it will appear as such (here as an example we consider a fragment from the method updating the stakes of a given project used in DepositoDati).
 ```
 FinanziamentoEntity finanziamento = fm.singleReturnQuery(FinanziamentoEntity.class, "SELECT f FROM FinanziamentoEntity f WHERE f.progetto =" + idProgetto + "AND f.azienda = '" + agencyName + "'");
+```
+T is necessarely an entity, as shown in the method of class _DepositoDati_ which return the current funsing of the project:
+```
+Long stake = fm.singleReturnQuery(Long.class, sql);
 ```
 A method is also presented for checking whether the update or delete operation was successful, by exploiting the number of rows affected by the attempt to execute the query on the table of type Class<T>:
 ```
