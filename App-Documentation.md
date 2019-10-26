@@ -577,7 +577,7 @@ Class _DepositoDati_ operates closest to the front-end layer and shields from cl
 
 ![jpaConnect Class Scheme](https://github.com/guidogagl/LSMDB/blob/master/img/jpaConnect-1.png)
 # DepositoDati
-
+![deposito dati scheme](https://github.com/guidogagl/LSMDB/blob/master/DepositoDati(1).png)
 Class DepositoDati inherits some characteristics from the Task0 implementation of the same class, which for further reference can be found in the _SQLConnect_ package. Unlike what happened before, now the reference of _DepositoDati_ used by _Fundracing_ will create first thing a reference to _FundracingManager_ that works as an handler:
 ```
 fm = new FundracingManager();
