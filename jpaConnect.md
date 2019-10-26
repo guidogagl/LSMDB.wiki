@@ -57,3 +57,17 @@ fem = new FundracingEntityManager(factory);
         }
 ```
 The parametrisation <T> allows the decuplication between the core operations, which remain the same regardless of the actual Entity employed (Azienda, Progetto, Messaggio or Finanziamento) and the use of FundracingManager's public crud methods, which have different name and signature depending on the DepositoDatis's method they are invocked in.
+Let us analyse as an example the case of _agency deletion_.
+The public method will receive as parameter the name of the agency to be deleted and shall invoke method delete, 
+```
+        AziendaEntity ret = fem.delete(AziendaEntity.class, nomeAzienda);
+
+```
+whose parametrized corrispondent requires the specification of a class and of a String, both of parametrized type T.
+```
+private <T> T delete(Class<T> classTable, int id){
+```
+Class FundracingManager also exposes three query methods:
+- **queryExecuteQuery(String): int**
+- **query(Class<T>, String): List<T>**
+- **singleResultQuery(Class<T>, String): T**
