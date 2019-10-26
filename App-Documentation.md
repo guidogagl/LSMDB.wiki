@@ -7,7 +7,7 @@ A company that wants to join the network can register itself by pressing the reg
 
 When the application is launched, the list of the projects in the network is shown to the user inside the NetworkProjects table. 
 After the user has logged in, the table also shows the funding it has made for the various projects.
-The user can then decide to modify one of its financing, increasing or decreasing his stake, and to finance a new project.
+The user can then decide to modify one of its financing, by increasing or decreasing the stake, or to finance a new project.
 
 The user also has the possibility to insert a new project into the network, using the fields below the NetworkProjects table. 
 
