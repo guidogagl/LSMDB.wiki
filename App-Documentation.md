@@ -120,6 +120,8 @@ In seguito sono riportate quattro tabelle con la spiegazione nel dettaglio dei l
 
 ### Class Diagram
 
+![Class diagram](https://github.com/guidogagl/LSMDB/blob/master/img/classDiagram.png)
+
 ### Front End
 
 The classes have been implemented using the Java programming language.
@@ -143,16 +145,191 @@ Group root = new Group(tf_companyName,tf_password, login, table_title, table, de
         stage.show();
 ```
 
-**1)TableProjects**
+**2)TableProjects**
 
 This class builds the table of the application that will show all the projects entered by the various companies in the network.
 It is a typical Java construct that has both a constructor in which all columns are initialized, as shown in the portion of code below,
 
+
+```
+setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+    	
+    	TableColumn ID_Project = new TableColumn("ID_Project"); 
+    	ID_Project.setCellValueFactory(new PropertyValueFactory<>("id_project")); 
+    	ID_Project.setStyle("-fx-alignment: CENTER;");
+    	
+    	TableColumn name_project = new TableColumn("name_project"); 
+    	name_project.setCellValueFactory(new PropertyValueFactory<>("nome")); 
+    	name_project.setStyle("-fx-alignment: CENTER;");
+    	
+    	TableColumn progress = new TableColumn("progress"); 
+    	progress.setCellValueFactory(new PropertyValueFactory<>("progress")); 
+    	progress.setStyle("-fx-alignment: CENTER;");
+    	
+    	TableColumn total_budget = new TableColumn("total_budget"); 
+    	total_budget.setCellValueFactory(new PropertyValueFactory<>("budget"));
+    	total_budget.setStyle("-fx-alignment: CENTER;");
+    	
+    	TableColumn stake = new TableColumn("stake"); 
+    	stake.setCellValueFactory(new PropertyValueFactory<>("stake"));
+    	stake.setStyle("-fx-alignment: CENTER;");
+    	
+    	TableColumn name_owner = new TableColumn("name_owner"); 
+    	name_owner.setCellValueFactory(new PropertyValueFactory<>("azienda"));
+    	name_owner.setStyle("-fx-alignment: CENTER;");
+    	
+    	
+    	projectsList = FXCollections.observableArrayList();
+    	setItems(projectsList);
+        getColumns().addAll(ID_Project, name_project, progress, total_budget, stake, name_owner);
+
+```
+
+and a function that allows you to update the content visible within the table itself.
+
+```
+public void updateProjects(List<RowTableProjects> projects) {
+    	projectsList.clear();
+    	projectsList.addAll(projects);
+    	
+    }
+```
+
+**3)TableMessage**
+
+Specular of TableProject but for messages, it is the table of the application that will show all the requests for financing received from the company that has logged in.
+It also has a constructor in which all the columns are initialized
+
+
+```
+setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+		
+		TableColumn Id_Project = new TableColumn("ID Project"); 
+		Id_Project.setCellValueFactory(new PropertyValueFactory<>("id_project")); 
+		Id_Project.setStyle("-fx-alignment: CENTER;");
+		
+    	TableColumn Id_Message = new TableColumn("ID Message"); 
+    	Id_Message.setCellValueFactory(new PropertyValueFactory<>("id")); 
+    	Id_Message.setStyle("-fx-alignment: CENTER;");
+    	Id_Message.setVisible(false);
+		
+		TableColumn Mittente = new TableColumn("Azienda Mittente"); 
+    	Mittente.setCellValueFactory(new PropertyValueFactory<>("mittente")); 
+    	Mittente.setStyle("-fx-alignment: CENTER;");
+    	
+    	TableColumn Data = new TableColumn("Data"); 
+    	Data.setCellValueFactory(new PropertyValueFactory<>("data")); 
+    	Data.setStyle("-fx-alignment: CENTER;");
+    	
+    	TableColumn Messaggio = new TableColumn("Messaggio"); 
+    	Messaggio.setCellValueFactory(new PropertyValueFactory<>("messaggio")); 
+    	Messaggio.setStyle("-fx-alignment: CENTER;");
+    	
+    	TableColumn Stake = new TableColumn("Stake"); 
+    	Stake.setCellValueFactory(new PropertyValueFactory<>("stake")); 
+    	Stake.setStyle("-fx-alignment: CENTER;");
+    	
+    	messagesList = FXCollections.observableArrayList();
+    	setItems(messagesList);
+        getColumns().addAll(Id_Message, Id_Project, Mittente, Data, Messaggio, Stake);
+
+```
+
+and a function that updates the contents of the table
+
+
+```
+
+public void updateMessages(List<RowTableMessage> messages) {
+		messagesList.clear();
+		messagesList.addAll(messages);
+    	
+    }
+```
+
+### Middle Layer
+
+The classes have been implemented using the Java programming language.
+The 'Middle Layer' includes all those classes that provide support for front end classes, but without interacting directly with the user.
+These are the classes that interface directly with the backend.
+
+Specifically, the classes of Middle Layer are:
+
+**1) RowTableProject**
+
+This is a typical Java construct recalcitrant the structure of the columns of the table of projects. The private fields represent the content of the various columns of the TableProgects table
+
+```
+	private final SimpleIntegerProperty id_project;
+	private final SimpleStringProperty nome;
+	private SimpleStringProperty progress;
+	private final SimpleIntegerProperty budget;
+	private SimpleIntegerProperty stake;
+	private final SimpleStringProperty azienda;
+```
+
+In addition to the constructor, in which these private fields are initialized, there are also get methods necessary for filling the table
+
+
+```
+	public Integer getId_project() {return id_project.get();}
+	public String getNome() {return nome.get();}
+	public String getProgress() {return progress.get();}
+	public Integer getBudget() {return budget.get();}
+	public Integer getStake() {return stake.get();}
+	public String getAzienda() {return azienda.get();}
 ```
 
 
+**2)RowTableMessages**
 
-### Middle Layer
+This is the symmetrical class of RowTableProject but for messages. Even this class has a constructor in which are initialized all the private fields, each related to a column of the TableMessage table.
+
+```
+        private SimpleIntegerProperty id; 
+	private SimpleIntegerProperty id_project;
+	private SimpleStringProperty data;
+	private SimpleStringProperty mittente;
+	private SimpleStringProperty destinatario;
+	private SimpleStringProperty messaggio;
+	private SimpleIntegerProperty stake;
+```
+
+and the get methods used to fill the table
+
+
+```
+	public int getId() {return id.get();}
+	public int getId_project() {return id_project.get();}
+	public String getData() {return data.get();}
+	public String getMittente() {return mittente.get();}
+	public String getDestinatario() {return destinatario.get();}
+	public String getMessaggio() {return messaggio.get();}
+	public int getStake() {return stake.get();}
+```
+
+
+**3) Interface**
+
+The Interface class takes care of the entire graphic component of the interface. It has a constructor that takes in input all the fields created in the class Fundracing and positions them inside the scene, setting also possible dimensions and specific characteristics.
+
+
+```
+public class Interface {
+
+	Interface(Button login, TextField tf_companyName, Label table_title, TableProjects table, 
+			TextArea description, TextField name_project, TextField total_budget, Button insert, Button delete,
+			ImageView iv1, TextField stake, Button update, Label name_agency, Label address_agency, Label site_agency,PasswordField tf_password,
+			Label l_agencyName,Label l_password, TableMessage table_message, Label l_stake, Label l_description, Label l_total_budget,
+			Label l_project_name, Label messages_received, Button accept, Button refuse, Label l_description_message, TextArea description_message,
+			TextField stake_message, TextField project_message, Label l_stake_message, Label l_project_message, Button send,
+			ChoiceBox choice_agency, Label message_receiver)
+
+```
+
+
+**4) GestoreMessaggi**
+
 
 ### Back End
 Le classi sono state strutturate usando il linguaggio Java 
