@@ -61,7 +61,6 @@ Let us analyse as an example the case of _agency deletion_.
 The public method will receive as parameter the name of the agency to be deleted and shall invoke method delete, 
 ```
         AziendaEntity ret = fem.delete(AziendaEntity.class, nomeAzienda);
-
 ```
 whose parametrized corrispondent requires the specification of a class and of a String, both of parametrized type T.
 ```
