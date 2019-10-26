@@ -1,12 +1,10 @@
-
-## Database Implementation (JPA)
 ## jpaConnect
 JpaConnect is a package containing three classes (_DepositoDati_, _FundracingManager_, _FundracingEntityManager_) which act as intermediaries between package _application_ and package _jpaEntities_.
-Class _DepositoDati_ operates closest to the front-end layer and shields from class Fundracing the other two classes, as _Fundracing_ will only use instances of _FundracingManager_ (and through a deference mechanism, of _FundracingEntityManager_) through _DepositoDati_. On the other hand, _DepositoDati_ relies on a reference to _FundracingManager_, a private attribute of its, to interact with FundracingEntityManager, which operates closest to the bottom part of the backend layer.
+Class _DepositoDati_ operates closest to the front-end layer and shields from class Fundracing the other two classes, as _Fundracing_ will only use instances of _FundracingManager_ (and through a deference mechanism, of _FundracingEntityManager_) through _DepositoDati_. On the other hand, _DepositoDati_ relies on a reference to _FundracingManager_, a private attribute of its, to interact with FundracingEntityManager, which operates closest to jpaEntities and thus the bottom part of the backend layer.
 
 ![jpaConnect Class Scheme](https://github.com/guidogagl/LSMDB/blob/master/img/jpaConnect-1.png)
 # DepositoDati
-
+![deposito dati scheme](https://github.com/guidogagl/LSMDB/blob/master/img/DepositoDati.png)
 Class DepositoDati inherits some characteristics from the Task0 implementation of the same class, which for further reference can be found in the _SQLConnect_ package. Unlike what happened before, now the reference of _DepositoDati_ used by _Fundracing_ will create first thing a reference to _FundracingManager_ that works as an handler:
 ```
 fm = new FundracingManager();
@@ -44,8 +42,8 @@ MessaggioEntity me = fm.createMessage( val.get(3), Integer.parseInt(val.get(4)),
 - handle each project's information which will be shown in the visible interface beneath the Project Table.
 
 # FundracingManager
-
-Class _FundracingManager_, responsability-wise, represents an intermediary between _DepositoDati_, which is more intertwined with the frontend application side, and _FundracingEntityManager_.
+![FundracingManager scheme](https://github.com/guidogagl/LSMDB/blob/master/img/DepositoDati(1)(1).jpg)
+Class _FundracingManager_, responsability-wise, represents an intermediary between _DepositoDati_, which is more intertwined with the frontend application side, and _FundracingEntityManager_, which deals directly with the various entities of _jpaEntity_ package.
 It has a set of private parametric methods which allow CRUD operations (insert, delete, update and read) by passying to its reference of class _FundracingEntityManager_ to concretely carry out those functionalities by handling entities belonging to the jpaEntities package. This is made possible by the means of an EntityManagerFactory which gets initialised inside the public constructor of the class, by invocking a dedicated private method:
 ```
 factory = Persistence.createEntityManagerFactory("esercizio1");
@@ -62,14 +60,14 @@ The parametrisation <T> allows the decuplication between the core operations, wh
 Let us analyse as an example the case of _agency deletion_.
 The public method will receive as parameter the name of the agency to be deleted and shall invoke method delete, 
 ```
-        AziendaEntity ret = fem.delete(AziendaEntity.class, nomeAzienda);
+AziendaEntity ret = fem.delete(AziendaEntity.class, nomeAzienda);
 ```
 whose parametrized corrispondent requires the specification of a class and of a String, both of parametrized type T.
 ```
 private <T> T delete(Class<T> classTable, int id){
 ```
-Class FundracingManager also exposes a parametrized <T> query mechanism, where T is the actual entity envolved.
-It is presented one method that delegates to an instance of FundracingEntityManager the responsability to pratically execute the query in the String passed as argument on the table of the database indicated by the actual entity involved, represented here by parameter T (which practically belongs to one of the classes in package jpaEntities.
+Class _FundracingManager_ also exposes a parametrized <T> query mechanism,.
+It is presented one method that delegates to an instance of FundracingEntityManager the responsability to pratically execute the query in the String passed as argument on the table of the database indicated by the actual entity involved, represented here by parameter T.
 ```
 List<T> res = fem.query( tableClass, sql);
 ```
@@ -93,12 +91,9 @@ A method is also presented for checking whether the update or delete operation w
       System.out.print("DELETE OR UPDATE FAILED \n");
 return res;
 ```
-
 # FundracingEntityManager
 
-Class _FundracingEntityManager_ works through a reference of class _EntitityManager_ in order to actually perform CRUD operations and queries on the database, through parametrized <T> methods.
-In its constructor, an instance of EntityManagerFactory is employed in order to initialize the _EntityManager_ private attribute of the class. 
-As for the CRUD operations
-(...)
-As for the queries, the class presents those methods that are invoked in methods with the same signature by class _FundracingManager_
+Class _FundracingEntityManager_ works through a reference of class _EntitityManager_ in order to perform CRUD operations and queries on the database, through parametrized <T> methods. In the overall scheme of the applications, its methods are invoked in the scope an overlying instance of class _FundaracingManager_, which shares with these class methods which have the same signature, but whose only responsability is to invoke class **FundracingEntityManager**'s methods.
+
+In the constructor of the class, an instance of EntityManagerFactory is employed in order to initialize the private attribute of the class _EntitityManager_. Moreover, alerts coming from the Hibernate console are disabled.
 (...)
