@@ -424,6 +424,64 @@ public class Interface {
 
 **4) GestoreMessaggi**
 
+![archetture diagram](https://github.com/guidogagl/LSMDB/blob/master/img/class_diagramGestoreMessaggi.png)
+
+The class GestoreMessaggi has the purpose of creating a "scheduler" that will update the messages'table every 5 seconds
+
+Private attributes:
+
+- **d : DepositoDati** 
+- **tm : TableMessage**
+- **agencyName : String**
+- **timer : Timer = null**
+- **task : TimerTask = null**
+
+Public methods
+
+- **GestoreMessaggi(DepositoDati,TableMessage,String):void** -Initialize all the private fields of GestoreMessaggi inside the constructor
+
+- **startAggiornamentoTabella():void** -create, using the constructs Timer and TimerTask, a "scheduler" that will call every 5 seconds the function aggiornaTabellaMessaggi()
+
+```
+timer = new Timer();
+task = new TimerTask() 
+{
+	public void run() 
+	{
+					
+		aggiornaTabellaMessaggi();
+					
+	}
+};
+timer.schedule(task, 0, 5000);
+
+```
+
+- **endAggiornamentoTabella():void** -stop the "scheduler" previously created
+
+```
+
+{
+	timer.cancel();
+	timer.purge();
+}
+
+```
+
+Private methods
+
+- **aggiornaTabellaMessaggi():void** -retrieve from the database the messages related to the agency, that previously logged in, and show them in the related table 
+
+```
+
+{
+	List<RowTableMessage> messaggiDaAggiungere = d.getMessages(agencyName);
+	tm.updateMessages(messaggiDaAggiungere);
+}
+
+```
+
+
 
 ### Back End
 Le classi sono state strutturate usando il linguaggio Java 
