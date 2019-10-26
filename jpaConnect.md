@@ -43,6 +43,8 @@ MessaggioEntity me = fm.createMessage( val.get(3), Integer.parseInt(val.get(4)),
 
 # FundracingManager
 ![FundracingManager scheme](https://github.com/guidogagl/LSMDB/blob/master/img/DepositoDati(1)(1).jpg)
+
+
 Class _FundracingManager_, responsability-wise, represents an intermediary between _DepositoDati_, which is more intertwined with the frontend application side, and _FundracingEntityManager_, which deals directly with the various entities of _jpaEntity_ package.
 It has a set of private parametric methods which allow CRUD operations (insert, delete, update and read) by passying to its reference of class _FundracingEntityManager_ to concretely carry out those functionalities by handling entities belonging to the jpaEntities package. This is made possible by the means of an EntityManagerFactory which gets initialised inside the public constructor of the class, by invocking a dedicated private method:
 ```
