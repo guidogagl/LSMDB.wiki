@@ -53,7 +53,7 @@ public class ProgettoEntity {
     public void setDescrizione(String descrizione) { this.descrizione = descrizione; }
 }
 ```
-dovendo ora scegliere come implementare la relazione **Possesso** JPA mette a disposizione due tipi di alternative: Unidirezionale e Bidirezionale.
+dovendo ora scegliere come implementare la relazione **Possesso**, JPA mette a disposizione due tipi di alternative: Unidirezionale e Bidirezionale.
 
 ## Annotations
 
