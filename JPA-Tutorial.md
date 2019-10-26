@@ -61,7 +61,7 @@ Facendo riferimento alle [Best Practices](https://docs.jboss.org/hibernate/core/
 
 Se nei casi d'uso non ci fosse bisogno di tenere effettivamente collegate le due entità, oppure di tenerle collegate soltanto in una direzione, potrebbe essere conveniente sfruttare una relazione unidirezionale.
 
-Nella fattispecie, avendo bisogno di sapere quale progetto sia collegato ad ogni progetto è necessario usare l'annotation @ManyToOne
+Nella fattispecie, avendo bisogno di sapere quale progetto sia collegato ad ogni finanziamento è necessario usare l'annotation @ManyToOne
 ```
 public class FinanziamentoEntity {
     ...
