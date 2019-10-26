@@ -429,13 +429,16 @@ Private attributes:
 
 - **d : DepositoDati** 
 - **tm : TableMessage**
+- **tp : TableProjects**
+- **cb : ChoiceBox**
 - **agencyName : String**
 - **timer : Timer = null**
 - **task : TimerTask = null**
 
+
 Public methods
 
-- **GestoreMessaggi(DepositoDati,TableMessage,String):void** -Initialize all the private fields of GestoreMessaggi inside the constructor
+- **GestoreMessaggi(DepositoDati d,TableProjects tp,TableMessage tm,ChoiceBox cb,String agencyName):void** -Initialize all the private fields of GestoreMessaggi inside the constructor
 
 - **startAggiornamentoTabella():void** -create, using the constructs Timer and TimerTask, a "scheduler" that will call every 5 seconds the function aggiornaTabellaMessaggi()
 
@@ -446,7 +449,7 @@ task = new TimerTask()
 	public void run() 
 	{
 					
-		aggiornaTabellaMessaggi();
+		aggiorna();
 					
 	}
 };
@@ -454,7 +457,7 @@ timer.schedule(task, 0, 5000);
 
 ```
 
-- **endAggiornamentoTabella():void** -stop the "scheduler" previously created
+- **endAggiornamento():void** -stop the "scheduler" previously created
 
 ```
 
@@ -467,13 +470,16 @@ timer.schedule(task, 0, 5000);
 
 Private methods
 
-- **aggiornaTabellaMessaggi():void** -retrieve from the database the messages related to the agency, that previously logged in, and show them in the related table 
+- **aggiorna():void** -retrieve from the database the projects and messages related to the agency, that previously logged in, and also all the agencies, and update all the specific constructs
 
 ```
 
 {
-	List<RowTableMessage> messaggiDaAggiungere = d.getMessages(agencyName);
-	tm.updateMessages(messaggiDaAggiungere);
+	        tp.updateProjects(d.getProjects(agencyName));
+		List<RowTableMessage> messaggiDaAggiungere = d.getMessages(agencyName);
+		tm.updateMessages(messaggiDaAggiungere);
+		if(cb.getValue()==null||cb.getValue().toString().equals("")) 
+			cb.setItems(FXCollections.observableArrayList(d.getListAgency()));
 }
 
 ```
