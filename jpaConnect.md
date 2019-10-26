@@ -66,7 +66,24 @@ whose parametrized corrispondent requires the specification of a class and of a 
 ```
 private <T> T delete(Class<T> classTable, int id){
 ```
-Class FundracingManager also exposes three query methods:
-- **queryExecuteQuery(String): int**
-- **query(Class<T>, String): List<T>**
-- **singleResultQuery(Class<T>, String): T**
+Class FundracingManager also exposes a parametrized <T> query mechanism, where T is the actual entity envolved.
+It is presented one method that delegates to an instance of FundracingEntityManager the responsability to pratically execute the query in the String passed as argument on the table of the database indicated by the actual entity involved, represented here by parameter T (which practically belongs to one of the classes in package jpaEntities.
+```
+List<T> res = fem.query( tableClass, sql);
+```
+It is also made possible to return an entity instance (that is a table) of type T containing only those rows which satisfy the accluded SQL query. 
+```
+T res = fem.singleResultQuery( tableClass, sql );
+```
+In the unparametrized methods, specified for each kind of entity involved, it will appear as such (here as an example we consider a fragment from the method updating the stakes of a given project used in DepositoDati).
+```
+FinanziamentoEntity finanziamento = fm.singleReturnQuery(FinanziamentoEntity.class, "SELECT f FROM FinanziamentoEntity f WHERE f.progetto =" + idProgetto + "AND f.azienda = '" + agencyName + "'");
+```
+A method is also presented for checking whether the update or delete operation was successful, by exploiting the number of rows affected by the attempt to execute the query on the table of type Class<T>:
+```
+ int res = fem.queryExecuteQuery( sql);
+ fem.close();
+ if( res < 0 )
+      System.out.print("DELETE OR UPDATE FAILED \n");
+return res;
+```
