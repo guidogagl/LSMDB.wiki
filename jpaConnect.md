@@ -1,6 +1,8 @@
+
+## Database Implementation (JPA)
 ## jpaConnect
 JpaConnect is a package containing three classes (_DepositoDati_, _FundracingManager_, _FundracingEntityManager_) which act as intermediaries between package _application_ and package _jpaEntities_.
-Class _DepositoDati_ operates closest to the front-end layer and shields from class Fundracing the other two classes, as _Fundracing_ will only use instances of _FundracingManager_ (and through a deference mechanism, of _FundracingEntityManager_) through _DepositoDati_. On the other hand, _DepositoDati_ relies on a reference to _FundracingManager_, a private attribute of its, to interact with FundracingEntityManager, which operates closest to jpaEntities and thus the bottom part of the backend layer.
+Class _DepositoDati_ operates closest to the front-end layer and shields from class Fundracing the other two classes, as _Fundracing_ will only use instances of _FundracingManager_ (and through a deference mechanism, of _FundracingEntityManager_) through _DepositoDati_. On the other hand, _DepositoDati_ relies on a reference to _FundracingManager_, a private attribute of its, to interact with FundracingEntityManager, which operates closest to the bottom part of the backend layer.
 
 ![jpaConnect Class Scheme](https://github.com/guidogagl/LSMDB/blob/master/img/jpaConnect-1.png)
 # DepositoDati
@@ -43,7 +45,7 @@ MessaggioEntity me = fm.createMessage( val.get(3), Integer.parseInt(val.get(4)),
 
 # FundracingManager
 
-Class _FundracingManager_, responsability-wise, represents an intermediary between _DepositoDati_, which is more intertwined with the frontend application side, and _FundracingEntityManager_, which deals directly with the various entities of _jpaEntity_ package.
+Class _FundracingManager_, responsability-wise, represents an intermediary between _DepositoDati_, which is more intertwined with the frontend application side, and _FundracingEntityManager_.
 It has a set of private parametric methods which allow CRUD operations (insert, delete, update and read) by passying to its reference of class _FundracingEntityManager_ to concretely carry out those functionalities by handling entities belonging to the jpaEntities package. This is made possible by the means of an EntityManagerFactory which gets initialised inside the public constructor of the class, by invocking a dedicated private method:
 ```
 factory = Persistence.createEntityManagerFactory("esercizio1");
@@ -51,9 +53,9 @@ factory = Persistence.createEntityManagerFactory("esercizio1");
 Before each CRUD function, the reference to class FundracingEntityManager will be initialized by passing to its contructor the _factory_ attribute: 
 ```
 fem = new FundracingEntityManager(factory);
-        if(fem == null){
-            System.out.print("Impossibile costruire connessione con il database");
-            return null;
+if(fem == null){
+     System.out.print("Impossibile costruire connessione con il database");
+     return null;
         }
 ```
 The parametrisation <T> allows the decuplication between the core operations, which remain the same regardless of the actual Entity employed (Azienda, Progetto, Messaggio or Finanziamento) and the use of FundracingManager's public crud methods, which have different name and signature depending on the DepositoDatis's method they are invocked in.
@@ -71,13 +73,17 @@ It is presented one method that delegates to an instance of FundracingEntityMana
 ```
 List<T> res = fem.query( tableClass, sql);
 ```
-It is also made possible to return an entity instance (that is a table) of type T containing only those rows which satisfy the accluded SQL query. 
+It is also made possible to return an element of type T, e.g. a table containing only those rows which satisfy the accluded SQL query. 
 ```
 T res = fem.singleResultQuery( tableClass, sql );
 ```
-In the unparametrized methods, specified for each kind of entity involved, it will appear as such (here as an example we consider a fragment from the method updating the stakes of a given project used in DepositoDati).
+In the unparametrized methods, specified for each kind of actual type (long or entity) involved, it will appear as such (here as an example we consider a fragment from the method updating the stakes of a given project used in DepositoDati).
 ```
 FinanziamentoEntity finanziamento = fm.singleReturnQuery(FinanziamentoEntity.class, "SELECT f FROM FinanziamentoEntity f WHERE f.progetto =" + idProgetto + "AND f.azienda = '" + agencyName + "'");
+```
+T is necessarely an entity, as shown in the method of class _DepositoDati_ which return the current funsing of the project:
+```
+Long stake = fm.singleReturnQuery(Long.class, sql);
 ```
 A method is also presented for checking whether the update or delete operation was successful, by exploiting the number of rows affected by the attempt to execute the query on the table of type Class<T>:
 ```
@@ -88,4 +94,11 @@ A method is also presented for checking whether the update or delete operation w
 return res;
 ```
 
-# FundracingEntitiesManager
+# FundracingEntityManager
+
+Class _FundracingEntityManager_ works through a reference of class _EntitityManager_ in order to actually perform CRUD operations and queries on the database, through parametrized <T> methods.
+In its constructor, an instance of EntityManagerFactory is employed in order to initialize the _EntityManager_ private attribute of the class. 
+As for the CRUD operations
+(...)
+As for the queries, the class presents those methods that are invoked in methods with the same signature by class _FundracingManager_
+(...)
