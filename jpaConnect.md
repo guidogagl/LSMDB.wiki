@@ -2,9 +2,22 @@
 JpaConnect is a package containing three classes (_DepositoDati_, _FundracingManager_, FundracingEntityManager_) which act as intermediaries between package _application_ and package _jpaEntities_.
 Class _DepositoDati_ operates closest to the front-end layer and shields from class Fundracing the other two classes, as _Fundracing_ will only use instances of _FundracingManager_ (and through a deference mechanism, of _FundracingEntityManager_) through _DepositoDati_. On the other hand, _DepositoDati_ relies on a reference to _FundracingManager_, a private attribute of its, to interact with FundracingEntityManager, which operates closest to jpaEntities and thus the bottom part of the backend layer.
 
-IMMAGINE (to be completed)
-
+![jpaConnect Class Scheme](https://github.com/guidogagl/LSMDB/blob/master/img/jpaConnect.png)
 # DepositoDati
 
-Class DepositoDati inherits some characteristics from the Task0 implementation of the same class, which for further reference can be found in the _SQLConnect_ package; it handles methods that allow the user to:
--	retrieve information 
+Class DepositoDati inherits some characteristics from the Task0 implementation of the same class, which for further reference can be found in the _SQLConnect_ package. Unlike what happened before, now the reference of _DepositoDati_ used by _Fundracing_ will create first thing a reference to _FundracingManager_ that works as an handler:
+```
+fm = new FundracingManager();
+        if( !fm.isSetup() ){
+            System.out.print("Impossibile creare il manager del database \n");
+            return null;
+        }
+
+```
+Through this reference, it can:
+
+-	retrieve information from the Entity Progetto in the database and expose it to _Fundracing_, which will then expose them in the Project Table. As discussed in the documentation of the application package, the information shown in the table changes with respect to wheter the user has logged in as an authenticated company or not.
+- insert a new progect, by fetching the agency responsible through it (represented in the database as a Azienda Entity) and exploiting the dedicated method of class _Fundracing Manager_:
+```
+        fm.createProject(val.get(0), Integer.parseInt(val.get(1)), val.get(2), ae );
+```
