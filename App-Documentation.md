@@ -122,6 +122,36 @@ In seguito sono riportate quattro tabelle con la spiegazione nel dettaglio dei l
 
 ### Front End
 
+The classes have been implemented using the Java programming language.
+The software mechanism developed offers the user an interactive interface through which he can "work" within the network of companies.
+The Front End is composed of 3 classes:
+
+**1)Fundracing**
+
+It is the main class of the application, it instantiates all the entities necessary for the correct functioning of the interface and inserts them into the scene.
+
+```
+Group root = new Group(tf_companyName,tf_password, login, table_title, table, description,
+				name_project, total_budget, insert, delete, iv1, stake, update, 
+				name_agency, address_agency, site_agency,l_agencyName,l_password, table_message, l_stake, l_description, l_total_budget,
+				l_project_name, messages_received, accept, refuse, l_description_message, description_message, stake_message, project_message,
+				l_stake_message, l_project_message, send, choice_agency, message_receiver);
+		
+	Scene scene = new Scene(root, 1300,650);
+        stage.setTitle("My Fundracing Project");
+        stage.setScene(scene);
+        stage.show();
+```
+
+**1)TableProjects**
+
+This class builds the table of the application that will show all the projects entered by the various companies in the network.
+It is a typical Java construct that has both a constructor in which all columns are initialized, as shown in the portion of code below,
+
+```
+
+
+
 ### Middle Layer
 
 ### Back End
