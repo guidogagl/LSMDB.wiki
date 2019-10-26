@@ -577,7 +577,7 @@ Class _DepositoDati_ operates closest to the front-end layer and shields from cl
 
 ![jpaConnect Class Scheme](https://github.com/guidogagl/LSMDB/blob/master/img/jpaConnect-1.png)
 # DepositoDati
-![deposito dati scheme](https://github.com/guidogagl/LSMDB/blob/master/DepositoDati(1).png)
+![deposito dati scheme](https://github.com/guidogagl/LSMDB/blob/master/img/DepositoDati.png)
 Class DepositoDati inherits some characteristics from the Task0 implementation of the same class, which for further reference can be found in the _SQLConnect_ package. Unlike what happened before, now the reference of _DepositoDati_ used by _Fundracing_ will create first thing a reference to _FundracingManager_ that works as an handler:
 ```
 fm = new FundracingManager();
@@ -633,14 +633,14 @@ The parametrisation <T> allows the decuplication between the core operations, wh
 Let us analyse as an example the case of _agency deletion_.
 The public method will receive as parameter the name of the agency to be deleted and shall invoke method delete, 
 ```
-        AziendaEntity ret = fem.delete(AziendaEntity.class, nomeAzienda);
+AziendaEntity ret = fem.delete(AziendaEntity.class, nomeAzienda);
 ```
 whose parametrized corrispondent requires the specification of a class and of a String, both of parametrized type T.
 ```
 private <T> T delete(Class<T> classTable, int id){
 ```
-Class FundracingManager also exposes a parametrized <T> query mechanism, where T is the actual entity envolved.
-It is presented one method that delegates to an instance of FundracingEntityManager the responsability to pratically execute the query in the String passed as argument on the table of the database indicated by the actual entity involved, represented here by parameter T (which practically belongs to one of the classes in package jpaEntities.
+Class _FundracingManager_ also exposes a parametrized <T> query mechanism,.
+It is presented one method that delegates to an instance of FundracingEntityManager the responsability to pratically execute the query in the String passed as argument on the table of the database indicated by the actual entity involved, represented here by parameter T.
 ```
 List<T> res = fem.query( tableClass, sql);
 ```
