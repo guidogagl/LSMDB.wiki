@@ -37,3 +37,6 @@ java.sql.Date date = new java.sql.Date(utilDate.getTime());
 MessaggioEntity me = fm.createMessage( val.get(3), Integer.parseInt(val.get(4)), date, aeMitt, aeDest, pe );
 ```
 - delete a message;
+
+- handle the stakes given to the various projects by the agency;
+- handle each project's information which will be shown in the visible interface beneath the Project Table.
