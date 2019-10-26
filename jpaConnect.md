@@ -56,4 +56,4 @@ fem = new FundracingEntityManager(factory);
             return null;
         }
 ```
-As an example, here is reported the mechanism in the case of the 
+The parametrisation <T> allows the decuplication between the core operations, which remain the same regardless of the actual Entity employed (Azienda, Progetto, Messaggio or Finanziamento) and the use of FundracingManager's public crud methods, which have different name and signature depending on the DepositoDatis's method they are invocked in.
