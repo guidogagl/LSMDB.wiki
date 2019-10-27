@@ -97,7 +97,9 @@ return res;
 ![FundracingEntityManager class](https://github.com/guidogagl/LSMDB/blob/master/img/FundracingEntityManager.jpg)
 
 
-Class _FundracingEntityManager_ works through a reference of class _EntitityManager_ in order to perform CRUD operations and queries on the database, through parametrized <T> methods. In the overall scheme of the applications, its methods are invoked in the scope an overlying instance of class _FundaracingManager_, which shares with these class methods which have the same signature, but whose only responsability is to invoke class _FundracingEntityManager_'s methods.
+Class _FundracingEntityManager_ works through a reference of class _EntitityManager_ in order to handle entities in a persistent way and to perform CRUD operations and queries on the database, through parametrized <T> methods. 
+
+In the overall scheme of the applications, _FundracingEntityManager_'s methods are invoked in the scope an overlying instance of class _FundaracingManager_, which shares with these class methods which have the same signature, but whose only responsability is to invoke class _FundracingEntityManager_'s methods.
 
 In the constructor of the class, an instance of EntityManagerFactory is employed in order to initialize the private attribute of the class _EntitityManager_. Moreover, alerts coming from the _Hibernate_ console are disabled. 
 
@@ -105,11 +107,91 @@ In the constructor of the class, an instance of EntityManagerFactory is employed
 java.util.logging.Logger.getLogger("org.hibernate").setLevel(Level.OFF);
 em = emf.createEntityManager();
 ```
-It is also presented a method to check whether the _EntityManager_ object was set up. If the check fail, the query and CRUD enabling methods do not go further with its functionalities. This is way the method - present also in class _FundracingManager_ - that checks wheter the delete or update had a positive outcome (or if, as example, there were no rows to delete - returns an int.
+It is also provided a method for closing the entity manager, so that it may release its persistence context and the other resources.
+
+```
+if( em != null ) em.close();
+```
+
+It is also presented a method to check whether the _EntityManager_ object was set up. If the check fail, the query and CRUD enabling methods do not go further with their functionalities. This is way the method - present also in class _FundracingManager_ - that checks wheter the delete or update had a positive outcome (or if, as example, there were no rows to delete - returns an int.
 
 ```
 public int queryExecuteQuery(String sql){
 ```
+There are two kinds of queries, regarding wheter it should return an object of type List<T> 
+ 
+```
+TypedQuery<T> query = em.createQuery( sql, tableClass );
 
+try {
+    T results = query.getSingleResult();
+    return results;
+    } catch(NoResultException e){
+         return null;
+        }
+```
+or one of type <T>. 
 
+```
+TypedQuery<T> query = em.createQuery( sql, tableClass );
 
+try {
+    List<T> results = query.getResultList();
+    return results;
+    } catch(NoResultException e){
+         return null;
+         }
+```
+Let us analyse _FundracingEntityManager_'s method for creating an object of type T starting from an entity of kind T passed as an argument. 
+
+```
+public <T> T create( T entity )
+```
+
+A method getTransaction() is used to obtain a _EntityTransaction_ object. When method _begin()_ is called on this object, the trasaction begins; method _persist()_ takes the entity instance from Class<T>, passed as an argument of the CRUD methods, and adds it to the context and makes that instance managed. Method _commit()_ is used to commit the transaction immediately.
+
+```
+em.getTransaction().begin();
+em.persist(entity);
+em.getTransaction().commit();
+return entity;
+```
+In case of an update operation, a merge method is used in order to update the entity passed as an argument. The commit is used to bring this modification to the database.
+
+```
+em.getTransaction().begin();
+T result  = em.merge(entity);
+em.getTransaction().commit();
+return result;
+```
+
+The read operation is overridden, that is two different argument lists are provided in methods having the same signature: method
+
+```
+public <T> T read(Class<T> tableClass, String id)
+```
+is used for fetching an element identified by an identifier _id_ of type String from an object of type _Class<T>_, for example, when in method selectAgency of class FundracingManager the parametric method is used on an instance of class _FundracingEntityManager_:
+
+```
+AziendaEntity ret = fem.read(AziendaEntity.class, nomeAzienda);
+```
+whereas method 
+'''
+public <T> T read(Class<T> tableClass, int id) 
+'''
+is invocked for fetching elements identified by an int. The read operation is carried out in a similar manner inside _FundracingEntityManager_'s methods provided for it, with the _type_ of _id_ being the only discriminant:
+
+'''
+m.getTransaction().begin();
+result  =  em.find(tableClass, id); 
+'''
+
+Deletion is handled in a similar way, with a discrimination on the _type_ of the identifier. The mechanism remains the same: 
+
+'''
+em.getTransaction().begin();
+T old = em.getReference(type, id);
+em.remove( old );
+em.getTransaction().commit();
+return old;
+'''
