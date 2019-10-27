@@ -750,25 +750,25 @@ is used for fetching an element identified by an identifier _id_ of type String 
 AziendaEntity ret = fem.read(AziendaEntity.class, nomeAzienda);
 ```
 whereas method 
-'''
+```
 public <T> T read(Class<T> tableClass, int id) 
-'''
+```
 is invocked for fetching elements identified by an int. The read operation is carried out in a similar manner inside _FundracingEntityManager_'s methods provided for it, with the _type_ of _id_ being the only discriminant:
 
-'''
+```
 m.getTransaction().begin();
 result  =  em.find(tableClass, id); 
-'''
+```
 
 Deletion is handled in a similar way, with a discrimination on the _type_ of the identifier. The mechanism remains the same: 
 
-'''
+```
 em.getTransaction().begin();
 T old = em.getReference(type, id);
 em.remove( old );
 em.getTransaction().commit();
 return old;
-'''
+```
 
 
 ## Class Implementation 
