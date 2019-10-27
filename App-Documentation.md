@@ -616,6 +616,8 @@ MessaggioEntity me = fm.createMessage( val.get(3), Integer.parseInt(val.get(4)),
 
 # FundracingManager
 ![FundracingManager scheme](https://github.com/guidogagl/LSMDB/blob/master/img/DepositoDati(1)(1).jpg)
+
+
 Class _FundracingManager_, responsability-wise, represents an intermediary between _DepositoDati_, which is more intertwined with the frontend application side, and _FundracingEntityManager_, which deals directly with the various entities of _jpaEntity_ package.
 It has a set of private parametric methods which allow CRUD operations (insert, delete, update and read) by passying to its reference of class _FundracingEntityManager_ to concretely carry out those functionalities by handling entities belonging to the jpaEntities package. This is made possible by the means of an EntityManagerFactory which gets initialised inside the public constructor of the class, by invocking a dedicated private method:
 ```
@@ -665,11 +667,22 @@ A method is also presented for checking whether the update or delete operation w
 return res;
 ```
 # FundracingEntityManager
+![FundracingEntityManager class](https://github.com/guidogagl/LSMDB/blob/master/img/FundracingEntityManager.jpg)
+
 
 Class _FundracingEntityManager_ works through a reference of class _EntitityManager_ in order to perform CRUD operations and queries on the database, through parametrized <T> methods. In the overall scheme of the applications, its methods are invoked in the scope an overlying instance of class _FundaracingManager_, which shares with these class methods which have the same signature, but whose only responsability is to invoke class _FundracingEntityManager_'s methods.
 
-In the constructor of the class, an instance of _EntityManagerFactory_ is employed in order to initialize the private attribute of the class _EntitityManager_. Moreover, alerts coming from the Hibernate console are disabled.
-(...)
+In the constructor of the class, an instance of EntityManagerFactory is employed in order to initialize the private attribute of the class _EntitityManager_. Moreover, alerts coming from the _Hibernate_ console are disabled. 
+
+```
+java.util.logging.Logger.getLogger("org.hibernate").setLevel(Level.OFF);
+em = emf.createEntityManager();
+```
+It is also presented a method to check whether the _EntityManager_ object was set up. If the check fail, the query and CRUD enabling methods do not go further with its functionalities. This is way the method - present also in class _FundracingManager_ - that checks wheter the delete or update had a positive outcome (or if, as example, there were no rows to delete - returns an int.
+
+```
+public int queryExecuteQuery(String sql){
+```
 
 ## Class Implementation 
 
