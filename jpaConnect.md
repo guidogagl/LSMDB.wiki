@@ -94,8 +94,10 @@ A method is also presented for checking whether the update or delete operation w
 return res;
 ```
 # FundracingEntityManager
+![FundracingEntityManager class](https://github.com/guidogagl/LSMDB/blob/master/img/FundracingEntityManager.jpg)
 
-Class _FundracingEntityManager_ works through a reference of class _EntitityManager_ in order to perform CRUD operations and queries on the database, through parametrized <T> methods. In the overall scheme of the applications, its methods are invoked in the scope an overlying instance of class _FundaracingManager_, which shares with these class methods which have the same signature, but whose only responsability is to invoke class **FundracingEntityManager**'s methods.
 
-In the constructor of the class, an instance of EntityManagerFactory is employed in order to initialize the private attribute of the class _EntitityManager_. Moreover, alerts coming from the Hibernate console are disabled.
-(...)
+Class _FundracingEntityManager_ works through a reference of class _EntitityManager_ in order to perform CRUD operations and queries on the database, through parametrized <T> methods. In the overall scheme of the applications, its methods are invoked in the scope an overlying instance of class _FundaracingManager_, which shares with these class methods which have the same signature, but whose only responsability is to invoke class _FundracingEntityManager_'s methods.
+
+In the constructor of the class, an instance of EntityManagerFactory is employed in order to initialize the private attribute of the class _EntitityManager_. Moreover, alerts coming from the _Hibernate_ console are disabled.
+
