@@ -102,7 +102,7 @@ Class _FundracingEntityManager_ works through a reference of class _EntitityMana
 In the constructor of the class, an instance of EntityManagerFactory is employed in order to initialize the private attribute of the class _EntitityManager_. Moreover, alerts coming from the _Hibernate_ console are disabled. 
 
 ```
-java.util.logging.Logger.getLogger("org.hibernate").setLevel(Level.OFF);//LEVEL.SEVERE altrimenti,o ON
+java.util.logging.Logger.getLogger("org.hibernate").setLevel(Level.OFF);
 em = emf.createEntityManager();
 ```
 It is also presented a method to check whether the _EntityManager_ object was set up. If the check fail, the query and CRUD enabling methods do not go further with its functionalities. This is way the method - present also in class _FundracingManager_ - that checks wheter the delete or update had a positive outcome (or if, as example, there were no rows to delete - returns an int.
