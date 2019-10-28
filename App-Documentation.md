@@ -587,7 +587,7 @@ JpaConnect is a package containing three classes (_DepositoDati_, _FundracingMan
 ![deposito dati scheme](https://github.com/guidogagl/LSMDB/blob/master/img/DepositoDati.png)
 Class _DepositoDati_ uses an instance of _FundracingManager_ to perform queries:
 ```
-fm = new FundracingManager();
+        fm = new FundracingManager();
         if( !fm.isSetup() ){
             System.out.print("Impossibile creare il manager del database \n");
             return null;
@@ -701,7 +701,41 @@ public int executeUpdateQuery( String sql ){
 
 checks whether the update or delete operation was successful, by returning the number of rows affected in the attempt to execute the query.
 It is also provided a method for closing the factory.
+```
+public void close()
+```
+**3) FundracingEntityManager**
 
+Class FundracingEntityManager handles the entity of the databases through its private attribute:
+```
+private EntityManager em = null;
+```
+This instance is set up in the constructor. It is then provided a method forr checking wheter the instance was set up:
+```
+public Boolean isSetup()
+```
+and one to close it:
+```
+public void close()
+```
+As it happens in _FundracingManager_, it presents two different kind of query methods:
+```
+public <T> T  singleResultQuery( Class<T> tableClass, String sql)
+public <T> List<T>  query( Class<T> tableClass, String sql)
+```
+and also a method for checking wheter the SQL query was successful:
+```
+public <T> T  singleResultQuery( Class<T> tableClass, String sql)
+```
+Then, methods for the CRUD operations are provided, with the _read_ and _delete_ method being made polymorrphic to acccomodate different kind of argument lists:
+```
+public <T> T create(T entity)
+public <T> T update(T entity)
+public <T> T read(Class<T> tableClass, String id) 
+public <T> T read(Class<T> tableClass, int id) 
+public <T> T delete(Class<T> type, int id) 
+public <T> T delete(Class<T> type, String id) 
+```
 ## Class Implementation 
 
 ### Backend
