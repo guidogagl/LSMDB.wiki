@@ -135,6 +135,16 @@ The @ManyToOne relationship with _ProgettoEntity_ is linked to the field "proget
 @ManyToOne(fetch = FetchType.LAZY)
 @JoinColumn(name = "progetto_id", nullable = false)
 ```
+Its primary key is field "id", which is auto-generated with a self-incremental mechanism, as it can be seen on the annotation specifications:
+```
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+```
+The other non-primary fields are defined as in the previous cases:
+```
+    @Basic
+    @Column(name = "budget", nullable = true)
+```
 _Getter_ and _setter_ methods are definded for all the attributes of the class:
 ```
     public AziendaEntity getAzienda(){ return this.azienda ;}
