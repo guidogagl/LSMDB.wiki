@@ -10,7 +10,7 @@ The framework _Hibernate_ is used as to guarantee persistency, as it allows the 
 
 ![schema ent](https://github.com/guidogagl/LSMDB/blob/master/img/entities.jpg)
 
-**1)AgenziaEntity**
+**1)AziendaEntity**
 
 Class _AgenziaEntity_ represents the table _Agenzia_ in the database, as specified by annotation _@Table_. The _name_ of the table in the database is _azienda_ and it is noted that it belongs to schema _esercizio1_. Its _catalog_ has default value "".
 
