@@ -108,7 +108,7 @@ Similarly, all the other columns of the table are defined:
     @Column(name = "descrizione", nullable = true, length = 500)
 ```
 with their corrispective _getter_ and _setter_ methods:
-
+```
     public AziendaEntity getAzienda(){ return this.azienda ;};
     public void setAzienda(AziendaEntity _azienda){ this.azienda = _azienda; };
     public int getId() { return id;}
@@ -116,3 +116,7 @@ with their corrispective _getter_ and _setter_ methods:
     public String getNome() { return nome;}
     public void setNome(String nome) { this.nome = nome;}
     public Integer getBudget() { return budget;}
+    public String getDescrizione() { return descrizione;}
+    public void setDescrizione(String descrizione) { this.descrizione = descrizione;}
+```
+A method for asserting _equality_ between two instances of class _ProgettoEntity_ is defined by @Override, as well as a method for hashing the attributes of the class.
