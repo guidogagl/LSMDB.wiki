@@ -43,4 +43,20 @@ Length, as in the case of attribute _cap_, does not need to be specified.
 @Basic
 @Column(name = "cap", nullable = true)
 ```
+
+_Getter_ and _setter_ methods are specified for each and every attribute, for retrieval and update purposes.
+```
+    public String getNomeAzienda() {return nomeAzienda;}
+    public void setNomeAzienda(String nomeAzienda) {this.nomeAzienda = nomeAzienda;}
+    public String getUrlLogo() {return urlLogo;}
+    public void setUrlLogo(String urlLogo) {this.urlLogo = urlLogo;}
+    public String getUrlSito() {return urlSito;}
+    public void setUrlSito(String urlSito) {this.urlSito = urlSito;}
+    public String getIndirizzo() {return indirizzo;}
+    public void setIndirizzo(String indirizzo) {this.indirizzo = indirizzo;
+    public Integer getCap() {return cap;}
+    public void setCap(Integer cap) {this.cap = cap;}
+    public String getPassword() {return password;}
+    public void setPassword(String password) {this.password = password;}
+```
 **2)ProgettoEntity**
