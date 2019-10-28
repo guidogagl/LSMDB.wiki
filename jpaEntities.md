@@ -113,7 +113,7 @@ with their corrispective _getter_ and _setter_ methods:
     public String getDescrizione() { return descrizione;}
     public void setDescrizione(String descrizione) { this.descrizione = descrizione;}
 ```
-# FinanziamentoEntity
+3) FinanziamentoEntity
 Class _FinanziamentoEntity_ maps the table "finanziamento". 
 ```
 @Table(name = "finanziamento", schema = "esercizio1", catalog = "")
