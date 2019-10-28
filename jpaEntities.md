@@ -178,8 +178,7 @@ The entity holds a @ManyToOne relationship with both the receiver and the sender
 ```
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "destinatario_id", nullable = false)
-```
-```
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "mittente_id", nullable = false)
 ```
@@ -197,12 +196,10 @@ The other non-primary keys of the table are defined in the usual way:
 ```
     @Basic
     @Column(name = "testo", nullable = false, length = 500)
-```
-```
+
     @Basic
     @Column(name = "stake", nullable = false)
-```
-```    
+   
     @Basic
     @Column(name = "data", nullable = false)
 ``` 
