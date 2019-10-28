@@ -3,15 +3,17 @@
 ![jpaEntities](https://github.com/guidogagl/LSMDB/blob/master/img/jpaEntities.jpg)
 
 In the perspective of rearranging the data management mechanism of the relational database underneath the application layer, it has been chosen to implement a package _jpaEntities_, exploiting one of the nodal feautures of JPA, that is the concept of _entity_.
-An _entity_ is a Java object which may correspond to one or more Java tables. The attributes of each scheme are usually transposed to  attributes of the class, with added notation to specify their role database-wise (e.g. wheter they were a primary key (@Id) or just a plain one (@Basic). It is also possible to note characteristcs about their relative columns in the database (@Columns) and in which relations the entity stands with the others present in the enviroment (respectevily, @ManytoMany, @OneToMany, @ManytoOne etcetera).
+An _entity_ is a Java object which may correspond to one or more Java tables. The attributes of each scheme are usually transposed to  attributes of the class, with added notation to specify their role database-wise (e.g. wheter they were a primary key (_@Id_) or just a plain one (_@Basic_). It is also possible to note characteristcs about their relative columns in the database (_@Columns_) and in which relations the entity stands with the others present in the enviroment (respectevily, _@ManytoMany, @OneToMany, @ManytoOne_). If we required of one or more values set not to be stored persistently, we ought to add the notation _@Transient_ to each and every of the concerned attributes.
 As entities are also _classes_, methods of the class can also be specified, not only _setters_ and _getters_ for the attributes, but also for equality checks between instances of the same class.
 All the entities are managed in the overlaying layer by instances of the classes of the _jpaConnect_ package.
 The framework _Hibernate_ is used as to guarantee persistency, as it allows the representation of database objects inside a Java applicative.
+
+
 INSERIRE SCHEMA
 
 **1)AgenziaEntity**
 
-Class AgenziaEntity represents the table _Agenzia_ in the database. From its private attributes:
+Class _AgenziaEntity_ represents the table _Agenzia_ in the database. For each of its private attributes:
 
 ```
 private String nomeAzienda;
@@ -22,5 +24,23 @@ private Integer cap;
 private String password;
 ```
 its scheme is defined in this way:
-
-
+```
+@Id
+@Column(name = "nomeAzienda", nullable = false, length = 500)
+```
+Indicates that the column identified by string "nomeAzienda", whose values for each record of the table may no be _null_, is a primary key for the scheme. Let us note that the corrispondence between the identifier of the column and the one of the relative attribute is casual, as they could have different names.
+```
+@Id
+@Column(name = "nomeAzienda", nullable = false, length = 500)
+```
+The non primary attributes, e.g. _urlLogo_, may hold a null values, and thus the _nullable_ parameter is set to _true_.
+```
+@Basic
+@Column(name = "urlLogo", nullable = true, length = 500)
+```
+Length, as in the case of attribute _cap_, does not need to be specified.
+```
+@Basic
+@Column(name = "cap", nullable = true)
+```
+**2)ProgettoEntity**
