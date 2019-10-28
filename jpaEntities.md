@@ -10,7 +10,7 @@ All the entities are managed in the overlaying layer by instances of the classes
 The framework _Hibernate_ is used as to guarantee persistency, as it allows the representation of database objects inside a Java applicative.
 
 
-![schema ent](https://github.com/guidogagl/LSMDB/blob/master/img/entities.jpg)
+          ![schema ent](https://github.com/guidogagl/LSMDB/blob/master/img/entities.jpg)
 
 **1)AgenziaEntity**
 
