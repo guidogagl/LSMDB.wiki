@@ -68,7 +68,7 @@ _Getter_ and _setter_ methods are specified for each and every attribute, for re
 
 The entity corresponds to table _progetto_ in the database, that is to a project presented by a company belonging to the _azienda_ table. As it can be seen on the relationship model above, to one _azienda_ correspond many or more projects, or, conversely, each project corresponds to one and only _azienda_, but there might be many of them.
 
-As usual, it is specified that class _ProgettoEntity_ is an _@Entitty@_ corresponding to a table in _schema_ "esercizio1" named progetto.
+As usual, it is specified that class _ProgettoEntity_ is an _@Entity@_ corresponding to a table in _schema_ "esercizio1" named progetto.
 
 ```
 @Entity
