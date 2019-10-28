@@ -9,8 +9,7 @@ Annotation @Table specifies the _primary_ table of the entity. Default values ar
 All the entities are managed in the overlaying layer by instances of the classes of the _jpaConnect_ package.
 The framework _Hibernate_ is used as to guarantee persistency, as it allows the representation of database objects inside a Java applicative.
 
-
-          ![schema ent](https://github.com/guidogagl/LSMDB/blob/master/img/entities.jpg)
+![schema ent](https://github.com/guidogagl/LSMDB/blob/master/img/entities.jpg)
 
 **1)AgenziaEntity**
 
@@ -68,4 +67,27 @@ _Getter_ and _setter_ methods are specified for each and every attribute, for re
 ```
 **2)ProgettoEntity**
 
-The entity corresponds to table _progetto_ in the database, that is to a project presented by a company belonging to 
+The entity corresponds to table _progetto_ in the database, that is to a project presented by a company belonging to the _azienda_ table. As it can be seen on the relationship model above, to one _azienda_ correspond many or more projects, or, conversely, each project corresponds to one and only _azienda_, but there might be many of them.
+
+As usual, it is specified that class _ProgettoEntity_ is an _@Entitty@_ corresponding to a table in _schema_ "esercizio1" named progetto.
+
+```
+@Entity
+@Table(name = "progetto", schema = "esercizio1", catalog = "")
+```
+The private attributes of the class:
+```
+    private int id;
+    private String nome;
+    private String descrizione;
+    private Integer budget;
+    private AziendaEntity azienda;
+``` 
+are coupled in the keys of the table, with the aforementioned syntax. 
+Between _ProgettoEntity_ and _AziendaEntity_ exist a _@ManyToOne_ relationship, through the "id_azienda" field. Since the relation lies on the value of that attribute, which is primary key for _azienda_, it is a _@JoinColumn _ whose values cannot be null.
+``` 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "azienda_id", nullable = false)
+    public AziendaEntity getAzienda(){ return this.azienda ;};
+    public void setAzienda(AziendaEntity _azienda){ this.azienda = _azienda; };
+``` 
