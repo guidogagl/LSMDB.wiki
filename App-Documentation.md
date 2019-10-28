@@ -40,7 +40,7 @@ The system has to allow the users to carry out basic functions such as:
 
 **(iii)** to accept or refuse request messages
 
-**(iiii)** to update,delete a stake or delete a project
+**(iv)** to update,delete a stake or delete a project
 
 The fundracing application has to manage several projects, with relative informations, insered by a network of agencies
 
