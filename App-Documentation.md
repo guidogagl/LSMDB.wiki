@@ -637,32 +637,58 @@ if(fem == null){
      return null;
         }
 ```
-Let us analyze as an example the case of _agency deletion_.
-The public method will receive as parameter the name of the agency to be deleted and shall invoke method delete, 
+Class _FundracingManager_ exposed thus methods for persistent CRUD operations: 
 ```
-AziendaEntity ret = fem.delete(AziendaEntity.class, nomeAzienda);
+public AziendaEntity createAgency(String nomeAzienda, String urlLogo, String urlSito, String indirizzo,                        Integer cap, String password )
+public AziendaEntity deleteAgency(String nomeAzienda)
+
+public AziendaEntity selectAgency(String nomeAzienda)
+
+public AziendaEntity updateAgency(String nomeAzienda, AziendaEntity newAzienda)
+
+public FinanziamentoEntity createFinanziamento(Integer budget, AziendaEntity azienda, ProgettoEntity progetto)
+
+public FinanziamentoEntity deleteFinanziamento(int id)
+
+public FinanziamentoEntity updateFinanziamento(int id, FinanziamentoEntity newFinanziamento)
+
+public FinanziamentoEntity selectFinanziamento(int id)  
+ 
+public MessaggioEntity createMessage(String _testo, int _stake, Date _data, AziendaEntity _mittente,     AziendaEntity _destinatario, ProgettoEntity _progetto)
+
+public MessaggioEntity deleteMessaggio(int id)
+
+public MessaggioEntity updateMessaggio(int id, MessaggioEntity newMessaggio)
+
+public ProgettoEntity createProject(String nome, Integer budget, String descrizione, AziendaEntity azienda)
+
+public ProgettoEntity deleteProject(int id)
+
+public ProgettoEntity updateProject(int id, ProgettoEntity newProgetto)
+
+public ProgettoEntity selectProject(int id)
+
 ```
-Which belongs to class FundracingEntityManager, delegating to it the management of the actual deletion.
+which correspond to parametrized methods:
 ```
-private <T> T delete(Class<T> classTable, int id){
+private <T> T select(Class<T> classTable, int id)
+private <T> T update(Class<T> classTable, int id, T newEntity)
+private <T> T delete(Class<T> classTable, int id)
+private <T> T create(T entity)
 ```
-Class _FundracingManager_ also exposes a parametrized <T> query mechanism.
+Class _FundracingManager_ also exposes parametrized <T> query methods.
 Method
 ```
-
 public <T> List<T> query(Class<T> tableClass, String sql ){
 ```
-
  delegates to an instance of FundracingEntityManager the responsability to execute the query in the String passed as argument on the table of the database indicated by _tableClass_.
 ```
 List<T> res = fem.query( tableClass, sql);
 ```
 Method
 ```
-
 public <T> T singleReturnQuery(Class<T> tableClass, String sql ){
 ```
-
 allows to return an element of type T, e.g. a table containing only those rows which satisfy the SQL query. 
 ```
 T res = fem.singleResultQuery( tableClass, sql );
@@ -674,13 +700,7 @@ public int executeUpdateQuery( String sql ){
 ```
 
 checks whether the update or delete operation was successful, by returning the number of rows affected in the attempt to execute the query.
-```
- int res = fem.queryExecuteQuery( sql);
- fem.close();
- if( res < 0 )
-      System.out.print("DELETE OR UPDATE FAILED \n");
-return res;
-```
+It is also provided a method for closing the factory.
 
 ## Class Implementation 
 
