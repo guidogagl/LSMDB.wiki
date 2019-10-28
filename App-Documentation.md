@@ -616,6 +616,71 @@ MessaggioEntity me = fm.createMessage( val.get(3), Integer.parseInt(val.get(4)),
 - handle the stakes given to the various projects by the agency;
 - handle each project's information which will be shown in the Project Table.
 
+**2) FundracingManager**
+
+
+![FundracingManager scheme](https://github.com/guidogagl/LSMDB/blob/master/img/DepositoDati(1)(1).jpg)
+
+
+Class _FundracingManager_ acts as an intermediary between _DepositoDati_ and _FundracingEntityManager_.
+It has two private attributes:
+```
+private EntityManagerFactory factory = null;
+
+private FundracingEntityManager fem = null;
+```
+Before each CRUD operation, the reference _fem_ will be initialized by passing to class FundracingEntittyManager’s constructor the _factory_ attribute: 
+```
+fem = new FundracingEntityManager(factory);
+if(fem == null){
+     System.out.print("Impossibile costruire connessione con il database");
+     return null;
+        }
+```
+Let us analyze as an example the case of _agency deletion_.
+The public method will receive as parameter the name of the agency to be deleted and shall invoke method delete, 
+```
+AziendaEntity ret = fem.delete(AziendaEntity.class, nomeAzienda);
+```
+Which belongs to class FundracingEntityManager, delegating to it the management of the actual deletion.
+```
+private <T> T delete(Class<T> classTable, int id){
+```
+Class _FundracingManager_ also exposes a parametrized <T> query mechanism.
+Method
+```
+
+public <T> List<T> query(Class<T> tableClass, String sql ){
+```
+
+ delegates to an instance of FundracingEntityManager the responsability to execute the query in the String passed as argument on the table of the database indicated by _tableClass_.
+```
+List<T> res = fem.query( tableClass, sql);
+```
+Method
+```
+
+public <T> T singleReturnQuery(Class<T> tableClass, String sql ){
+```
+
+allows to return an element of type T, e.g. a table containing only those rows which satisfy the SQL query. 
+```
+T res = fem.singleResultQuery( tableClass, sql );
+```
+
+Method
+```
+public int executeUpdateQuery( String sql ){
+```
+
+checks whether the update or delete operation was successful, by returning the number of rows affected in the attempt to execute the query.
+```
+ int res = fem.queryExecuteQuery( sql);
+ fem.close();
+ if( res < 0 )
+      System.out.print("DELETE OR UPDATE FAILED \n");
+return res;
+```
 
 ## Class Implementation 
 
