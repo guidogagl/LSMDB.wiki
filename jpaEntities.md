@@ -157,3 +157,53 @@ _Getter_ and _setter_ methods are definded for all the attributes of the class:
     public void setBudget(Integer budget) { this.budget = budget;}
 ```
 As in the case of _ProgettoEntity_, _hash_ and _equals_ methods are overridden from class _Object_.
+
+4) MessaggioEntity
+Class _MessaggioEntity_ maps table "messaggio" in the databases. It contains information regarding the messages sent in the network, that is the text, the stake requested, the sender and the receiver, the project it refers to and the date in which the message was sent. 
+```
+@Entity
+@Table(name = "messaggio", schema = "esercizio1", catalog = "")
+```
+Its private attributes are:
+```
+    private int id;
+    private String testo;
+    private int stake;
+    private Date data;
+    private AziendaEntity destinatario;
+    private AziendaEntity mittente;
+    private ProgettoEntity progetto;
+```
+The entity holds a @ManyToOne relationship with both the receiver and the sender of the message, respectively mapped by fields "destinatario_id" and "mittente_id":
+```
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "destinatario_id", nullable = false)
+```
+```
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "mittente_id", nullable = false)
+```
+Moreover, there might be multiple messages related to the same project, and thus the underlying @ManyToOne relationship between _MessaggioEntity_ and _ProgettoEntity_, held in field "progetto_id" of the table, is expressed in this way: 
+```
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "progetto_id", nullable = false)
+```
+The primary key of the table is the identificator _id_ of the message, and it has to be auto-generated and self-incremented, as specificated in the paramenters of the _@GeneratedValue_ annotation: 
+```
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+```
+The other non-primary keys of the table are defined in the usual way:
+```
+    @Basic
+    @Column(name = "testo", nullable = false, length = 500)
+```
+```
+    @Basic
+    @Column(name = "stake", nullable = false)
+```
+```    
+    @Basic
+    @Column(name = "data", nullable = false)
+``` 
+As usual, _equals_ and _hash_ from Object are overridden.
