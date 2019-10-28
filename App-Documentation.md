@@ -587,7 +587,7 @@ Class _DepositoDati_ operates closest to the front-end layer and shields from cl
 
 
 ![deposito dati scheme](https://github.com/guidogagl/LSMDB/blob/master/img/DepositoDati.png)
-Class DepositoDati inherits some characteristics from the Task0 implementation of the same class, which for further reference can be found in the _SQLConnect_ package. Unlike what happened before, now the reference of _DepositoDati_ used by _Fundracing_ will create first thing a reference to _FundracingManager_ that works as an handler:
+Class DepositoDati inherits some characteristics from the Task0 implementation of the same class in the _SQLConnect_ package. The class _DepositoDati_ uses an istance of _FundracingManager_ to perform queries:
 ```
 fm = new FundracingManager();
         if( !fm.isSetup() ){
@@ -598,21 +598,21 @@ fm = new FundracingManager();
 ```
 Through this reference, it can:
 
--	retrieve information from the Entity Progetto Table in the database and expose it to _Fundracing_, which will then expose them in the Project Table. As discussed in the documentation of the application package, the information shown in the table changes with respect to wheter the user has logged in as an authenticated company or not.
-- insert a new project, by fetching the agency responsible through it (represented in the database as a Azienda Entity) and exploiting the dedicated method of class _Fundracing Manager_:
+- retrieve information from the Progetto Table in the database and expose it to _Fundracing_, which will then expose them in the Project Table.
+- insert a new project:
 ```
         fm.createProject(val.get(0), Integer.parseInt(val.get(1)), val.get(2), ae );
 ```
-- delete an existing project which the requesting agency owns: 
+- delete an existing project: 
 ```
         fm.deleteProject(projectId);
 ```
-- update the stake given to the project. An update will trigger also the update of the overall current funding to the project itself.
+- update the stake of a project
 
-- insert a new agency. This happens after receiving a _submit_ trigger from class _RegistrationForm_ of package _application_.
-- check if an agency is already in the network, by overriding a method which is also employed for the login mechanism, but with a different signature.
+- insert a new agency.
+- check if an agency is already in the network.
 
-- insert a message to another agency in the network, submitting a funding request; the _date_ in which message was sent:
+- send a new message to an agency in the network:
 ```
 java.util.Date utilDate = new java.util.Date();
 java.sql.Date date = new java.sql.Date(utilDate.getTime());
@@ -621,7 +621,7 @@ MessaggioEntity me = fm.createMessage( val.get(3), Integer.parseInt(val.get(4)),
 - delete a message;
 
 - handle the stakes given to the various projects by the agency;
-- handle each project's information which will be shown in the visible interface beneath the Project Table.
+- handle each project's information which will be shown in the Project Table.
 
 **2) FundracingManager**
 
@@ -629,8 +629,8 @@ MessaggioEntity me = fm.createMessage( val.get(3), Integer.parseInt(val.get(4)),
 ![FundracingManager scheme](https://github.com/guidogagl/LSMDB/blob/master/img/DepositoDati(1)(1).jpg)
 
 
-Class _FundracingManager_, responsability-wise, represents an intermediary between _DepositoDati_, which is more intertwined with the frontend application side, and _FundracingEntityManager_, which deals directly with the various entities of _jpaEntity_ package.
-It has a set of private parametric methods which allow CRUD operations (insert, delete, update and read) by passying to its reference of class _FundracingEntityManager_ to concretely carry out those functionalities by handling entities belonging to the jpaEntities package. This is made possible by the means of an EntityManagerFactory which gets initialised inside the public constructor of the class, by invocking a dedicated private method:
+Class _FundracingManager_, represents an intermediary between _DepositoDati_ and _FundracingEntityManager_.
+It has a set of private methods which allow CRUD operations (insert, delete, update and read). This is made possible by the means of an EntityManagerFactory which gets initialised inside the public constructor of the class, by invocking a dedicated private method:
 ```
 factory = Persistence.createEntityManagerFactory("esercizio1");
 ```
@@ -642,18 +642,16 @@ if(fem == null){
      return null;
         }
 ```
-The parametrisation <T> allows the decuplication between the core operations, which remain the same regardless of the actual Entity employed (Azienda, Progetto, Messaggio or Finanziamento) and the use of FundracingManager's public crud methods, which have different name and signature depending on the DepositoDatis's method they are invocked in.
 Let us analyse as an example the case of _agency deletion_.
 The public method will receive as parameter the name of the agency to be deleted and shall invoke method delete, 
 ```
 AziendaEntity ret = fem.delete(AziendaEntity.class, nomeAzienda);
 ```
-whose parametrized corrispondent requires the specification of a class and of a String, both of parametrized type T.
 ```
 private <T> T delete(Class<T> classTable, int id){
 ```
 Class _FundracingManager_ also exposes a parametrized <T> query mechanism,.
-It is presented one method that delegates to an instance of FundracingEntityManager the responsability to pratically execute the query in the String passed as argument on the table of the database indicated by the actual entity involved, represented here by parameter T.
+It is presented one method that delegates to an instance of FundracingEntityManager the responsability to pratically execute the query in the String passed as argument on the table of the database indicated by the actual entity involved.
 ```
 List<T> res = fem.query( tableClass, sql);
 ```
@@ -661,15 +659,8 @@ It is also made possible to return an element of type T, e.g. a table containing
 ```
 T res = fem.singleResultQuery( tableClass, sql );
 ```
-In the unparametrized methods, specified for each kind of actual type (long or entity) involved, it will appear as such (here as an example we consider a fragment from the method updating the stakes of a given project used in DepositoDati).
-```
-FinanziamentoEntity finanziamento = fm.singleReturnQuery(FinanziamentoEntity.class, "SELECT f FROM FinanziamentoEntity f WHERE f.progetto =" + idProgetto + "AND f.azienda = '" + agencyName + "'");
-```
-T is necessarely an entity, as shown in the method of class _DepositoDati_ which return the current funsing of the project:
-```
-Long stake = fm.singleReturnQuery(Long.class, sql);
-```
-A method is also presented for checking whether the update or delete operation was successful, by exploiting the number of rows affected by the attempt to execute the query on the table of type Class<T>:
+
+A method is also present for checking whether the update or delete operation was successful, by exploiting the number of rows affected in the attempt to execute the query.
 ```
  int res = fem.queryExecuteQuery( sql);
  fem.close();
@@ -683,23 +674,21 @@ return res;
 ![FundracingEntityManager class](https://github.com/guidogagl/LSMDB/blob/master/img/FundracingEntityManager.jpg)
 
 
-Class _FundracingEntityManager_ works through a reference of class _EntitityManager_ in order to handle entities in a persistent way and to perform CRUD operations and queries on the database, through parametrized <T> methods. 
+Class _FundracingEntityManager_ works through a reference of class _EntitityManager_ in order to handle entities in a persistent way and to perform CRUD operations and queries on the database.
 
-In the overall scheme of the applications, _FundracingEntityManager_'s methods are invoked in the scope an overlying instance of class _FundaracingManager_, which shares with these class methods which have the same signature, but whose only responsability is to invoke class _FundracingEntityManager_'s methods.
 
-In the constructor of the class, an instance of EntityManagerFactory is employed in order to initialize the private attribute of the class _EntitityManager_. Moreover, alerts coming from the _Hibernate_ console are disabled. 
+In the constructor of the class, an instance of EntityManagerFactory is employed in order to initialize the private attribute of the class _EntitityManager_.
 
 ```
-java.util.logging.Logger.getLogger("org.hibernate").setLevel(Level.OFF);
 em = emf.createEntityManager();
 ```
-It is also provided a method for closing the entity manager, so that it may release its persistence context and the other resources.
+It is also provided a method for closing the entity manager.
 
 ```
 if( em != null ) em.close();
 ```
 
-It is also presented a method to check whether the _EntityManager_ object was set up. If the check fail, the query and CRUD enabling methods do not go further with their functionalities. This is way the method - present also in class _FundracingManager_ - that checks wheter the delete or update had a positive outcome (or if, as example, there were no rows to delete - returns an int.
+It is also presented a method to check whether the _EntityManager_ object was set up. If the check fail, the query and CRUD enabling methods do not go further with their functionalities. This method, that checks wheter the delete or update have a positive outcome (or if, as example, there were no rows to delete), return an int if the operation is succesful.
 
 ```
 public int queryExecuteQuery(String sql){
