@@ -5,7 +5,7 @@
 In the perspective of rearranging the data management mechanism of the relational database underneath the application layer, it has been chosen to implement a package _jpaEntities_, exploiting one of the nodal feautures of JPA, that is the concept of _entity_.
 An _entity_ is a Java object which correspond to one table stored in the database. The attributes of each scheme are usually transposed to  attributes of the class, with added notation to specify their role database-wise (e.g. wheter they were a primary key (_@Id_) or just a plain one (_@Basic_). It is also possible to note characteristcs about their relative columns in the database (_@Columns_) and in which relations the entity stands with the others present in the enviroment (respectevily, _@ManytoMany, @OneToMany, @ManytoOne_). If we required of one or more values set not to be stored persistently, we ought to add the notation _@Transient_ to each and every of the concerned attributes.
 As entities are also _classes_, methods of the class can also be specified, not only _setters_ and _getters_ for the attributes, but also for equality checks between instances of the same class.
-Annotation @Table specifies the _primary_ table of the entity. Default values are provided for by _javax.persistence_ for each possible parameter of the specification.
+Annotation @Table specifies the name of the table in the database. Default values are provided for by _javax.persistence_ for each possible parameter of the specification.
 All the entities are managed in the overlaying layer by instances of the classes of the _jpaConnect_ package.
 The framework _Hibernate_ is used as to guarantee persistency, as it allows the representation of database objects inside a Java applicative.
 
