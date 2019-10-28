@@ -494,7 +494,8 @@ The main aim of class RegistrationForm is to provide the user with a mechanism t
 - The ZIP code, as for the specifi constraints given to attribute _cap_ in the scheme of table _Agenzia_, must be a numeric sequence.
 - All fields must be filled before submitting the form.
 
-
+To button _submit_ is associated the mechanism to check wheter the information provided in the registration forrm is corrected, with respect to the criteria mentioned above. Warning messages appear depending on the detected violation.
+Button _discard_ simply closes the window.
 
 ### Back End
 Le classi sono state strutturate usando il linguaggio Java 
@@ -844,36 +845,36 @@ Class _RegistrationForm_ extends class _JFrame_ from _javax.swing_ package.
 Package-visibility attributes:
 
 
--**nameAgency:Label**
--**address:JLabel**
--**ZIP:JLabel**
--**password:JPasswordField**
--**confirm_password:JPasswordField**
--**name_field:JTextField**
--**address_field:JTextField**
--**ZIP_field:JTextField**
--**url:JTextField**
--**insertUrl:JLabel**
--**urlLogo:JLabel**
--**urlLogo_field:JTextField()**
+- nameAgency:Label
+- address:JLabel
+- ZIP:JLabel
+- password:JPasswordField
+- confirm_password:JPasswordField
+- name_field:JTextField
+- address_field:JTextField
+- ZIP_field:JTextField
+- url:JTextField
+- insertUrl:JLabel
+- urlLogo:JLabel
+- urlLogo_field:JTextField()
 
 Private attributes
 
 
--**submit:JButton**
--**discard:JButton**
--**deposito:DepositoDati**
+- submit:JButton
+- discard:JButton
+- deposito:DepositoDati
 
 Public attribute
 
 
--**interfaccia:Interface**
+- interfaccia:Interface
 
 Public methods
 
-- **subimit(void):JButton
-- **discard(void):JButton**
--  **public RegistrationForm()** - the constructors sets the events associated with the _submit_ and _discard_ buttons and delegates the setting of its view to its instance of class _Interface_. 
+- subimit(void):JButton
+- discard(void):JButton
+- public RegistrationForm() - the constructors sets the events associated with the _submit_ and _discard_ buttons and delegates the setting of its view to its instance of class _Interface_. 
 
 
 # Interface
