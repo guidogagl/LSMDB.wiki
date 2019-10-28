@@ -9,7 +9,7 @@ All the entities are managed in the overlaying layer by instances of the classes
 The framework _Hibernate_ is used as to guarantee persistency, as it allows the representation of database objects inside a Java applicative.
 INSERIRE SCHEMA
 
-** 1)AgenziaEntity **
+**1)AgenziaEntity**
 
 Class AgenziaEntity represents the table _Agenzia_ in the database. From its private attributes:
 
