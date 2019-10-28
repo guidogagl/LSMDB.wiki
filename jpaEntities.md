@@ -8,7 +8,6 @@ As entities are also _classes_, methods of the class can also be specified, not 
 Annotation @Table allows you to specify the details of the table that will be used to persist the entity in the database. All the entities are managed in the overlaying layer by instances of the classes of the _jpaConnect_ package.
 The framework _Hibernate_ is used as to guarantee persistency, as it allows the representation of database objects inside a Java applicative.
 
-![schema ent](https://github.com/guidogagl/LSMDB/blob/master/img/entities.jpg)
 
 **1)AziendaEntity**
 
@@ -104,8 +103,8 @@ Similarly, all the other columns of the table are defined:
 ```
 with their corrispective _getter_ and _setter_ methods:
 ```
-    public AziendaEntity getAzienda(){ return this.azienda ;};
-    public void setAzienda(AziendaEntity _azienda){ this.azienda = _azienda; };
+    public AziendaEntity getAzienda(){ return this.azienda ;}
+    public void setAzienda(AziendaEntity _azienda){ this.azienda = _azienda; }
     public int getId() { return id;}
     public void setId(int id) { this.id = id;}
     public String getNome() { return nome;}
@@ -114,3 +113,37 @@ with their corrispective _getter_ and _setter_ methods:
     public String getDescrizione() { return descrizione;}
     public void setDescrizione(String descrizione) { this.descrizione = descrizione;}
 ```
+# FinanziamentoEntity
+Class _FinanziamentoEntity_ maps the table "finanziamento". 
+```
+@Table(name = "finanziamento", schema = "esercizio1", catalog = "")
+```
+Its private attributes, drawn from the fields of the corresponding table, are:
+```
+    private int id;
+    private Integer budget;
+    private AziendaEntity azienda;
+    private ProgettoEntity progetto;
+```
+It holds a @ManyToOne relationship with _AziendaEntity_ mapped on field "azienda_id" in the scheme of the tables, which corresponds to attribute azienda:AziendaEntity in the Java class. As before, the _fetch_ mechanism is set to _lazy_.
+```
+@ManyToOne(fetch = FetchType.LAZY)
+@JoinColumn(name = "azienda_id", nullable = false)
+```
+The @ManyToOne relationship with _ProgettoEntity_ is linked to the field "progetto_id", once again loaded in a _lazy_ way.
+
+@ManyToOne(fetch = FetchType.LAZY)
+@JoinColumn(name = "progetto_id", nullable = false)
+```
+_Getter_ and _setter_ methods are definded for all the attributes of the class:
+```
+    public AziendaEntity getAzienda(){ return this.azienda ;}
+    public void setAzienda(AziendaEntity _azienda){ this.azienda = _azienda; }
+    public ProgettoEntity getProgetto(){ return this.progetto ;}
+    public void setProgetto(ProgettoEntity _progetto){ this.progetto = _progetto; }
+    public int getId() { return id;}
+    public void setId(int id) { this.id = id;}
+    public Integer getBudget() { return budget;}
+    public void setBudget(Integer budget) { this.budget = budget;}
+```
+As in the case of _ProgettoEntity_, _hash_ and _equals_ methods are overridden from class _Object_.
