@@ -84,10 +84,35 @@ The private attributes of the class:
     private AziendaEntity azienda;
 ``` 
 are coupled in the keys of the table, with the aforementioned syntax. 
-Between _ProgettoEntity_ and _AziendaEntity_ exist a _@ManyToOne_ relationship, through the "id_azienda" field. Since the relation lies on the value of that attribute, which is primary key for _azienda_, it is a _@JoinColumn _ whose values cannot be null.
+Between _ProgettoEntity_ and _AziendaEntity_ exist a _@ManyToOne_ relationship, through the "id_azienda" field. Since the relation lies on the value of that attribute, which is primary key for _azienda_, it is a _@JoinColumn _ whose values cannot be null. The _fetch_ strategy related to the relationship is set to _lazy_.
 ``` 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "azienda_id", nullable = false)
+``` 
+For the primary key of table _progetto_, that is the unique numerical identifier, the values are automatically generated in a self-incremental way, as noted in the value of parameter _strategy_ in annotation _@GeneratedValue_:
+```
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+```
+Similarly, all the other columns of the table are defined:
+```
+    @Basic
+    @Column(name = "nome", nullable = true, length = 500)
+```
+```
+   @Basic
+   @Column(name = "budget", nullable = true)
+```
+```
+    @Basic
+    @Column(name = "descrizione", nullable = true, length = 500)
+```
+with their corrispective _getter_ and _setter_ methods:
+
     public AziendaEntity getAzienda(){ return this.azienda ;};
     public void setAzienda(AziendaEntity _azienda){ this.azienda = _azienda; };
-``` 
+    public int getId() { return id;}
+    public void setId(int id) { this.id = id;}
+    public String getNome() { return nome;}
+    public void setNome(String nome) { this.nome = nome;}
+    public Integer getBudget() { return budget;}
