@@ -575,6 +575,46 @@ Nel caso in cui si voglia effettuare una chiamata con statement di tipo Prepared
 # Implementation
 
 ## Database Implementation (JPA)
+# jpaConnect
+JpaConnect is a package containing three classes (_DepositoDati_, _FundracingManager_, _FundracingEntityManager_) which act as intermediaries between package _application_ and the database, whose tables are mapped onto the Java code by package _entities_.
+
+![jpaConnect Class Scheme](https://github.com/guidogagl/LSMDB/blob/master/img/jpaConnect-1.png)
+
+
+**1) DepositoDati**
+
+
+![deposito dati scheme](https://github.com/guidogagl/LSMDB/blob/master/img/DepositoDati.png)
+Class _DepositoDati_ uses an instance of _FundracingManager_ to perform queries:
+```
+fm = new FundracingManager();
+        if( !fm.isSetup() ){
+            System.out.print("Impossibile creare il manager del database \n");
+            return null;
+        }
+
+```
+Through this reference, it can:
+
+- retrieve information from table _progetto_ in the database and expose it to _Fundracing_, which will then show them in the Project Table.
+- insert a new project:
+```
+        fm.createProject(val.get(0), Integer.parseInt(val.get(1)), val.get(2), ae );
+```
+- delete an existing project: 
+```
+        fm.deleteProject(projectId);
+```
+- update the stake of a project
+- insert a new agency.
+- check if an agency is already in the network.
+- send a new message to an agency in the network:
+```
+MessaggioEntity me = fm.createMessage( val.get(3), Integer.parseInt(val.get(4)), date, aeMitt, aeDest, pe );
+```
+- delete a message;
+- handle the stakes given to the various projects by the agency;
+- handle each project's information which will be shown in the Project Table.
 
 
 ## Class Implementation 
