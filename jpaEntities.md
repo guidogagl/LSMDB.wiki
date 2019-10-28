@@ -5,6 +5,7 @@
 In the perspective of rearranging the data management mechanism of the relational database underneath the application layer, it has been chosen to implement a package _jpaEntities_, exploiting one of the nodal feautures of JPA, that is the concept of _entity_.
 An _entity_ is a Java object which may correspond to one or more Java tables. The attributes of each scheme are usually transposed to  attributes of the class, with added notation to specify their role database-wise (e.g. wheter they were a primary key (_@Id_) or just a plain one (_@Basic_). It is also possible to note characteristcs about their relative columns in the database (_@Columns_) and in which relations the entity stands with the others present in the enviroment (respectevily, _@ManytoMany, @OneToMany, @ManytoOne_). If we required of one or more values set not to be stored persistently, we ought to add the notation _@Transient_ to each and every of the concerned attributes.
 As entities are also _classes_, methods of the class can also be specified, not only _setters_ and _getters_ for the attributes, but also for equality checks between instances of the same class.
+Annotation @Table specifies the _primary_ table of the entity. Default values are provided for by _javax.persistence_ for each possible parameter of the specification.
 All the entities are managed in the overlaying layer by instances of the classes of the _jpaConnect_ package.
 The framework _Hibernate_ is used as to guarantee persistency, as it allows the representation of database objects inside a Java applicative.
 
@@ -13,7 +14,13 @@ INSERIRE SCHEMA
 
 **1)AgenziaEntity**
 
-Class _AgenziaEntity_ represents the table _Agenzia_ in the database. For each of its private attributes:
+Class _AgenziaEntity_ represents the table _Agenzia_ in the database, as specified by annotation _@Table_. The _name_ of the table in the database is _azienda_ and it is noted that it belongs to schema _esercizio1_. Its _catalog_ has default value "".
+
+```
+@Table(name = "azienda", schema = "esercizio1", catalog = "")
+
+```
+Its private attributes:
 
 ```
 private String nomeAzienda;
@@ -23,7 +30,7 @@ private String indirizzo;
 private Integer cap;
 private String password;
 ```
-its scheme is defined in this way:
+will correspond to columns in the database:
 ```
 @Id
 @Column(name = "nomeAzienda", nullable = false, length = 500)
@@ -60,3 +67,5 @@ _Getter_ and _setter_ methods are specified for each and every attribute, for re
     public void setPassword(String password) {this.password = password;}
 ```
 **2)ProgettoEntity**
+
+The entity corresponds to table _progetto_ in the database, that is to a project presented by a company belonging to 
