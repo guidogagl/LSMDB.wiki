@@ -88,18 +88,16 @@ For the primary key of table _progetto_, that is the unique numerical identifier
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
 ```
-Similarly, all the other columns of the table are defined:
-```
-    @Basic
-    @Column(name = "nome", nullable = true, length = 500)
-```
+Similarly, all the other columns of the table are defined as follows:
 ```
    @Basic
+   @Column(name = "nome", nullable = true, length = 500)
+
+   @Basic
    @Column(name = "budget", nullable = true)
-```
-```
-    @Basic
-    @Column(name = "descrizione", nullable = true, length = 500)
+
+   @Basic     
+   @Column(name = "descrizione", nullable = true, length = 500)
 ```
 with their corrispective _getter_ and _setter_ methods:
 ```
@@ -113,12 +111,17 @@ with their corrispective _getter_ and _setter_ methods:
     public String getDescrizione() { return descrizione;}
     public void setDescrizione(String descrizione) { this.descrizione = descrizione;}
 ```
-3) FinanziamentoEntity
+**3) FinanziamentoEntity**
+
+
 Class _FinanziamentoEntity_ maps the table "finanziamento". 
+
 ```
 @Table(name = "finanziamento", schema = "esercizio1", catalog = "")
 ```
+
 Its private attributes, drawn from the fields of the corresponding table, are:
+
 ```
     private int id;
     private Integer budget;
@@ -132,6 +135,7 @@ It holds a @ManyToOne relationship with _AziendaEntity_ mapped on field "azienda
 ```
 The @ManyToOne relationship with _ProgettoEntity_ is linked to the field "progetto_id", once again loaded in a _lazy_ way.
 
+```
 @ManyToOne(fetch = FetchType.LAZY)
 @JoinColumn(name = "progetto_id", nullable = false)
 ```
@@ -158,7 +162,8 @@ _Getter_ and _setter_ methods are definded for all the attributes of the class:
 ```
 As in the case of _ProgettoEntity_, _hash_ and _equals_ methods are overridden from class _Object_.
 
-4) MessaggioEntity
+**4)MessaggioEntity**
+
 Class _MessaggioEntity_ maps table "messaggio" in the databases. It contains information regarding the messages sent in the network, that is the text, the stake requested, the sender and the receiver, the project it refers to and the date in which the message was sent. 
 ```
 @Entity
