@@ -12,7 +12,7 @@ The framework _Hibernate_ is used as to guarantee persistency, as it allows the 
 
 **1)AziendaEntity**
 
-Class _AgenziaEntity_ represents the table _Agenzia_ in the database, as specified by annotation _@Table_. The _name_ of the table in the database is _azienda_ and it is noted that it belongs to schema _esercizio1_. Its _catalog_ has default value "".
+Class _AziendaEntity_ represents the table _Azienda_ in the database, as specified by annotation _@Table_. The _name_ of the table in the database is _azienda_ and it is noted that it belongs to schema _esercizio1_. Its _catalog_ has default value "".
 
 ```
 @Table(name = "azienda", schema = "esercizio1", catalog = "")
@@ -33,11 +33,8 @@ will correspond to columns in the database:
 @Id
 @Column(name = "nomeAzienda", nullable = false, length = 500)
 ```
-Indicates that the column identified by string "nomeAzienda", whose values for each record of the table may no be _null_, is a primary key for the scheme. Let us note that the corrispondence between the identifier of the column and the one of the relative attribute is casual, as they could have different names.
-```
-@Id
-@Column(name = "nomeAzienda", nullable = false, length = 500)
-```
+Indicates that the column identified by string "nomeAzienda", whose values for each record of the table may no be _null_, is a primary key.
+
 The non primary attributes, e.g. _urlLogo_, may hold a null values, and thus the _nullable_ parameter is set to _true_.
 ```
 @Basic
@@ -66,15 +63,15 @@ _Getter_ and _setter_ methods are specified for each and every attribute, for re
 ```
 **2)ProgettoEntity**
 
-The entity corresponds to table _progetto_ in the database, that is to a project presented by a company belonging to the _azienda_ table. As it can be seen on the relationship model above, to one _azienda_ correspond many or more projects, or, conversely, each project corresponds to one and only _azienda_, but there might be many of them.
+The entity corresponds to table _progetto_ in the database, that is to a project presented by a company belonging to the _azienda_ table. As it can be seen on the relationship model above, to one _azienda_ correspond zero or many projects.
 
-As usual, it is specified that class _ProgettoEntity_ is an _@Entity@_ corresponding to a table in _schema_ "esercizio1" named progetto.
+This entity corresponds to the table _progetto_ in the database.
 
 ```
 @Entity
 @Table(name = "progetto", schema = "esercizio1", catalog = "")
 ```
-The private attributes of the class:
+The private attributes of the class are:
 ```
     private int id;
     private String nome;
@@ -82,7 +79,6 @@ The private attributes of the class:
     private Integer budget;
     private AziendaEntity azienda;
 ``` 
-are coupled in the keys of the table, with the aforementioned syntax. 
 Between _ProgettoEntity_ and _AziendaEntity_ exist a _@ManyToOne_ relationship, through the "id_azienda" field. Since the relation lies on the value of that attribute, which is primary key for _azienda_, it is a _@JoinColumn _ whose values cannot be null. The _fetch_ strategy related to the relationship is set to _lazy_.
 ``` 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -118,4 +114,3 @@ with their corrispective _getter_ and _setter_ methods:
     public String getDescrizione() { return descrizione;}
     public void setDescrizione(String descrizione) { this.descrizione = descrizione;}
 ```
-A method for asserting _equality_ between two instances of class _ProgettoEntity_ is defined by @Override, as well as a method for hashing the attributes of the class.
