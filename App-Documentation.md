@@ -492,6 +492,135 @@ return fetchedRows;
 Nel caso in cui si voglia effettuare una chiamata con statement di tipo PreparedStatement, Connection riconosce il tipo della variabile da settare attraverso la direttiva StringUtils.isStriclyNumeric(), per questo motivo in tutta l'applicazione devono essere effettuati dei controlli sui tipi per evitare che compilando campi corrispondenti a stringhe, l'utente inserisca valori numerici, che verrebbero riconosciuti erroneamente da Connection e provocherebbero errori nel database.
 
 
+###MysqlConnect Package
+The two classes of the mysqlConnect package are Connect and DepositoDati.
+
+
+1) Connect
+
+The Connect class has the purpose to hide to the DepositoDati class any information related to the database, so this class realizes the entire back-end level of the application. That's why it only sees the database and it is completely free of everything else. The class provides two public overloaded methods for querying the database. The first makes classic queries through the Statement class, the second prepares queries to make multiple calls efficient through the Prepared Statement class.
+The classic way to perform a query in the Connect class is to create the statement, execute the query, fetch the result and close the statement.
+
+
+```
+Statement stmt = conn.createStatement();
+stmt.execute(queryString);
+ResultSet rs = stmt.getResultSet();
+
+if( numColumns == 0 ) {
+	stmt.close();
+	return null;
+}
+
+List<Vector<String>> fetchedRows =  fetchRows(rs, numColumns);
+
+stmt.close();
+return fetchedRows;
+```
+
+If the resulting table has no columns, the function provides an optimization avoiding to fetch the result.
+Before closing the 'stmt', the fetch of the result is inserted in a list of string vectors, so as not to lose the ResultSets.
+The only alternative to fetching results would be to mix middle-layers and back-ends by creating stmts at the DepositoDati level. To avoid this we opted for the following implementation.
+
+
+```
+PreparedStatement pstmt = conn.prepareStatement(queryString);
+for(int i=0, j = 1; i < data.size() ; i++, j++) 
+	if(StringUtils.isStrictlyNumeric(data.get(i)))
+		pstmt.setInt(j, Integer.parseInt( data.get(i) ) );
+	else
+		pstmt.setString(j, data.get(i));	
+pstmt.execute();
+if( numColumns == 0 ) {
+	pstmt.close();
+	return null;
+}
+ResultSet rs = pstmt.getResultSet();
+if( rs == null) {
+	pstmt.close();
+	return null;
+}
+List<Vector<String>> fetchedRows =  fetchRows(rs, numColumns);
+pstmt.close();		
+return fetchedRows;		
+```
+
+
+If you want to make a call with a PreparedStatement statement, Connection recognizes the type of variable to be set through the directive StringUtils.isStriclyNumeric(), for this reason throughout the application must be carried out checks on the types to prevent that by filling in fields corresponding to strings, the user enters numerical values, which would be recognized incorrectly by Connection and would cause errors in the database.
+
+
+Public Attributes:
+
+- **username : String = root** 
+- **password : String = root**
+- **SSL : String =  &requireSSL=true**
+- **connStr: String**
+- **conn : Connection = null**
+
+
+Private Methods:
+
+- **fetchRows(Result, int) : List<Vector<String>>** - it takes the result set of a query along with the number of columns in the result table and fetches the result on a list, which is then returned by the function
+
+
+Public Methods:
+
+- **Connect()** - constructor, creates a Connection-type connection with the database and assigns it to the private attribute conn
+- **close()** - it closes the connection instantiated by the private attribute conn
+- **query(String, int): List<Vector<String>>** - it executes a query passed by argument and returns the result set in a list. The number of columns in the result table is passed as argument
+- **query(String, int, Vector<String>): List<Vector<String>>** - method in overload with the previous one that executes a query through a preparedStatement. The data to assign to the prepared statement are passed as argument.
+
+
+2)DepositoDati
+
+DepositoDati provides a set of application-dependent methods to query the database and return to the front-end the information it needs.
+The classic method by which DepositoDati interrogates the database is to write the desired query by the user, build an instance of Connect, call a method of Connect and close the connection:
+
+```
+ String sql = " SELECT * FROM ANYWHERE ; ";
+ Connect conn = new Connect();
+ 
+ List<Vector<String>> result = conn.query(sql, numeroColonneTabellaResult);
+ 
+ conn.close();
+```
+
+
+Private Attributes:
+
+- **conn : Connect = null**
+
+
+
+Private Methods:
+
+- **getRowTableProjects(String, Vector<string>):List<RowTableProjects>** - returns the information related to the projects, which will be shown within the table of projects
+- **getRowTableMessage(String, Vector<string>):List<RowTableMessage>** - returns the information related to the messages, which will be shown within the table of messages
+
+
+Public Methods:
+
+- getProjects(String, Vector<string>):List<RowTableProjects> - returns information about the projects in the network, calculates the progress and funding invested by the user who logged in (the name of the company logged in is passed as an argument)
+- getMessage(String, Vector<string>):List<RowTableMessage> - returns all messages received from the user who logged in(the name of the company logged in is passed as an argument)
+- getDescriptionMessage(int):String - returns the description of the message whose id is passed as an argument to the function
+- getSommaStakes(int):int - returns the sum of all funding received for the project whose id is passed as an argument to the function
+- getProgress(int):double - calculates the progress of the project whose id is passed as an argument to the function
+- getProjectsWithoutStake:List<RowTableProjects> - returns the list of projects in the network, without showing the funding received from each of them
+- insertProject(Vector<String> val): void - allows you to insert a new project into the database. The values to be inserted are passed as argument to the function
+- iAmOwner(int, String): boolean - checks if the user who logged in (passed as the function argument) is the owner of the project whose id is passed as the function argument
+- myStake(String, int): Boolean - checks if the company that logged(whose name is the argument to the function) in has made funding for the project whose id is passed as an argument of the function
+- deleteProject(int):void - it deletes the project whose id is passed as the argument of the function
+- deleteMessage(int):void - it deletes the message whose id is passed as the argument of the function
+- getAgency(String, String): Vector<String> - checks if the company name and password passed as argument are correct and in case of positive outcome returns all company information
+- getDescriptionProject(int): String - this method returns the description of the project whose id is passed as an argument of the function
+- deleteMyStake(int, String): void - deletes the funding made by the agency on a project both passed as argument
+- updateStake(int, String, int): void - The function is passed as arguments the value of the stake, the name of the company, the id of the project to be funded and a Boolean value that if true adds to the stake in the database the one passed as argument, otherwise updates it with that value. If there is no funding from the company for the project, this is created
+- getProject(int): List<Vector<String>> - returns the informations relative to the project whose id is passed as argument of the function
+- getListAgency(): List<String> - returns all the agencies in the database
+- insertMessage(Vector<String>):void - inserts in the database a new message containing the data passed as argument
+
+
+
 ## Database Modeling
 The ER schema in the figure shows the relational structure of the database implemented by the Mysql server of the application.
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/ER.png)
