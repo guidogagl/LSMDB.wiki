@@ -27,7 +27,7 @@ The system has to performs, every 5 seconds, the following operations:
 
 **(ii)** Real-time fetching of the requests received by the agency that logged in and their insertion in the message table
 
-**(iii)** Real-time fetching of new agency subscribed in the network 
+**(iii)** Real-time fetching of new agencies subscribed in the network 
 
 
 ### Functional requirements
@@ -40,7 +40,7 @@ The system has to allow the users to carry out basic functions such as:
 
 **(iii)** to accept or refuse request messages
 
-**(iv)** to update,delete a stake or delete a project
+**(iv)** to update,delete a project if it's the owner or delete its stake on it if it's not
 
 The fundracing application has to manage several projects, with relative informations, insered by a network of agencies
 
