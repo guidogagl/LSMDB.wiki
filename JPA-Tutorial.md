@@ -95,4 +95,4 @@ In questo modo l'entità ProgettoEntity contiene al suo interno una lista di fin
 Prendendo ad esempio lo schema di cui sopra, potrebbe essere interessante per la nostra applicazione venire a conoscenza semplicemente dei finanziamenti effettuati per ogni progetto.
 In questo caso per Hibernate sarebbe conveniente utilizzare unicamente una relazione unidirezionale: in questo caso basterebbe infatti accedere a ProgettoEntity, senza effettuare ulteriori call sul database.
 
-![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/JPA_Tutorial.pdf)
+![JPA Tutorial](https://github.com/guidogagl/LSMDB/blob/master/JPA_Tutorial.pdf)
