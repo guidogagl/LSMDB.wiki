@@ -176,7 +176,7 @@ MyFoundracing is a distributed application based on a centralized server. The ap
 
 ![Class diagram](https://github.com/guidogagl/LSMDB/blob/master/img/classDiagram.png)
 
-### Front End
+### ApplicationFront Package
 
 The classes have been implemented using the Java programming language.
 The software mechanism developed offers the user an interactive interface through which he can "work" within the network of companies.
@@ -198,6 +198,14 @@ Group root = new Group(tf_companyName,tf_password, login, table_title, table, de
         stage.setScene(scene);
         stage.show();
 ```
+
+Public Methods
+
+- start(Stage stage): void - method that allows the application to be started.
+- main(String[] args): void
+- selectTableRow():void - the function uses a handler, able to detect the selection of a row table, in order to return the information contained in that row
+- selectTableMessages():void - the function uses a handle, able to detect the selection of a row table, in order to return the information contained in that row
+- inizializeChoiceBox(): void - the function initializes the drop-down menu with the list of companies in the database
 
 **2)TableProjects**
 
@@ -249,59 +257,31 @@ public void updateProjects(List<RowTableProjects> projects) {
     }
 ```
 
+Private attributes:
+- projectsList:ObservableList<RowTableProjects> - This attribute represents a list containing all the rows in the table.
+
+Public Methods:
+- TableProjects() - class constructor, inizializes the table columns and then adds them to the table
+- updateProjects(List<RowTableProjects> projects):void - This function clears all the content of the table and replaces it with the informations stored in the List passed as argument.
+
 **3)TableMessage**
 
 Specular of TableProject but for messages, it is the table of the application that will show all the requests for financing received from the company that has logged in.
-It also has a constructor in which all the columns are initialized
+It also has a constructor in which all the columns are initialized and a function that updates the contents of the table
+
+Private attributes:
+
+- **messagesList: ObservableList\<RowTableMessage>**
+This attribute represents a list containing all the rows in the table. 
+
+Public methods:
+
+- **TableMessage()** - class constructor, inizializes the table columns and then adds them to the table
+- **updateMessages(List\<RowTableMessage> messages):void** - This function clears all the content of the table and replaces it with
+the informations stored in the List passed as argument.
 
 
-```
-setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
-		
-		TableColumn Id_Project = new TableColumn("ID Project"); 
-		Id_Project.setCellValueFactory(new PropertyValueFactory<>("id_project")); 
-		Id_Project.setStyle("-fx-alignment: CENTER;");
-		
-    	TableColumn Id_Message = new TableColumn("ID Message"); 
-    	Id_Message.setCellValueFactory(new PropertyValueFactory<>("id")); 
-    	Id_Message.setStyle("-fx-alignment: CENTER;");
-    	Id_Message.setVisible(false);
-		
-		TableColumn Mittente = new TableColumn("Azienda Mittente"); 
-    	Mittente.setCellValueFactory(new PropertyValueFactory<>("mittente")); 
-    	Mittente.setStyle("-fx-alignment: CENTER;");
-    	
-    	TableColumn Data = new TableColumn("Data"); 
-    	Data.setCellValueFactory(new PropertyValueFactory<>("data")); 
-    	Data.setStyle("-fx-alignment: CENTER;");
-    	
-    	TableColumn Messaggio = new TableColumn("Messaggio"); 
-    	Messaggio.setCellValueFactory(new PropertyValueFactory<>("messaggio")); 
-    	Messaggio.setStyle("-fx-alignment: CENTER;");
-    	
-    	TableColumn Stake = new TableColumn("Stake"); 
-    	Stake.setCellValueFactory(new PropertyValueFactory<>("stake")); 
-    	Stake.setStyle("-fx-alignment: CENTER;");
-    	
-    	messagesList = FXCollections.observableArrayList();
-    	setItems(messagesList);
-        getColumns().addAll(Id_Message, Id_Project, Mittente, Data, Messaggio, Stake);
-
-```
-
-and a function that updates the contents of the table
-
-
-```
-
-public void updateMessages(List<RowTableMessage> messages) {
-		messagesList.clear();
-		messagesList.addAll(messages);
-    	
-    }
-```
-
-### Middle Layer
+### ApplicationMiddle
 
 The classes have been implemented using the Java programming language.
 The 'Middle Layer' includes all those classes that provide support for front end classes, but without interacting directly with the user.
@@ -311,67 +291,69 @@ Specifically, the classes of Middle Layer are:
 
 **1) RowTableProject**
 
-This is a typical Java construct recalcitrant the structure of the columns of the table of projects. The private fields represent the content of the various columns of the TableProgects table
-
-```
-	private final SimpleIntegerProperty id_project;
-	private final SimpleStringProperty nome;
-	private SimpleStringProperty progress;
-	private final SimpleIntegerProperty budget;
-	private SimpleIntegerProperty stake;
-	private final SimpleStringProperty azienda;
-```
-
-In addition to the constructor, in which these private fields are initialized, there are also get methods necessary for filling the table
+This is a typical Java construct imitating the structure of the columns of the table of projects. The private fields represent the content of the various columns of the TableProgects table. In addition to the constructor, in which these private fields are initialized, there are also get methods necessary for filling the table
 
 
-```
-	public Integer getId_project() {return id_project.get();}
-	public String getNome() {return nome.get();}
-	public String getProgress() {return progress.get();}
-	public Integer getBudget() {return budget.get();}
-	public Integer getStake() {return stake.get();}
-	public String getAzienda() {return azienda.get();}
-```
+
+Public attributes:
+
+- **id_project:SimpleIntegerProperty**
+- **nome:SimpleStringProperty**
+- **progress:SimpleStringProperty**
+- **budget:SimpleIntegerProperty**
+- **stake:SimpleIntegerProperty**
+- **azienda:SimpleStringProperty**
+
+Each attribute is a column in the table.
+
+Public methods:
+
+- **RowTableProjects(int ID_Project, String name_project, String progress, int total_budget, int stake, String name_owner)** - class constructor, it converts the attribute passed as argument in SimpleXProperty, where X is the type of the argument
+- **getId_project():Integer** - returns the private field 'id_project' of the class
+- **getNome():String** - returns the private field 'nome' of the class
+- **getProgress():String** - returns the private field 'progress' of the class
+- **getBudget():Integer** - returns the private field 'budget' of the class
+- **getStake():Integer** - returns the private field 'stake' of the class
+- **getAziendaMessaggio():String** - returns the private field 'azienda' of the class
 
 
 **2)RowTableMessages**
 
-This is the symmetrical class of RowTableProject but for messages. Even this class has a constructor in which are initialized all the private fields, each related to a column of the TableMessage table.
-
-```
-        private SimpleIntegerProperty id; 
-	private SimpleIntegerProperty id_project;
-	private SimpleStringProperty data;
-	private SimpleStringProperty mittente;
-	private SimpleStringProperty destinatario;
-	private SimpleStringProperty messaggio;
-	private SimpleIntegerProperty stake;
-```
-
-and the get methods used to fill the table
+This is the symmetrical class of RowTableProject but for messages. Even this class has a constructor in which are initialized all the private fields, each related to a column of the TableMessage table, and the get methods used to fill the table.
 
 
-```
-	public int getId() {return id.get();}
-	public int getId_project() {return id_project.get();}
-	public String getData() {return data.get();}
-	public String getMittente() {return mittente.get();}
-	public String getDestinatario() {return destinatario.get();}
-	public String getMessaggio() {return messaggio.get();}
-	public int getStake() {return stake.get();}
-```
+Public attributes:
+
+- **id:SimpleIntegerProperty**
+- **id_project:SimpleIntegerProperty**
+- **data:SimpleStringProperty**
+- **mittente:SimpleStringProperty**
+- **destinatario:SimpleStringProperty**
+- **messaggio:SimpleStringProperty**
+- **stake:SimpleIntegerProperty**
+
+Each attribute is a column in the table.
+
+Public methods:
+
+- **RowTableMessage(int id, int id_project, String data, String mittente, String destinatario, String messaggio,
+	int stake)** - class constructor, it converts the attribute passed as argument in SimpleXProperty, where X is the type of the argument
+- **getId():int** - returns the private field 'id' of the class
+- **getId_project():int** - returns the private field 'id_project' of the class
+- **getData():String** - returns the private field 'data' of the class
+- **getMittente():String** - returns the private field 'mittente' of the class
+- **getDestinatario():String** - returns the private field 'destinatario' of the class
+- **getMessaggio():String** - returns the private field 'messaggio' of the class
+- **getStake():int** - returns the private field 'stake' of the class
 
 
 **3) Interface**
 
-The Interface class takes care of the entire graphic component of the interface. It has a constructor that takes in input all the fields created in the class Fundracing and positions them inside the scene, setting also possible dimensions and specific characteristics.
+The Interface class takes care of the entire graphic component of the interface. It has a constructor that takes in input all the fields created in the class Fundracing and positions them inside the scene, setting also possible dimensions and specific characteristics. Also it has a constructor only for the RegistrationForm.
 
 
-```
-public class Interface {
-
-	Interface(Button login, TextField tf_companyName, Label table_title, TableProjects table, 
+Public Methods:
+- Interface(Button login, TextField tf_companyName, Label table_title, TableProjects table, 
 			TextArea description, TextField name_project, TextField total_budget, Button insert, Button delete,
 			ImageView iv1, TextField stake, Button update, Label name_agency, Label address_agency, Label site_agency,PasswordField tf_password,
 			Label l_agencyName,Label l_password, TableMessage table_message, Label l_stake, Label l_description, Label l_total_budget,
@@ -379,7 +361,7 @@ public class Interface {
 			TextField stake_message, TextField project_message, Label l_stake_message, Label l_project_message, Button send,
 			ChoiceBox choice_agency, Label message_receiver)
 
-```
+- Interface(RegistrationForm form)
 
 
 **4) Gestore**
@@ -458,6 +440,29 @@ Checks are performed on all the inserted data before allowing the insert, that i
 
 The _submit_ button is associated with the mechanism to check whether the information provided in the registration form is correct against the above criteria. Depending on the violation detected, warning messages appear.
 The _discard_ button simply closes the window.
+
+Private attributes:
+- deposito:DepositoDati
+
+Attributes with package visibility:
+- nameAgency:JLabel
+- address:JLabel
+- ZIP:JLabel
+- password:JPasswordField
+- confirm_password:JPasswordField
+- name_field:JTextField
+- address_field:JTextField
+- ZIP_field:JTextField
+- url:JTextField
+- insertPassword:JLabel
+- insertUrl:JLabel
+- urlLogo:JLabel
+- urlLogo_field:JTextField
+- submit:JButton
+- discard:JButton
+
+Public Methods:
+- RegistrationForm(DepositoDati deposito) - class constructor, specifies the operation of the Submit and Discard buttons
 
 
 ### Back End
