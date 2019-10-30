@@ -210,52 +210,8 @@ Public Methods
 **2)TableProjects**
 
 This class builds the table of the application that will show all the projects entered by the various companies in the network.
-It is a typical Java construct that has both a constructor in which all columns are initialized, as shown in the portion of code below,
+It is a typical Java construct that has both a constructor in which all columns are initialized and a function that allows you to update the content visible within the table itself.
 
-
-```
-setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
-    	
-    	TableColumn ID_Project = new TableColumn("ID_Project"); 
-    	ID_Project.setCellValueFactory(new PropertyValueFactory<>("id_project")); 
-    	ID_Project.setStyle("-fx-alignment: CENTER;");
-    	
-    	TableColumn name_project = new TableColumn("name_project"); 
-    	name_project.setCellValueFactory(new PropertyValueFactory<>("nome")); 
-    	name_project.setStyle("-fx-alignment: CENTER;");
-    	
-    	TableColumn progress = new TableColumn("progress"); 
-    	progress.setCellValueFactory(new PropertyValueFactory<>("progress")); 
-    	progress.setStyle("-fx-alignment: CENTER;");
-    	
-    	TableColumn total_budget = new TableColumn("total_budget"); 
-    	total_budget.setCellValueFactory(new PropertyValueFactory<>("budget"));
-    	total_budget.setStyle("-fx-alignment: CENTER;");
-    	
-    	TableColumn stake = new TableColumn("stake"); 
-    	stake.setCellValueFactory(new PropertyValueFactory<>("stake"));
-    	stake.setStyle("-fx-alignment: CENTER;");
-    	
-    	TableColumn name_owner = new TableColumn("name_owner"); 
-    	name_owner.setCellValueFactory(new PropertyValueFactory<>("azienda"));
-    	name_owner.setStyle("-fx-alignment: CENTER;");
-    	
-    	
-    	projectsList = FXCollections.observableArrayList();
-    	setItems(projectsList);
-        getColumns().addAll(ID_Project, name_project, progress, total_budget, stake, name_owner);
-
-```
-
-and a function that allows you to update the content visible within the table itself.
-
-```
-public void updateProjects(List<RowTableProjects> projects) {
-    	projectsList.clear();
-    	projectsList.addAll(projects);
-    	
-    }
-```
 
 Private attributes:
 - projectsList:ObservableList<RowTableProjects> - This attribute represents a list containing all the rows in the table.
@@ -292,7 +248,6 @@ Specifically, the classes of Middle Layer are:
 **1) RowTableProject**
 
 This is a typical Java construct imitating the structure of the columns of the table of projects. The private fields represent the content of the various columns of the TableProgects table. In addition to the constructor, in which these private fields are initialized, there are also get methods necessary for filling the table
-
 
 
 Public attributes:
