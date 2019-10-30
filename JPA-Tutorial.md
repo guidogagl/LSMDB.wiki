@@ -96,3 +96,4 @@ Prendendo ad esempio lo schema di cui sopra, potrebbe essere interessante per la
 In questo caso per Hibernate sarebbe conveniente utilizzare unicamente una relazione unidirezionale: in questo caso basterebbe infatti accedere a ProgettoEntity, senza effettuare ulteriori call sul database.
 
 ![JPA Tutorial](https://github.com/guidogagl/LSMDB/blob/master/JPA_Tutorial.pdf)
+[Project Presentation](https://github.com/guidogagl/LSMDB/blob/master/JPA_Tutorial.pdf "Project Presentation PDF")
