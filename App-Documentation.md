@@ -433,7 +433,7 @@ The classes are implemented using the Java programming language.
 The two classes of the mysqlConnect package are Connect and DepositoDati.
 
 
-1) Connect
+1)Connect
 
 The Connect class has the purpose to hide to the DepositoDati class any information related to the database, so this class realizes the entire back-end level of the application. That's why it only sees the database and it is completely free of everything else. The class provides two public overloaded methods for querying the database. The first makes classic queries through the Statement class, the second prepares queries to make multiple calls efficient through the Prepared Statement class.
 The classic way to perform a query in the Connect class is to create the statement, execute the query, fetch the result and close the statement.
