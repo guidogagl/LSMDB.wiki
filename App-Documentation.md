@@ -428,7 +428,7 @@ The classes are implemented using the Java programming language.
 
 
 
-###MysqlConnect Package
+### MysqlConnect Package
 
 The two classes of the mysqlConnect package are Connect and DepositoDati.
 
@@ -610,6 +610,8 @@ Below are the four tables with detailed explanations of their fields.
 
 # jpaEntities
 
+
+[JPA Tutorial](https://github.com/guidogagl/LSMDB/blob/master/JPA_Tutorial.pdf "JPA Tutorial Presentation PDF")
 
 ## Database Implementation (LevelDB)
 
