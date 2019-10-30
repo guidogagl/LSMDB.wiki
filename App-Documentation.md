@@ -201,11 +201,11 @@ Group root = new Group(tf_companyName,tf_password, login, table_title, table, de
 
 Public Methods
 
-- start(Stage stage): void - method that allows the application to be started.
-- main(String[] args): void
-- selectTableRow():void - the function uses a handler, able to detect the selection of a row table, in order to return the information contained in that row
-- selectTableMessages():void - the function uses a handle, able to detect the selection of a row table, in order to return the information contained in that row
-- inizializeChoiceBox(): void - the function initializes the drop-down menu with the list of companies in the database
+- **start(Stage stage): void** - method that allows the application to be started.
+- **main(String[] args): void**
+- **selectTableRow():void** - the function uses a handler, able to detect the selection of a row table, in order to return the information contained in that row
+- **selectTableMessages():void** - the function uses a handle, able to detect the selection of a row table, in order to return the information contained in that row
+- **inizializeChoiceBox(): void** - the function initializes the drop-down menu with the list of companies in the database
 
 **2)TableProjects**
 
@@ -214,11 +214,11 @@ It is a typical Java construct that has both a constructor in which all columns 
 
 
 Private attributes:
-- projectsList:ObservableList<RowTableProjects> - This attribute represents a list containing all the rows in the table.
+- **projectsList:ObservableList<RowTableProjects>** - This attribute represents a list containing all the rows in the table.
 
 Public Methods:
-- TableProjects() - class constructor, inizializes the table columns and then adds them to the table
-- updateProjects(List<RowTableProjects> projects):void - This function clears all the content of the table and replaces it with the informations stored in the List passed as argument.
+- **TableProjects()** - class constructor, inizializes the table columns and then adds them to the table
+- **updateProjects(List<RowTableProjects> projects):void** - This function clears all the content of the table and replaces it with the informations stored in the List passed as argument.
 
 **3)TableMessage**
 
@@ -308,15 +308,15 @@ The Interface class takes care of the entire graphic component of the interface.
 
 
 Public Methods:
-- Interface(Button login, TextField tf_companyName, Label table_title, TableProjects table, 
+- **Interface(Button login, TextField tf_companyName, Label table_title, TableProjects table, 
 			TextArea description, TextField name_project, TextField total_budget, Button insert, Button delete,
 			ImageView iv1, TextField stake, Button update, Label name_agency, Label address_agency, Label site_agency,PasswordField tf_password,
 			Label l_agencyName,Label l_password, TableMessage table_message, Label l_stake, Label l_description, Label l_total_budget,
 			Label l_project_name, Label messages_received, Button accept, Button refuse, Label l_description_message, TextArea description_message,
 			TextField stake_message, TextField project_message, Label l_stake_message, Label l_project_message, Button send,
-			ChoiceBox choice_agency, Label message_receiver)
+			ChoiceBox choice_agency, Label message_receiver)**
 
-- Interface(RegistrationForm form)
+- **Interface(RegistrationForm form)**
 
 
 **4) Gestore**
@@ -397,27 +397,27 @@ The _submit_ button is associated with the mechanism to check whether the inform
 The _discard_ button simply closes the window.
 
 Private attributes:
-- deposito:DepositoDati
+- **deposito:DepositoDati**
 
 Attributes with package visibility:
-- nameAgency:JLabel
-- address:JLabel
-- ZIP:JLabel
-- password:JPasswordField
-- confirm_password:JPasswordField
-- name_field:JTextField
-- address_field:JTextField
-- ZIP_field:JTextField
-- url:JTextField
-- insertPassword:JLabel
-- insertUrl:JLabel
-- urlLogo:JLabel
-- urlLogo_field:JTextField
-- submit:JButton
-- discard:JButton
+- **nameAgency:JLabel**
+- **address:JLabel**
+- **ZIP:JLabel**
+- **password:JPasswordField**
+- **confirm_password:JPasswordField**
+- **name_field:JTextField**
+- **address_field:JTextField**
+- **ZIP_field:JTextField**
+- **url:JTextField**
+- **insertPassword:JLabel**
+- **insertUrl:JLabel**
+- **urlLogo:JLabel**
+- **urlLogo_field:JTextField**
+- **submit:JButton**
+- **discard:JButton**
 
 Public Methods:
-- RegistrationForm(DepositoDati deposito) - class constructor, specifies the operation of the Submit and Discard buttons
+- **RegistrationForm(DepositoDati deposito)** - class constructor, specifies the operation of the Submit and Discard buttons
 
 
 ### Back End
@@ -537,24 +537,24 @@ Private Methods:
 
 Public Methods:
 
-- getProjects(String, Vector<string>):List<RowTableProjects> - returns information about the projects in the network, calculates the progress and funding invested by the user who logged in (the name of the company logged in is passed as an argument)
-- getMessage(String, Vector<string>):List<RowTableMessage> - returns all messages received from the user who logged in(the name of the company logged in is passed as an argument)
-- getDescriptionMessage(int):String - returns the description of the message whose id is passed as an argument to the function
-- getSommaStakes(int):int - returns the sum of all funding received for the project whose id is passed as an argument to the function
-- getProgress(int):double - calculates the progress of the project whose id is passed as an argument to the function
-- getProjectsWithoutStake:List<RowTableProjects> - returns the list of projects in the network, without showing the funding received from each of them
-- insertProject(Vector<String> val): void - allows you to insert a new project into the database. The values to be inserted are passed as argument to the function
-- iAmOwner(int, String): boolean - checks if the user who logged in (passed as the function argument) is the owner of the project whose id is passed as the function argument
-- myStake(String, int): Boolean - checks if the company that logged(whose name is the argument to the function) in has made funding for the project whose id is passed as an argument of the function
-- deleteProject(int):void - it deletes the project whose id is passed as the argument of the function
-- deleteMessage(int):void - it deletes the message whose id is passed as the argument of the function
-- getAgency(String, String): Vector<String> - checks if the company name and password passed as argument are correct and in case of positive outcome returns all company information
-- getDescriptionProject(int): String - this method returns the description of the project whose id is passed as an argument of the function
-- deleteMyStake(int, String): void - deletes the funding made by the agency on a project both passed as argument
-- updateStake(int, String, int): void - The function is passed as arguments the value of the stake, the name of the company, the id of the project to be funded and a Boolean value that if true adds to the stake in the database the one passed as argument, otherwise updates it with that value. If there is no funding from the company for the project, this is created
-- getProject(int): List<Vector<String>> - returns the informations relative to the project whose id is passed as argument of the function
-- getListAgency(): List<String> - returns all the agencies in the database
-- insertMessage(Vector<String>):void - inserts in the database a new message containing the data passed as argument
+- **getProjects(String, Vector<string>):List<RowTableProjects>** - returns information about the projects in the network, calculates the progress and funding invested by the user who logged in (the name of the company logged in is passed as an argument)
+- **getMessage(String, Vector<string>):List<RowTableMessage>** - returns all messages received from the user who logged in(the name of the company logged in is passed as an argument)
+- **getDescriptionMessage(int):String** - returns the description of the message whose id is passed as an argument to the function
+- **getSommaStakes(int):int** - returns the sum of all funding received for the project whose id is passed as an argument to the function
+- **getProgress(int):double** - calculates the progress of the project whose id is passed as an argument to the function
+- **getProjectsWithoutStake:List<RowTableProjects>** - returns the list of projects in the network, without showing the funding received from each of them
+- **insertProject(Vector<String> val): void** - allows you to insert a new project into the database. The values to be inserted are passed as argument to the function
+- **iAmOwner(int, String): boolean** - checks if the user who logged in (passed as the function argument) is the owner of the project whose id is passed as the function argument
+- **myStake(String, int): Boolean** - checks if the company that logged(whose name is the argument to the function) in has made funding for the project whose id is passed as an argument of the function
+- **deleteProject(int):void** - it deletes the project whose id is passed as the argument of the function
+- **deleteMessage(int):void** - it deletes the message whose id is passed as the argument of the function
+- **getAgency(String, String): Vector<String>** - checks if the company name and password passed as argument are correct and in case of positive outcome returns all company information
+- **getDescriptionProject(int): String** - this method returns the description of the project whose id is passed as an argument of the function
+- **deleteMyStake(int, String): void** - deletes the funding made by the agency on a project both passed as argument
+- **updateStake(int, String, int): void** - The function is passed as arguments the value of the stake, the name of the company, the id of the project to be funded and a Boolean value that if true adds to the stake in the database the one passed as argument, otherwise updates it with that value. If there is no funding from the company for the project, this is created
+- **getProject(int): List<Vector<String>>** - returns the informations relative to the project whose id is passed as argument of the function
+- **getListAgency(): List<String>** - returns all the agencies in the database
+- **insertMessage(Vector<String>):void** - inserts in the database a new message containing the data passed as argument
 
 
 
