@@ -61,10 +61,34 @@ return List<T> instance
 public <T> T singleReturnQuery(Class<T> tableClass, String sql ){
 ```
 which operates exactly as the above method, except for the fact that the result of the _singleReturnQuery_ operated on the FundracingEntityManager instance is saved on a T object that is then returned.
+
+
 A method is also provided to check wheter the query was successful:
 ```
 public int executeUpdateQuery( String sql )
 ```
 Class FundracingManager also provides both parametrized and type specific CRUD methods. This duality is needed because _DepositoDati_-side only entity-specific methods are invoked on FundracingManager references (e.g. updateAgency) and the responsability to call the corresponding parametrized method relies on _FundracingManager_.
 
+**3)FundracingEntityManager**
+
+Class FundracingEntityManager, as the name suggests, has the responsability to actually manage and perform the CRUD operations and query on the entities. It has no contact with the front-end side of the application, as it is shielded from _DepositoDati_ by _FundracingManager_, and thus presents solely parametrized methods.
+The CRUD operations are performed following this scheme:
+```
+check if EntityManager initialisation was successful (through isSetup() method)
+if successful:
+      initiate transaction on EntityManager reference
+      execute CRUD operation
+      close transaction
+      if EntityNotFoundException exception catched, return null
+if exception of type Exception catched, return null
+```
+The queries, once again differentiated in two methods, depending on wheter a List<T> or a single object of type T is returned, are handled according to this scheme:
+
+```
+check if EntityManager initialisation was successful (through isSetup() method)
+if successful:
+      create query on Entity Manager reference and save the result
+      if NoResultException exception thrown, return null
+      return the result
+```
 
