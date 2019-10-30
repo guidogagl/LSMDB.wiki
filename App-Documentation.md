@@ -139,7 +139,7 @@ Finally, the user can send a new message to a company by entering a text, a stak
 # Use Case
 
 
-![archetture diagram](https://github.com/guidogagl/LSMDB/blob/master/img/usecase.png)
+![archetture diagram](https://github.com/guidogagl/LSMDB/blob/master/img/useCaseDiagram.png)
 
 
 The main actor of the application is an agency chief. The application provides to the user six different main functionalities:
