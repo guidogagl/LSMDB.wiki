@@ -1,4 +1,4 @@
-#jpaEntities
+# jpaEntities
 
 The package _jpaEntities_ maps the actual tables handled by MySQL onto the Java code by exploiting Hibernate and _java.persistence_.
 The entities in our sistem are:
