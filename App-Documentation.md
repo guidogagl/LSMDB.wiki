@@ -489,16 +489,18 @@ Private methods
 
 **5) RegistrationForm**
 
-The main aim of class RegistrationForm is to provide the user with a mechanism to insert all the information concerning its agency, in order to joint the foundraising scheme. Checks are performed on all the inserted data before allowing the insert, that is:
+The main purpose of the RegistrationForm class is to provide the user with a mechanism for registering with the network of companies. During registration, the user is asked for all the information concerning his company, such as name, address, cap, etc.
+Checks are performed on all the inserted data before allowing the insert, that is:
 
 
 - The agency musn't already be enrolled with the same business name in the network.
-- The entered information regarding the password, in fields _password_ and _confirm password_ of the form, must coincide. In return, the class will provide the user with a mechanism to insert the password without showing the single characters;
-- The ZIP code, as for the specifi constraints given to attribute _cap_ in the scheme of table _Agenzia_, must be a numeric sequence.
+- The content of the fields _password_ and _confirm module password_ must be the same(inside the registration form is provided the possibility to enter the password without making visible the individual characters).
+- The CAP must have only numerical values.
 - All fields must be filled before submitting the form.
 
-To button _submit_ is associated the mechanism to check wheter the information provided in the registration forrm is corrected, with respect to the criteria mentioned above. Warning messages appear depending on the detected violation.
-Button _discard_ simply closes the window.
+The _submit_ button is associated with the mechanism to check whether the information provided in the registration form is correct against the above criteria. Depending on the violation detected, warning messages appear.
+The _discard_ button simply closes the window.
+
 
 ### Back End
 Le classi sono state strutturate usando il linguaggio Java 
