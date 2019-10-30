@@ -610,7 +610,7 @@ Below are the four tables with detailed explanations of their fields.
 
 # jpaEntities
 
-### JPA Tutorial
+# JPA Tutorial
 
 [JPA Tutorial](https://github.com/guidogagl/LSMDB/blob/master/JPA_Tutorial.pdf "JPA Tutorial Presentation PDF")
 
