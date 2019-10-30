@@ -19,7 +19,7 @@ The user also has the possibility to send a new message to a company, asking it 
 ## Requirements
 
 
-### Requirements(i)
+### Non-functional requirements
 
 The system has to performs, every 5 seconds, the following operations:
 
@@ -30,7 +30,7 @@ The system has to performs, every 5 seconds, the following operations:
 **(iii)** Real-time fetching of new agency subscribed in the network 
 
 
-### Requirements(ii)
+### Functional requirements
 
 The system has to allow the users to carry out basic functions such as:
 
