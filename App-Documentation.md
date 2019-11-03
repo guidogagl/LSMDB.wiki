@@ -165,7 +165,7 @@ the description and the stake insered until then, and also it can update the sta
 
 ### Software Architecture-MySQL
 
-![SoftwareArchitectureDiagram](https://github.com/guidogagl/LSMDB/blob/master/img/softwareArchitecture.png)
+![SoftwareArchitectureDiagram](https://github.com/guidogagl/LSMDB/blob/master/img/softwareArchitectureMySQLMulti.png)
 
 The application has been designed as a multi-client application. Each company leader has the possibility to launch its own application, which will connect independently with the server side, or the database.
 The program can be divided into 3 macro-components: front-end, middleware and backend.
@@ -192,6 +192,27 @@ The mysqlConnect package consists of the following classes:
 
 
 ### Software Architecture-JPA
+
+![SoftwareArchitectureDiagram](https://github.com/guidogagl/LSMDB/blob/master/img/softwareArchitectureJPAMulti.png)
+
+The software architecture-jpa shares with the software architecture-mysql both the fact of being multi-client and the three-level structure (front end, middleware and backend) whose two out of three are identical (front end and middleware). What distinguishes them is the backend level.
+In this case, in fact, the backend, although it has the same task, is made up of the following packages:
+
+- **JpAEntities** : is a software abstraction of the tables that make up the database, and as such has a class for each of the tables themselves
+- **JPAConnect** : uses the structure provided by the JPAEntities package to interact with the database
+
+
+### Software Architecture-KeyValue
+
+![SoftwareArchitectureDiagram](https://github.com/guidogagl/LSMDB/blob/master/img/softwareArchitectureKVMulti.png)
+
+
+The software architecture, based on the JPA software architecture, fully shares the division into levels and the packages that make up each level. What distinguishes the two architectures is the additional package that makes up the layer
+backend package, namely the lvDBConnect package, which manages the KeyValueDataBase.
+The classes that make up this package are:
+
+- **Connect** : opens the connection with the levelDBStore and provides the operations to interact with it
+- **DepositoDatiLevelDb** : extension of the class DepositoDati present in the JPAConnect, in addition to being able to use its functionality, it offers additional functions that allow the higher level to obtain and write information on the cache
 
 
 
