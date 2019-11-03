@@ -163,9 +163,12 @@ the description and the stake insered until then, and also it can update the sta
 
 # Software Architecture
 
-MyFoundracing is a distributed application based on a centralized server. The application was developed using the Java programming language, and uses a relational database. The relational database was created using SQL language and it is managed through MySQL 8.0.17.
+### Software Architecture-MySQL
 
 ![SoftwareArchitectureDiagram](https://github.com/guidogagl/LSMDB/blob/master/img/softwareArchitecture.png)
+
+The application has been designed as a multi-client application. Each company leader has the possibility to launch its own application, which will connect independently with the server side, or the database.
+The program can be divided into 3 macro-components: front-end, middleware and backend.
 
 The front-end is the part of the program visible to the user and with which he can interact, members of this level are all classes that make up the applicationFront package, so for short:
 - **Fundracing** : the main class, in which all objects that will be displayed are instantiated
@@ -184,6 +187,11 @@ The middle layer is, as the name suggests, an intermediate layer between the fro
 The backend is the "lower" level, which has the ability to create a connection with the database and use it to interact with the database itself through the execution of queries.
 The mysqlConnect package consists of the following classes:
 
+- **Connect** : creates the connection and performs the operations with the database 
+- **DepositoDati** : uses the Connect class functionality to offer functions that can be called from higher levels, so that they can relate to the database
+
+
+### Software Architecture-JPA
 
 
 
