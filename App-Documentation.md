@@ -221,7 +221,8 @@ The classes that make up this package are:
 
 ### Class Diagram
 
-![Class diagram](https://github.com/guidogagl/LSMDB/blob/master/img/classDiagram.png)
+[Class Diagram MySQL](https://github.com/guidogagl/LSMDB/blob/master/img/classDiagramMySQL.pdf "Class Diagram MySQL PDF")
+
 
 ### ApplicationFront Package
 
