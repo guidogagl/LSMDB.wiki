@@ -284,7 +284,7 @@ Public methods:
 the informations stored in the List passed as argument.
 
 
-### ApplicationMiddle
+### ApplicationMiddle Package
 
 The classes have been implemented using the Java programming language.
 The 'Middle Layer' includes all those classes that provide support for front end classes, but without interacting directly with the user.
