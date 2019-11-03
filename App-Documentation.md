@@ -291,6 +291,44 @@ Public methods:
 the informations stored in the List passed as argument.
 
 
+
+**4) RegistrationForm**
+
+The main purpose of the RegistrationForm class is to provide the user with a mechanism for registering with the network of companies. During registration, the user is asked for all the information concerning his company, such as name, address, cap, etc.
+Checks are performed on all the inserted data before allowing the insert, that is:
+
+
+- The agency musn't already be enrolled with the same business name in the network.
+- The content of the fields _password_ and _confirm module password_ must be the same(inside the registration form is provided the possibility to enter the password without making visible the individual characters).
+- The CAP must have only numerical values.
+- All fields must be filled before submitting the form.
+
+The _submit_ button is associated with the mechanism to check whether the information provided in the registration form is correct against the above criteria. Depending on the violation detected, warning messages appear.
+The _discard_ button simply closes the window.
+
+Public attributes:
+- **deposito:DepositoDati**
+- **nameAgency:JLabel**
+- **address:JLabel**
+- **ZIP:JLabel**
+- **password:JPasswordField**
+- **confirm_password:JPasswordField**
+- **name_field:JTextField**
+- **address_field:JTextField**
+- **ZIP_field:JTextField**
+- **url:JTextField**
+- **insertPassword:JLabel**
+- **insertUrl:JLabel**
+- **urlLogo:JLabel**
+- **urlLogo_field:JTextField**
+- **submit:JButton**
+- **discard:JButton**
+
+Public Methods:
+- **RegistrationForm(DepositoDati deposito)** - class constructor, specifies the operation of the Submit and Discard buttons
+
+
+
 ### ApplicationMiddle Package
 
 The classes have been implemented using the Java programming language.
@@ -436,42 +474,6 @@ Private methods
 
 ```
 
-**5) RegistrationForm**
-
-The main purpose of the RegistrationForm class is to provide the user with a mechanism for registering with the network of companies. During registration, the user is asked for all the information concerning his company, such as name, address, cap, etc.
-Checks are performed on all the inserted data before allowing the insert, that is:
-
-
-- The agency musn't already be enrolled with the same business name in the network.
-- The content of the fields _password_ and _confirm module password_ must be the same(inside the registration form is provided the possibility to enter the password without making visible the individual characters).
-- The CAP must have only numerical values.
-- All fields must be filled before submitting the form.
-
-The _submit_ button is associated with the mechanism to check whether the information provided in the registration form is correct against the above criteria. Depending on the violation detected, warning messages appear.
-The _discard_ button simply closes the window.
-
-Private attributes:
-- **deposito:DepositoDati**
-
-Attributes with package visibility:
-- **nameAgency:JLabel**
-- **address:JLabel**
-- **ZIP:JLabel**
-- **password:JPasswordField**
-- **confirm_password:JPasswordField**
-- **name_field:JTextField**
-- **address_field:JTextField**
-- **ZIP_field:JTextField**
-- **url:JTextField**
-- **insertPassword:JLabel**
-- **insertUrl:JLabel**
-- **urlLogo:JLabel**
-- **urlLogo_field:JTextField**
-- **submit:JButton**
-- **discard:JButton**
-
-Public Methods:
-- **RegistrationForm(DepositoDati deposito)** - class constructor, specifies the operation of the Submit and Discard buttons
 
 
 
