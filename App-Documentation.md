@@ -227,7 +227,6 @@ The classes that make up this package are:
 
 <a href="https://github.com/guidogagl/LSMDB/blob/master/img/classDiagramJPA.pdf" target="_blank">PDF.</a>
 
-[go](https://github.com/guidogagl/LSMDB/blob/master/img/classDiagramJPA.pdf){:target="_blank"}
 
 ### ApplicationFront Package
 
