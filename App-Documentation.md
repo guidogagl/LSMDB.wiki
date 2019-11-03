@@ -225,6 +225,7 @@ The classes that make up this package are:
 
 [Class Diagram MySQL](https://github.com/guidogagl/LSMDB/blob/master/img/classDiagramMySQL.pdf "Class Diagram MySQL PDF")
 
+<a href="username.github.io/folder/document.pdf" target="_blank">PDF.</a>
 
 ### ApplicationFront Package
 
