@@ -221,14 +221,12 @@ The classes that make up this package are:
 
 ### Class Diagram
 
-<img src="https://github.com/guidogagl/LSMDB/blob/master/img/classDiagramMySQL.png" height="1000" width=2000" >
-
 ![Class Diagram MySQL](https://github.com/guidogagl/LSMDB/blob/master/img/classDiagramMySQL.png)
 
 [Class Diagram MySQL](https://github.com/guidogagl/LSMDB/blob/master/img/classDiagramMySQL.pdf "Class Diagram MySQL PDF")
 
 <a href="https://github.com/guidogagl/LSMDB/blob/master/img/classDiagramJPA.pdf" target="_blank">PDF.</a>
-
+[download this](https://github.com/guidogagl/LSMDB/blob/master/img/classDiagramJPA.pdf)
 
 ### ApplicationFront Package
 
