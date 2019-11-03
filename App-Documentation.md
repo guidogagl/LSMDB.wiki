@@ -874,7 +874,170 @@ Finally, within the ProjectEntity table, we do not need to keep the list of all 
 
 [JPA Tutorial](https://github.com/guidogagl/LSMDB/blob/master/JPA_Tutorial.pdf "JPA Tutorial Presentation PDF")
 
-## Database Implementation (LevelDB)
+# Database Implementation (LevelDB)
+
+##lvDbConnect Package
+
+The lvDbConnect package consists of two classes: Connect and DepositoDatiLevelDb.
+These classes allow you to create and close a connection with a key-value database, write information into it, read it and delete it.
+Within a key-value database, instances are represented in the following form:
+
+$entity_name:$primary_key_value:$attribute_name = $value
+
+
+**1)Connect**
+
+Within this class are managed the operations of opening and closing the database LevelDB, in addition to the operations of reading, writing and deleting instances.
+
+
+```
+public Connect(){
+    	 options.createIfMissing(true);
+        try {
+            db =  factory.open( new File("levelDbStore"), options);
+        } catch (IOException e) {
+            e.printStackTrace();
+            db = null;
+        }
+    }
+```
+
+This code allows you to use the default configurations of LevelDB and, following its execution, in the home folder of the project, will be created a folder called "levelDbStore", in which the keys and values will be saved in files with the extension .sst.
+Write Batches are used for writing operations to the database, which allow you to perform atomic operations (this means that or the operations are not performed or they are performed completely and in the same order in which they were requested).
+Writing operations are as follows:
+
+```
+creating the Writing batch
+creation of instances to be stored on the batch
+inserting instances into the batch
+batch execution
+```
+
+For the reading operations, instead, a snapshot is used, which stores the status of the database at a certain moment, to avoid inconsistent readings due to the update operations that are made by the threads on the database. The reading of the instances stored in the database is done thanks to the use of the Iterator.
+Within the readEntity function the Iterator is started from the pair $entity_name:$primary_key_value, where the name of the entity and the value of the primary key are passed as arguments to the function. The Iterator allows you to scroll through the list of key-value pairs stored in the database and corresponding to the required search parameters, until an entity with a name different from the required one is reached or the last instance of the database is reached. The following readEntity function returns a list containing all the key-value pairs required if they are present in the database, otherwise it returns an empty list.
+
+
+```
+public List<Vector<String>> readEntity(String entityName, String primaryKey){
+       
+        ReadOptions ro = new ReadOptions();
+        ro.snapshot(db.getSnapshot());
+
+        DBIterator keyIterator = db.iterator();
+        keyIterator.seek(bytes( entityName + ":" + primaryKey ));
+
+        Vector<String> entity = new Vector<String>();
+        if( primaryKey != null )
+            entity.add(primaryKey); 
+
+        List<Vector<String>> resultSet = new ArrayList<Vector<String>>();
+        try {
+            while (keyIterator.hasNext()) {
+                String stored_key = asString(keyIterator.peekNext().getKey()); 
+                String[] keySplit = stored_key.split(":"); 
+
+                if( !keySplit[0].equals(entityName) ){
+                    resultSet.add(entity);
+                    break;
+                }
+
+                if( keySplit[1].equals( primaryKey )  ){
+                    entity.add( asString( db.get( bytes( stored_key ) ) ) );
+                    keyIterator.next();
+                } else
+                    break;
+
+            }
+
+            if( resultSet.isEmpty() && (entity.size() > 1) )
+                resultSet.add(entity);
+
+        }catch(Exception e) {
+        	e.printStackTrace();
+        }
+    	finally {
+    		try {
+	            keyIterator.close();
+	            ro.snapshot().close();
+    		}catch(IOException e) {
+    			e.printStackTrace();
+    		}
+        }
+
+        return resultSet;
+    }
+```
+
+At the end of the operation, the Iterator and the snapshot are closed.
+Finally, the clearEntity function allows you to delete from the database all instances corresponding to a given entity_name, specified as a function parameter.
+
+
+Private attributes:
+
+- **options: Options**
+- **db: DB**
+
+
+Public Methods:
+
+- **isSetup():Boolean** - it checks whether the connection to the database was successful or not
+- **Connect()** - creates the connection to the database
+- **close():void** - closes the connection with the database
+- **clearEntity(String entityName): void** - deletes from the database all the key-value pairs that present as entityName the value passed as argument of the function
+- **writeEntity(String entityName, Vector<String> attributes, Vector<String> values): void** - writes into the key-value database instances using the parameters passed as arguments to the function
+- **readEntity(String entityName, String primaryKey): List<Vector<String>>** - It returns all key-value pairs whose entity_name and primary_key values are equal to those passed as the argument to the function
+
+
+
+**2)DepositoDatiLevelDb**
+
+DepositoDatiLevelDb extends the class DepositoDati, belonging to the jpaConnect package. This class has functions that allow you to update the content of the cache by picking up the information from the database (thus using the functions of the class DepositoDati) and others that return the information in the cache instead.
+The first type of functions reflect the following scheme:
+
+
+```
+get the information from the database
+clear the cache
+update the cache
+```
+
+
+Private attributes:
+
+- **conn:Connect**
+- **agencyAtt:Vector<String>**
+- **projectsAtt:Vector<String>**
+- **messageAtt:Vector<String>**
+
+
+Private Methods:
+- **createConnection():Boolean** - it checks whether the connection to the database was successful or not
+- **getEntityFromLevelDb(String EntityName, String entityID ):Vector<String>** - returns the list of instances present in the cache with the value of Entity name and Primary Key equal to those specified as a function parameter
+- **DepositoDatiLevelDb()** - class constructor, initializes the vectors agencyAtt, projectsAtt and messageAtt with the names of the attributes of the various entities
+- **getAgency(String agencyName):Vector<String>** - it returns cached information about the company whose name is specified as a function parameter
+- **getAgency(String agencyName,String password):Vector<String>** - returns an empty vector in the case in which a company with the name and value of the password specified as argument of the function are not present in the cache, otherwise returns the information of the specified company
+- **insertAgency(Vector<String> val):void** - it inserts the company in the database
+- **getListAgency():List<String>** - returns the list of agencies in the database and updates the related information in the cache
+- **getProjects(String agencyName):List<RowTableProjects>** - returns the list of projects (having as owner the company whose name is specified as a function parameter) that are present in the database and updates the related information within the cache
+- **getProjectsWithoutStake():List<RowTableProjects>** - returns the list of all projects in the database with their progress and updates the information in the cache
+- **getProject(int idProgetto):List<Vector<String>>** - returns information about the project whose id is passed as an argument of the function that are present in the cache
+- **getProgress(int id_progetto):double** - returns the value of the progress relative to the project whose id is passed as the function's argument. To do this, the function uses the information in the database
+- **getDescriptionProject(int id_project):String** - returns the description, present in the cache, relative to the project whose id is passed as argument of the function
+- **iAmOwner(int projectId,String agencyName):boolean** - returns true if the company, whose id is passed as function parameter, is the company owner of the project whose id is passed as function parameter, otherwise it returns false. The function uses the information present in the database
+- **getSommaStakes(int selectedProjectID):int** - returns the sum of the funding received by the project whose id is passed as argument to the function. This information is taken from the cache
+- **getMessages(String agencyName):List<RowTableMessage>** - returns from the database the list of messages having as receiver the company whose name is passed as argument of the function and updates the related information in the cache
+- **getDescriptionMessage(int id_message):String** - returns the description present in the cache and relative to the message whose id is passed as argument of the function
+- **getAgencyBasic(String agencyName, String password, boolean withPassword):Vector<String>** - if the withPassword value is true it returns from the database all the information related to the company whose name and password are passed as argumento to the function. If the withPassword value is false it returns from the database the information of the company whose name is passed as argument to the function
+
+
+
+
+
+
+
+
+
+
 
 
 
