@@ -420,15 +420,14 @@ Public Methods:
 - **RegistrationForm(DepositoDati deposito)** - class constructor, specifies the operation of the Submit and Discard buttons
 
 
-### Back End
+
+### MysqlConnect Package
+
 The classes are implemented using the Java programming language.
 
 
 ![archetture diagram](https://github.com/guidogagl/LSMDB/blob/master/img/backend_diagram.png)
 
-
-
-### MysqlConnect Package
 
 The two classes of the mysqlConnect package are Connect and DepositoDati.
 
