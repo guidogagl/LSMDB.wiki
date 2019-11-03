@@ -221,7 +221,7 @@ The classes that make up this package are:
 
 ### Class Diagram
 
-<img src="https://github.com/guidogagl/LSMDB/blob/master/img/classDiagramMySQL.png" height="1000">
+<img src="https://github.com/guidogagl/LSMDB/blob/master/img/classDiagramMySQL.png" width="2003" height="749">
 
 ![Class Diagram MySQL](https://github.com/guidogagl/LSMDB/blob/master/img/classDiagramMySQL.png)
 
