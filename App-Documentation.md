@@ -876,7 +876,7 @@ Finally, within the ProjectEntity table, we do not need to keep the list of all 
 
 # Database Implementation (LevelDB)
 
-##lvDbConnect Package
+## lvDbConnect Package
 
 The lvDbConnect package consists of two classes: Connect and DepositoDatiLevelDb.
 These classes allow you to create and close a connection with a key-value database, write information into it, read it and delete it.
