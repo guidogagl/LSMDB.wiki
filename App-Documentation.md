@@ -161,6 +161,434 @@ the description and the stake insered until then, and also it can update the sta
  the request.
 
 
+
+
+## Database Modeling
+The ER schema in the figure shows the relational structure of the database implemented by the Mysql server of the application.
+![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/ER.png)
+
+This structure is implemented through the use of four tables
+- **Azienda**
+- **Progetto**
+- **Finanziamento**
+- **Messaggio**
+
+illustrated in detail in the model below
+![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/er_details.png)
+
+Below are the four tables with detailed explanations of their fields.
+
+### Azienda
+- **nomeAzienda** - primary key, each company is supposed to have a different name.
+- **urlLogo** - represents the reference (relative or absolute) to the company logo that is displayed in the application.
+- **urlSito** - represents the reference to the company's website.
+- **indirizzo** 
+- **cap**
+- **password** 
+
+### Progetto
+- **id** - primary key, uniquely identifies the project in the database
+- **nome** - name of the project. It is assigned by the company that creates it ( there may be several projects with the same name )
+- **budget** - sum of money that the company that creates the project wants to obtain through the application to finance the entire project.
+- **descrizione** - description of the project
+- **azienda** - name (companyName) of the company that created the project.
+
+### Finanziamento
+- **id** - primary key, uniquely identifies the funding in the database.
+- **budget** - amount of money that the financing company has decided to invest in the financed project.
+- **azienda** - name (nameCompany) of the company that created the financing.
+- **progetto** - identification ( id ) of the project to be financed
+
+### Messaggio
+- **id** - primary key, uniquely identifies the message in the database.
+- **mittente** - name of the company (companyName) that writes (creates) the message.
+- **destinatario** - name of the company (companyName) receiving the message.
+- **progetto** - identification ( id ) of the project for which you intend to apply for funding through the message.
+- **stake** - the amount of money required to finance the project that is the subject of the message.
+- **data** - date the message was sent.
+
+
+
+# Database Implementation (JPA)
+
+## jpaConnect Package
+
+The JPA Connect package consists of three classes: DepositoDati, FundracingEntityManager and FundracingManager and, together with the jpaEntities package, forms the backend of our application.
+
+
+**1)FundracingEntityManager**
+
+Within this class is created an object type EntityManager, which allows you to insert and remove instances of persistent entities, find entities using their primary key and query the various entities. Functions have also been implemented that allow the various CRUD operations to be performed, using Template classes both as the function's return value and as the type of arguments that are passed to the function itself.
+In this way it is possible to define generic CRUDs, which can be used for any entity, without the need to create a specific function for each entity. An example of a CRUD operation is shown in the following portion of code (Create operation).
+
+
+```
+public <T> T create( T entity ){
+        if( entity == null || em == null)
+            return null;
+
+        try {
+            em.getTransaction().begin();
+            em.persist(entity);
+            em.getTransaction().commit();
+            return entity;
+        } catch(Exception ex){
+            ex.printStackTrace();
+            return null;
+        }
+    }
+```
+
+In this example, the function argument represents the Entity we want to save in our database. 
+Also in the case of the update function the argument that is passed is the Entity on which we want to make changes.
+
+In the case of the read and delete functions, in addition to the id of the Entity that we want to read or delete, we must also pass as argument of the function the type of the class related to the Entity on which we want to perform the operation. This is in fact requested by the find() function, which returns a object belonging to the same class as the one specified as first argument and having as id the value specified as second argument, and by the function getReference(), used during the delete operation.
+
+
+```
+public <T> T read(Class<T> tableClass, int id) {
+        if (em == null)
+            return null;
+
+        T result = null;
+
+        try {
+            em.getTransaction().begin();
+            result  =  em.find(tableClass, id);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        } finally {
+            em.getTransaction().commit();
+            return result;
+        }
+    }
+```
+
+There are also functions that allow you to query and return both a list of objects (all belonging to the class specified as the argument of the function) and a single object. The scheme used is as follows:
+
+
+```
+check if EntityManager initialisation was successful (through isSetup() method)
+if successful:
+      create query on Entity Manager reference and save the result
+      if NoResultException exception thrown, return null
+      return the result
+
+```
+
+
+Private attributes:
+- **em:EntityManager**
+
+
+Public methods:
+- **FundracingEntityManager(EntityManagerFactory emf)** - constructor of the class
+- **isSetup():Boolean** - checks if the EntityManager was created correctly or not
+- **close():void** - closes the EntityManager
+- **query( Class<T> tableClass, String sql):<T> List<T>** - it executes the query passed as the second argument of the function on an entity whose class is specified as the first argument of the function. The use of the Template classes allows you to use the same function on entities belonging to different classes
+- **singleResultQuery( Class<T> tableClass, String sql):<T> T** - it has the same role as the class described above but returns a single result
+- **queryExecuteQuery(String sql):int** - allows you to run update queries
+- **create( T entity ):<T> T** - create operation. Inserts in the database the Entity passed as argument of the function
+- **update(T entity):<T> T** - update operation. It modifies the Entity passed as argument of the function
+- **read(Class<T> tableClass, String id):<T> T** - It reads the Entity whose class type is passed as the first argument of the function and whose id is passed as the second argument of the function (literal id)
+- **read(Class<T> tableClass, int id):<T> T** - It reads the Entity whose class type is passed as the first argument of the function and whose id is passed as the second argument of the function (numeric id)
+- **delete(Class<T> type, int id):<T> T** - It deletes the Entity whose class type is passed as the first argument of the function and whose id is passed as the second argument of the function (numeric id)
+- **delete(Class<T> type, String id):<T> T** - It deletes the Entity whose class type is passed as the first argument of the function and whose id is passed as the second argument of the function (literal id)
+
+
+
+**2)FundracingManager**
+
+Within this class are created the specific CRUD for each entity of our application (using the functions of the class FundracingEntityManager), such as the operation Create on the AziendaEntity below:
+
+```
+public AziendaEntity createAgency(String nomeAzienda,
+                        String urlLogo,
+                        String urlSito,
+                        String indirizzo,
+                        Integer cap,
+                        String password ){
+
+        AziendaEntity newAzienda = new AziendaEntity();
+        newAzienda.setNomeAzienda(nomeAzienda);
+        newAzienda.setUrlLogo(urlLogo);
+        newAzienda.setUrlSito(urlSito);
+        newAzienda.setIndirizzo(indirizzo);
+        newAzienda.setCap(cap);
+        newAzienda.setPassword(password);
+
+        fem = new FundracingEntityManager(factory);
+        if(fem == null){
+            System.out.print("Impossibile costruire connessione con il database");
+            return null;
+        }
+
+        AziendaEntity ret = fem.create(newAzienda);
+
+        fem.close();
+
+        if (ret == null)
+            System.out.print("Elemento non trovato nel database");
+
+        return ret;
+    }
+```
+
+It also handles any errors that may occur during the execution of the functions implemented in the class FundracingEntityManager following the schema below.
+
+```
+create an instance of FundracingEntityManager and assign it to the 'fem' variable
+if creation not successful (isSetup returns false)
+	return null
+operate the fem function
+close the connectionr
+return the result
+
+```
+
+Private attributes:
+- **factory:EntityManagerFactory**
+- **fem:FundracingEntityManager**
+
+
+Private methods:
+- **select(Class<T> classTable, int id):<T> T** - it performs the operation of reading on the entity whose class and id are passed as argument to the function
+- **update(Class<T> classTable, int id, T newEntity):<T> T** - It modifies the entity whose class and id are passed as first two arguments of the function with the entity passed as third argument of the function
+- **delete(Class<T> classTable, int id):<T> T** - It deletes from the database the entity whose class and id are passed as argument of the function
+- **create(T entity):<T> T** - It inserts into the database the entity passed as argument of the function
+- **setup():void** - it creates the EntityManagerFactory
+
+
+Public Methods:
+- **FundracingManager()** - constructor of the class. It calls up the isSetup() function
+- **isSetup():Boolean** - It checks if the EntityManagerFactory was created correctly or not
+- **query(Class<T> tableClass, String sql ):<T> List<T>** - It executes the query() function of the class FundracingEntityManager
+- **executeUpdateQuery( String sql ):int** - It executes the queryExecuteQuery() function of the class FundracingEntityManager
+- **singleReturnQuery(Class<T> tableClass, String sql ):<T> T** - It executes the singleReturnQuery() function of the class FundracingEntityManagerqueryExecuteQuery() of the class FundracingEntityManager
+- **exit():void** - it closes the EntityManagerFactory
+
+Methods that allow you to apply CRUD operations on the AziendaEntity:
+- **createAgency(String nomeAzienda, String urlLogo, String urlSito, String indirizzo, Integer cap, String password ):AziendaEntity**
+- **deleteAgency(String nomeAzienda):AziendaEntity**
+- **selectAgency(String nomeAzienda):AziendaEntity**
+- **updateAgency(String nomeAzienda, AziendaEntity newAzienda):AziendaEntity**
+
+Methods that allow you to apply CRUD operations on the FinanziamentoEntity:
+- **createFinanziamento(Integer budget, AziendaEntity azienda, ProgettoEntity progetto):FinanziamentoEntity**
+- **deleteFinanziamento(int id):FinanziamentoEntity**
+- **updateFinanziamento(int id, FinanziamentoEntity newFinanziamento):FinanziamentoEntity**
+- **selectFinanziamento(int id):FinanziamentoEntity**
+
+Methods that allow you to apply CRUD operations on the MessaggioEntity:
+- **createMessage(String _testo, int _stake, Date _data, AziendaEntity _mittente, AziendaEntity _destinatario, ProgettoEntity _progetto):MessaggioEntity**
+- **deleteMessaggio(int id):MessaggioEntity**
+- **updateMessaggio(int id, MessaggioEntity newMessaggio):MessaggioEntity**
+- **selectMessaggio(int id): MessaggioEntity**
+
+Methods that allow you to apply CRUD operations on the ProgettoEntity:
+- **createProject(String nome, Integer budget, String descrizione, AziendaEntity azienda):ProgettoEntity**
+- **deleteProject(int id):ProgettoEntity**
+- **updateProject(int id, ProgettoEntity newProgetto):ProgettoEntity**
+- **selectProject(int id):ProgettoEntity**
+
+
+
+**3)DepositoDati**
+
+DepositoDati fornisce un insieme di metodi dipendenti dall'applicazione per interrogare il database e restituire al front-end le informazioni di cui ha bisogno. Per fare ciò utilizza un'istanza della classe FundracingManager. Lo schema seguito è il seguente:
+
+```
+create a FundracingManager object
+if creation not successful(isSetup returns false)
+	return null
+execute the query or the CRUD operation
+close the connection
+return the result
+```
+
+It has the same attributes and methods as the DepositoDati class of the mysqlConnect package.
+
+## jpaEntities Package
+
+An Entity represents a table that is saved into the database and each instance of an Entity represents a row of that table. 
+Within our application, in the jpaEntities package (backend package), there are 4 classes: AziendaEntity, FinanziamentoEntity, MessaggioEntity e ProgettoEntity. 
+For each Entity we have decided to use unidirectional relationships, instead of bidirectional, in order to optimize the use of client-side memory. The 1:N relationships in our database have been translated using the @ManyToOne notation. In this way is possible to map a foreign key in the child entity, so that it has a reference to the parent entity.
+You can find @ManyToOne annotations in the Entities FinancingEntity, MessaggioEntity and ProgettoEntity.
+
+In the FinancingEntity class you can find a foreign key that refers to the primary key of the 'progetto' table. In this case there are situations, when you want to access a project, in which you are not interested in the funding made on it. For this reason we prefer to make an additional call to the 'funding' table in the database, using the project_id field, when we want to go back to the funding for the specified project, rather than maintaing in the memory the list of funding for each project. 
+
+In ProgettoEntity the @ManyToOne annotation allows you to create a foreign key related to the primary key of the 'azienda' table, so as to translate the relationship 1:N between the tables 'azienda' and 'progetto'. in this case we have decided to use a unidirectional relationship to avoid having to create, within AziendaEntity, a list containing all the projects created by the company. For our purposes, in fact, every time we want to get all the information about a company, we are not also interested in getting the list of projects created by it. 
+Instead of using such a list, which would slow down performance in terms of client-side memory if the company has created many projects, we prefer to make an extra access to the database whenever we want to know if a particular project belongs or not to a specific company.
+
+Finally, MessaggioEntity contains three external keys, one relating to the sender company, one relating to the receiving company and one relating to the project for which financing is being requested. For the purposes of our application it is not necessary to let companies know which messages are sent, so there is no need to keep this information in memory. 
+With regard to the messages received from each company, to get the list, we should still access the database and get, in addition to the desired list, all the other information about the company (useless for updating the table Message Table). So we prefer to access the database, using the name of the company that has logged in, rather than bring with us unnecessary information and update it constantly.
+
+Finally, within the ProjectEntity table, we do not need to keep the list of all messages sent for each project. This is because when, for example, we need to show the information about each project in the ProjectsTable table, we are not interested in the messages sent for each project.
+
+
+
+
+
+## JPA Tutorial
+
+[JPA Tutorial](https://github.com/guidogagl/LSMDB/blob/master/JPA_Tutorial.pdf "JPA Tutorial Presentation PDF")
+
+# Database Implementation (LevelDB)
+
+## lvDbConnect Package
+
+The lvDbConnect package consists of two classes: Connect and DepositoDatiLevelDb.
+These classes allow you to create and close a connection with a key-value database, write information into it, read it and delete it.
+Within a key-value database, instances are represented in the following form:
+
+$entity_name:$primary_key_value:$attribute_name = $value
+
+
+**1)Connect**
+
+Within this class are managed the operations of opening and closing the database LevelDB, in addition to the operations of reading, writing and deleting instances.
+
+
+```
+public Connect(){
+    	 options.createIfMissing(true);
+        try {
+            db =  factory.open( new File("levelDbStore"), options);
+        } catch (IOException e) {
+            e.printStackTrace();
+            db = null;
+        }
+    }
+```
+
+This code allows you to use the default configurations of LevelDB and, following its execution, in the home folder of the project, will be created a folder called "levelDbStore", in which the keys and values will be saved in files with the extension .sst.
+Write Batches are used for writing operations to the database, which allow you to perform atomic operations (this means that or the operations are not performed or they are performed completely and in the same order in which they were requested).
+Writing operations are as follows:
+
+```
+creating the Writing batch
+creation of instances to be stored on the batch
+inserting instances into the batch
+batch execution
+```
+
+For the reading operations, instead, a snapshot is used, which stores the status of the database at a certain moment, to avoid inconsistent readings due to the update operations that are made by the threads on the database. The reading of the instances stored in the database is done thanks to the use of the Iterator.
+Within the readEntity function the Iterator is started from the pair $entity_name:$primary_key_value, where the name of the entity and the value of the primary key are passed as arguments to the function. The Iterator allows you to scroll through the list of key-value pairs stored in the database and corresponding to the required search parameters, until an entity with a name different from the required one is reached or the last instance of the database is reached. The following readEntity function returns a list containing all the key-value pairs required if they are present in the database, otherwise it returns an empty list.
+
+
+```
+public List<Vector<String>> readEntity(String entityName, String primaryKey){
+       
+        ReadOptions ro = new ReadOptions();
+        ro.snapshot(db.getSnapshot());
+
+        DBIterator keyIterator = db.iterator();
+        keyIterator.seek(bytes( entityName + ":" + primaryKey ));
+
+        Vector<String> entity = new Vector<String>();
+        if( primaryKey != null )
+            entity.add(primaryKey); 
+
+        List<Vector<String>> resultSet = new ArrayList<Vector<String>>();
+        try {
+            while (keyIterator.hasNext()) {
+                String stored_key = asString(keyIterator.peekNext().getKey()); 
+                String[] keySplit = stored_key.split(":"); 
+
+                if( !keySplit[0].equals(entityName) ){
+                    resultSet.add(entity);
+                    break;
+                }
+
+                if( keySplit[1].equals( primaryKey )  ){
+                    entity.add( asString( db.get( bytes( stored_key ) ) ) );
+                    keyIterator.next();
+                } else
+                    break;
+
+            }
+
+            if( resultSet.isEmpty() && (entity.size() > 1) )
+                resultSet.add(entity);
+
+        }catch(Exception e) {
+        	e.printStackTrace();
+        }
+    	finally {
+    		try {
+	            keyIterator.close();
+	            ro.snapshot().close();
+    		}catch(IOException e) {
+    			e.printStackTrace();
+    		}
+        }
+
+        return resultSet;
+    }
+```
+
+At the end of the operation, the Iterator and the snapshot are closed.
+Finally, the clearEntity function allows you to delete from the database all instances corresponding to a given entity_name, specified as a function parameter.
+
+
+Private attributes:
+
+- **options: Options**
+- **db: DB**
+
+
+Public Methods:
+
+- **isSetup():Boolean** - it checks whether the connection to the database was successful or not
+- **Connect()** - creates the connection to the database
+- **close():void** - closes the connection with the database
+- **clearEntity(String entityName): void** - deletes from the database all the key-value pairs that present as entityName the value passed as argument of the function
+- **writeEntity(String entityName, Vector<String> attributes, Vector<String> values): void** - writes into the key-value database instances using the parameters passed as arguments to the function
+- **readEntity(String entityName, String primaryKey): List<Vector<String>>** - It returns all key-value pairs whose entity_name and primary_key values are equal to those passed as the argument to the function
+
+
+
+**2)DepositoDatiLevelDb**
+
+DepositoDatiLevelDb extends the class DepositoDati, belonging to the jpaConnect package. This class has functions that allow you to update the content of the cache by picking up the information from the database (thus using the functions of the class DepositoDati) and others that return the information in the cache instead.
+The first type of functions reflect the following scheme:
+
+
+```
+get the information from the database
+clear the cache
+update the cache
+```
+
+
+Private attributes:
+
+- **conn:Connect**
+- **agencyAtt:Vector<String>**
+- **projectsAtt:Vector<String>**
+- **messageAtt:Vector<String>**
+
+
+Private Methods:
+- **createConnection():Boolean** - it checks whether the connection to the database was successful or not
+- **getEntityFromLevelDb(String EntityName, String entityID ):Vector<String>** - returns the list of instances present in the cache with the value of Entity name and Primary Key equal to those specified as a function parameter
+- **DepositoDatiLevelDb()** - class constructor, initializes the vectors agencyAtt, projectsAtt and messageAtt with the names of the attributes of the various entities
+- **getAgency(String agencyName):Vector<String>** - it returns cached information about the company whose name is specified as a function parameter
+- **getAgency(String agencyName,String password):Vector<String>** - returns an empty vector in the case in which a company with the name and value of the password specified as argument of the function are not present in the cache, otherwise returns the information of the specified company
+- **insertAgency(Vector<String> val):void** - it inserts the company in the database
+- **getListAgency():List<String>** - returns the list of agencies in the database and updates the related information in the cache
+- **getProjects(String agencyName):List<RowTableProjects>** - returns the list of projects (having as owner the company whose name is specified as a function parameter) that are present in the database and updates the related information within the cache
+- **getProjectsWithoutStake():List<RowTableProjects>** - returns the list of all projects in the database with their progress and updates the information in the cache
+- **getProject(int idProgetto):List<Vector<String>>** - returns information about the project whose id is passed as an argument of the function that are present in the cache
+- **getProgress(int id_progetto):double** - returns the value of the progress relative to the project whose id is passed as the function's argument. To do this, the function uses the information in the database
+- **getDescriptionProject(int id_project):String** - returns the description, present in the cache, relative to the project whose id is passed as argument of the function
+- **iAmOwner(int projectId,String agencyName):boolean** - returns true if the company, whose id is passed as function parameter, is the company owner of the project whose id is passed as function parameter, otherwise it returns false. The function uses the information present in the database
+- **getSommaStakes(int selectedProjectID):int** - returns the sum of the funding received by the project whose id is passed as argument to the function. This information is taken from the cache
+- **getMessages(String agencyName):List<RowTableMessage>** - returns from the database the list of messages having as receiver the company whose name is passed as argument of the function and updates the related information in the cache
+- **getDescriptionMessage(int id_message):String** - returns the description present in the cache and relative to the message whose id is passed as argument of the function
+- **getAgencyBasic(String agencyName, String password, boolean withPassword):Vector<String>** - if the withPassword value is true it returns from the database all the information related to the company whose name and password are passed as argumento to the function. If the withPassword value is false it returns from the database the information of the company whose name is passed as argument to the function
+
+
 # Software Architecture
 
 ### Software Architecture-MySQL
@@ -604,434 +1032,6 @@ Public Methods:
 - **getProject(int): List<Vector<String>>** - returns the informations relative to the project whose id is passed as argument of the function
 - **getListAgency(): List<String>** - returns all the agencies in the database
 - **insertMessage(Vector<String>):void** - inserts in the database a new message containing the data passed as argument
-
-
-
-## Database Modeling
-The ER schema in the figure shows the relational structure of the database implemented by the Mysql server of the application.
-![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/ER.png)
-
-This structure is implemented through the use of four tables
-- **Azienda**
-- **Progetto**
-- **Finanziamento**
-- **Messaggio**
-
-illustrated in detail in the model below
-![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/er_details.png)
-
-Below are the four tables with detailed explanations of their fields.
-
-### Azienda
-- **nomeAzienda** - primary key, each company is supposed to have a different name.
-- **urlLogo** - represents the reference (relative or absolute) to the company logo that is displayed in the application.
-- **urlSito** - represents the reference to the company's website.
-- **indirizzo** 
-- **cap**
-- **password** 
-
-### Progetto
-- **id** - primary key, uniquely identifies the project in the database
-- **nome** - name of the project. It is assigned by the company that creates it ( there may be several projects with the same name )
-- **budget** - sum of money that the company that creates the project wants to obtain through the application to finance the entire project.
-- **descrizione** - description of the project
-- **azienda** - name (companyName) of the company that created the project.
-
-### Finanziamento
-- **id** - primary key, uniquely identifies the funding in the database.
-- **budget** - amount of money that the financing company has decided to invest in the financed project.
-- **azienda** - name (nameCompany) of the company that created the financing.
-- **progetto** - identification ( id ) of the project to be financed
-
-### Messaggio
-- **id** - primary key, uniquely identifies the message in the database.
-- **mittente** - name of the company (companyName) that writes (creates) the message.
-- **destinatario** - name of the company (companyName) receiving the message.
-- **progetto** - identification ( id ) of the project for which you intend to apply for funding through the message.
-- **stake** - the amount of money required to finance the project that is the subject of the message.
-- **data** - date the message was sent.
-
-
-
-# Database Implementation (JPA)
-
-## jpaConnect Package
-
-The JPA Connect package consists of three classes: DepositoDati, FundracingEntityManager and FundracingManager and, together with the jpaEntities package, forms the backend of our application.
-
-
-**1)FundracingEntityManager**
-
-Within this class is created an object type EntityManager, which allows you to insert and remove instances of persistent entities, find entities using their primary key and query the various entities. Functions have also been implemented that allow the various CRUD operations to be performed, using Template classes both as the function's return value and as the type of arguments that are passed to the function itself.
-In this way it is possible to define generic CRUDs, which can be used for any entity, without the need to create a specific function for each entity. An example of a CRUD operation is shown in the following portion of code (Create operation).
-
-
-```
-public <T> T create( T entity ){
-        if( entity == null || em == null)
-            return null;
-
-        try {
-            em.getTransaction().begin();
-            em.persist(entity);
-            em.getTransaction().commit();
-            return entity;
-        } catch(Exception ex){
-            ex.printStackTrace();
-            return null;
-        }
-    }
-```
-
-In this example, the function argument represents the Entity we want to save in our database. 
-Also in the case of the update function the argument that is passed is the Entity on which we want to make changes.
-
-In the case of the read and delete functions, in addition to the id of the Entity that we want to read or delete, we must also pass as argument of the function the type of the class related to the Entity on which we want to perform the operation. This is in fact requested by the find() function, which returns a object belonging to the same class as the one specified as first argument and having as id the value specified as second argument, and by the function getReference(), used during the delete operation.
-
-
-```
-public <T> T read(Class<T> tableClass, int id) {
-        if (em == null)
-            return null;
-
-        T result = null;
-
-        try {
-            em.getTransaction().begin();
-            result  =  em.find(tableClass, id);
-        } catch (Exception ex) {
-            ex.printStackTrace();
-        } finally {
-            em.getTransaction().commit();
-            return result;
-        }
-    }
-```
-
-There are also functions that allow you to query and return both a list of objects (all belonging to the class specified as the argument of the function) and a single object. The scheme used is as follows:
-
-
-```
-check if EntityManager initialisation was successful (through isSetup() method)
-if successful:
-      create query on Entity Manager reference and save the result
-      if NoResultException exception thrown, return null
-      return the result
-
-```
-
-
-Private attributes:
-- **em:EntityManager**
-
-
-Public methods:
-- **FundracingEntityManager(EntityManagerFactory emf)** - constructor of the class
-- **isSetup():Boolean** - checks if the EntityManager was created correctly or not
-- **close():void** - closes the EntityManager
-- **query( Class<T> tableClass, String sql):<T> List<T>** - it executes the query passed as the second argument of the function on an entity whose class is specified as the first argument of the function. The use of the Template classes allows you to use the same function on entities belonging to different classes
-- **singleResultQuery( Class<T> tableClass, String sql):<T> T** - it has the same role as the class described above but returns a single result
-- **queryExecuteQuery(String sql):int** - allows you to run update queries
-- **create( T entity ):<T> T** - create operation. Inserts in the database the Entity passed as argument of the function
-- **update(T entity):<T> T** - update operation. It modifies the Entity passed as argument of the function
-- **read(Class<T> tableClass, String id):<T> T** - It reads the Entity whose class type is passed as the first argument of the function and whose id is passed as the second argument of the function (literal id)
-- **read(Class<T> tableClass, int id):<T> T** - It reads the Entity whose class type is passed as the first argument of the function and whose id is passed as the second argument of the function (numeric id)
-- **delete(Class<T> type, int id):<T> T** - It deletes the Entity whose class type is passed as the first argument of the function and whose id is passed as the second argument of the function (numeric id)
-- **delete(Class<T> type, String id):<T> T** - It deletes the Entity whose class type is passed as the first argument of the function and whose id is passed as the second argument of the function (literal id)
-
-
-
-**2)FundracingManager**
-
-Within this class are created the specific CRUD for each entity of our application (using the functions of the class FundracingEntityManager), such as the operation Create on the AziendaEntity below:
-
-```
-public AziendaEntity createAgency(String nomeAzienda,
-                        String urlLogo,
-                        String urlSito,
-                        String indirizzo,
-                        Integer cap,
-                        String password ){
-
-        AziendaEntity newAzienda = new AziendaEntity();
-        newAzienda.setNomeAzienda(nomeAzienda);
-        newAzienda.setUrlLogo(urlLogo);
-        newAzienda.setUrlSito(urlSito);
-        newAzienda.setIndirizzo(indirizzo);
-        newAzienda.setCap(cap);
-        newAzienda.setPassword(password);
-
-        fem = new FundracingEntityManager(factory);
-        if(fem == null){
-            System.out.print("Impossibile costruire connessione con il database");
-            return null;
-        }
-
-        AziendaEntity ret = fem.create(newAzienda);
-
-        fem.close();
-
-        if (ret == null)
-            System.out.print("Elemento non trovato nel database");
-
-        return ret;
-    }
-```
-
-It also handles any errors that may occur during the execution of the functions implemented in the class FundracingEntityManager following the schema below.
-
-```
-create an instance of FundracingEntityManager and assign it to the 'fem' variable
-if creation not successful (isSetup returns false)
-	return null
-operate the fem function
-close the connectionr
-return the result
-
-```
-
-Private attributes:
-- **factory:EntityManagerFactory**
-- **fem:FundracingEntityManager**
-
-
-Private methods:
-- **select(Class<T> classTable, int id):<T> T** - it performs the operation of reading on the entity whose class and id are passed as argument to the function
-- **update(Class<T> classTable, int id, T newEntity):<T> T** - It modifies the entity whose class and id are passed as first two arguments of the function with the entity passed as third argument of the function
-- **delete(Class<T> classTable, int id):<T> T** - It deletes from the database the entity whose class and id are passed as argument of the function
-- **create(T entity):<T> T** - It inserts into the database the entity passed as argument of the function
-- **setup():void** - it creates the EntityManagerFactory
-
-
-Public Methods:
-- **FundracingManager()** - constructor of the class. It calls up the isSetup() function
-- **isSetup():Boolean** - It checks if the EntityManagerFactory was created correctly or not
-- **query(Class<T> tableClass, String sql ):<T> List<T>** - It executes the query() function of the class FundracingEntityManager
-- **executeUpdateQuery( String sql ):int** - It executes the queryExecuteQuery() function of the class FundracingEntityManager
-- **singleReturnQuery(Class<T> tableClass, String sql ):<T> T** - It executes the singleReturnQuery() function of the class FundracingEntityManagerqueryExecuteQuery() of the class FundracingEntityManager
-- **exit():void** - it closes the EntityManagerFactory
-
-Methods that allow you to apply CRUD operations on the AziendaEntity:
-- **createAgency(String nomeAzienda, String urlLogo, String urlSito, String indirizzo, Integer cap, String password ):AziendaEntity**
-- **deleteAgency(String nomeAzienda):AziendaEntity**
-- **selectAgency(String nomeAzienda):AziendaEntity**
-- **updateAgency(String nomeAzienda, AziendaEntity newAzienda):AziendaEntity**
-
-Methods that allow you to apply CRUD operations on the FinanziamentoEntity:
-- **createFinanziamento(Integer budget, AziendaEntity azienda, ProgettoEntity progetto):FinanziamentoEntity**
-- **deleteFinanziamento(int id):FinanziamentoEntity**
-- **updateFinanziamento(int id, FinanziamentoEntity newFinanziamento):FinanziamentoEntity**
-- **selectFinanziamento(int id):FinanziamentoEntity**
-
-Methods that allow you to apply CRUD operations on the MessaggioEntity:
-- **createMessage(String _testo, int _stake, Date _data, AziendaEntity _mittente, AziendaEntity _destinatario, ProgettoEntity _progetto):MessaggioEntity**
-- **deleteMessaggio(int id):MessaggioEntity**
-- **updateMessaggio(int id, MessaggioEntity newMessaggio):MessaggioEntity**
-- **selectMessaggio(int id): MessaggioEntity**
-
-Methods that allow you to apply CRUD operations on the ProgettoEntity:
-- **createProject(String nome, Integer budget, String descrizione, AziendaEntity azienda):ProgettoEntity**
-- **deleteProject(int id):ProgettoEntity**
-- **updateProject(int id, ProgettoEntity newProgetto):ProgettoEntity**
-- **selectProject(int id):ProgettoEntity**
-
-
-
-**3)DepositoDati**
-
-DepositoDati fornisce un insieme di metodi dipendenti dall'applicazione per interrogare il database e restituire al front-end le informazioni di cui ha bisogno. Per fare ciò utilizza un'istanza della classe FundracingManager. Lo schema seguito è il seguente:
-
-```
-create a FundracingManager object
-if creation not successful(isSetup returns false)
-	return null
-execute the query or the CRUD operation
-close the connection
-return the result
-```
-
-It has the same attributes and methods as the DepositoDati class of the mysqlConnect package.
-
-## jpaEntities Package
-
-An Entity represents a table that is saved into the database and each instance of an Entity represents a row of that table. 
-Within our application, in the jpaEntities package (backend package), there are 4 classes: AziendaEntity, FinanziamentoEntity, MessaggioEntity e ProgettoEntity. 
-For each Entity we have decided to use unidirectional relationships, instead of bidirectional, in order to optimize the use of client-side memory. The 1:N relationships in our database have been translated using the @ManyToOne notation. In this way is possible to map a foreign key in the child entity, so that it has a reference to the parent entity.
-You can find @ManyToOne annotations in the Entities FinancingEntity, MessaggioEntity and ProgettoEntity.
-
-In the FinancingEntity class you can find a foreign key that refers to the primary key of the 'progetto' table. In this case there are situations, when you want to access a project, in which you are not interested in the funding made on it. For this reason we prefer to make an additional call to the 'funding' table in the database, using the project_id field, when we want to go back to the funding for the specified project, rather than maintaing in the memory the list of funding for each project. 
-
-In ProgettoEntity the @ManyToOne annotation allows you to create a foreign key related to the primary key of the 'azienda' table, so as to translate the relationship 1:N between the tables 'azienda' and 'progetto'. in this case we have decided to use a unidirectional relationship to avoid having to create, within AziendaEntity, a list containing all the projects created by the company. For our purposes, in fact, every time we want to get all the information about a company, we are not also interested in getting the list of projects created by it. 
-Instead of using such a list, which would slow down performance in terms of client-side memory if the company has created many projects, we prefer to make an extra access to the database whenever we want to know if a particular project belongs or not to a specific company.
-
-Finally, MessaggioEntity contains three external keys, one relating to the sender company, one relating to the receiving company and one relating to the project for which financing is being requested. For the purposes of our application it is not necessary to let companies know which messages are sent, so there is no need to keep this information in memory. 
-With regard to the messages received from each company, to get the list, we should still access the database and get, in addition to the desired list, all the other information about the company (useless for updating the table Message Table). So we prefer to access the database, using the name of the company that has logged in, rather than bring with us unnecessary information and update it constantly.
-
-Finally, within the ProjectEntity table, we do not need to keep the list of all messages sent for each project. This is because when, for example, we need to show the information about each project in the ProjectsTable table, we are not interested in the messages sent for each project.
-
-
-
-
-
-## JPA Tutorial
-
-[JPA Tutorial](https://github.com/guidogagl/LSMDB/blob/master/JPA_Tutorial.pdf "JPA Tutorial Presentation PDF")
-
-# Database Implementation (LevelDB)
-
-## lvDbConnect Package
-
-The lvDbConnect package consists of two classes: Connect and DepositoDatiLevelDb.
-These classes allow you to create and close a connection with a key-value database, write information into it, read it and delete it.
-Within a key-value database, instances are represented in the following form:
-
-$entity_name:$primary_key_value:$attribute_name = $value
-
-
-**1)Connect**
-
-Within this class are managed the operations of opening and closing the database LevelDB, in addition to the operations of reading, writing and deleting instances.
-
-
-```
-public Connect(){
-    	 options.createIfMissing(true);
-        try {
-            db =  factory.open( new File("levelDbStore"), options);
-        } catch (IOException e) {
-            e.printStackTrace();
-            db = null;
-        }
-    }
-```
-
-This code allows you to use the default configurations of LevelDB and, following its execution, in the home folder of the project, will be created a folder called "levelDbStore", in which the keys and values will be saved in files with the extension .sst.
-Write Batches are used for writing operations to the database, which allow you to perform atomic operations (this means that or the operations are not performed or they are performed completely and in the same order in which they were requested).
-Writing operations are as follows:
-
-```
-creating the Writing batch
-creation of instances to be stored on the batch
-inserting instances into the batch
-batch execution
-```
-
-For the reading operations, instead, a snapshot is used, which stores the status of the database at a certain moment, to avoid inconsistent readings due to the update operations that are made by the threads on the database. The reading of the instances stored in the database is done thanks to the use of the Iterator.
-Within the readEntity function the Iterator is started from the pair $entity_name:$primary_key_value, where the name of the entity and the value of the primary key are passed as arguments to the function. The Iterator allows you to scroll through the list of key-value pairs stored in the database and corresponding to the required search parameters, until an entity with a name different from the required one is reached or the last instance of the database is reached. The following readEntity function returns a list containing all the key-value pairs required if they are present in the database, otherwise it returns an empty list.
-
-
-```
-public List<Vector<String>> readEntity(String entityName, String primaryKey){
-       
-        ReadOptions ro = new ReadOptions();
-        ro.snapshot(db.getSnapshot());
-
-        DBIterator keyIterator = db.iterator();
-        keyIterator.seek(bytes( entityName + ":" + primaryKey ));
-
-        Vector<String> entity = new Vector<String>();
-        if( primaryKey != null )
-            entity.add(primaryKey); 
-
-        List<Vector<String>> resultSet = new ArrayList<Vector<String>>();
-        try {
-            while (keyIterator.hasNext()) {
-                String stored_key = asString(keyIterator.peekNext().getKey()); 
-                String[] keySplit = stored_key.split(":"); 
-
-                if( !keySplit[0].equals(entityName) ){
-                    resultSet.add(entity);
-                    break;
-                }
-
-                if( keySplit[1].equals( primaryKey )  ){
-                    entity.add( asString( db.get( bytes( stored_key ) ) ) );
-                    keyIterator.next();
-                } else
-                    break;
-
-            }
-
-            if( resultSet.isEmpty() && (entity.size() > 1) )
-                resultSet.add(entity);
-
-        }catch(Exception e) {
-        	e.printStackTrace();
-        }
-    	finally {
-    		try {
-	            keyIterator.close();
-	            ro.snapshot().close();
-    		}catch(IOException e) {
-    			e.printStackTrace();
-    		}
-        }
-
-        return resultSet;
-    }
-```
-
-At the end of the operation, the Iterator and the snapshot are closed.
-Finally, the clearEntity function allows you to delete from the database all instances corresponding to a given entity_name, specified as a function parameter.
-
-
-Private attributes:
-
-- **options: Options**
-- **db: DB**
-
-
-Public Methods:
-
-- **isSetup():Boolean** - it checks whether the connection to the database was successful or not
-- **Connect()** - creates the connection to the database
-- **close():void** - closes the connection with the database
-- **clearEntity(String entityName): void** - deletes from the database all the key-value pairs that present as entityName the value passed as argument of the function
-- **writeEntity(String entityName, Vector<String> attributes, Vector<String> values): void** - writes into the key-value database instances using the parameters passed as arguments to the function
-- **readEntity(String entityName, String primaryKey): List<Vector<String>>** - It returns all key-value pairs whose entity_name and primary_key values are equal to those passed as the argument to the function
-
-
-
-**2)DepositoDatiLevelDb**
-
-DepositoDatiLevelDb extends the class DepositoDati, belonging to the jpaConnect package. This class has functions that allow you to update the content of the cache by picking up the information from the database (thus using the functions of the class DepositoDati) and others that return the information in the cache instead.
-The first type of functions reflect the following scheme:
-
-
-```
-get the information from the database
-clear the cache
-update the cache
-```
-
-
-Private attributes:
-
-- **conn:Connect**
-- **agencyAtt:Vector<String>**
-- **projectsAtt:Vector<String>**
-- **messageAtt:Vector<String>**
-
-
-Private Methods:
-- **createConnection():Boolean** - it checks whether the connection to the database was successful or not
-- **getEntityFromLevelDb(String EntityName, String entityID ):Vector<String>** - returns the list of instances present in the cache with the value of Entity name and Primary Key equal to those specified as a function parameter
-- **DepositoDatiLevelDb()** - class constructor, initializes the vectors agencyAtt, projectsAtt and messageAtt with the names of the attributes of the various entities
-- **getAgency(String agencyName):Vector<String>** - it returns cached information about the company whose name is specified as a function parameter
-- **getAgency(String agencyName,String password):Vector<String>** - returns an empty vector in the case in which a company with the name and value of the password specified as argument of the function are not present in the cache, otherwise returns the information of the specified company
-- **insertAgency(Vector<String> val):void** - it inserts the company in the database
-- **getListAgency():List<String>** - returns the list of agencies in the database and updates the related information in the cache
-- **getProjects(String agencyName):List<RowTableProjects>** - returns the list of projects (having as owner the company whose name is specified as a function parameter) that are present in the database and updates the related information within the cache
-- **getProjectsWithoutStake():List<RowTableProjects>** - returns the list of all projects in the database with their progress and updates the information in the cache
-- **getProject(int idProgetto):List<Vector<String>>** - returns information about the project whose id is passed as an argument of the function that are present in the cache
-- **getProgress(int id_progetto):double** - returns the value of the progress relative to the project whose id is passed as the function's argument. To do this, the function uses the information in the database
-- **getDescriptionProject(int id_project):String** - returns the description, present in the cache, relative to the project whose id is passed as argument of the function
-- **iAmOwner(int projectId,String agencyName):boolean** - returns true if the company, whose id is passed as function parameter, is the company owner of the project whose id is passed as function parameter, otherwise it returns false. The function uses the information present in the database
-- **getSommaStakes(int selectedProjectID):int** - returns the sum of the funding received by the project whose id is passed as argument to the function. This information is taken from the cache
-- **getMessages(String agencyName):List<RowTableMessage>** - returns from the database the list of messages having as receiver the company whose name is passed as argument of the function and updates the related information in the cache
-- **getDescriptionMessage(int id_message):String** - returns the description present in the cache and relative to the message whose id is passed as argument of the function
-- **getAgencyBasic(String agencyName, String password, boolean withPassword):Vector<String>** - if the withPassword value is true it returns from the database all the information related to the company whose name and password are passed as argumento to the function. If the withPassword value is false it returns from the database the information of the company whose name is passed as argument to the function
-
 
 
 
