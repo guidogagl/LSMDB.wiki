@@ -165,7 +165,7 @@ the description and the stake insered until then, and also it can update the sta
 ## Class Diagram
 
 ![MySQL Diagram](https://github.com/guidogagl/LSMDB/blob/master/img/MySqlDiagram.jpg)
-![JPA Diagram](https://github.com/guidogagl/LSMDB/blob/master/img/JPADiagram.png)
+![JPA Diagram](https://github.com/guidogagl/LSMDB/blob/master/img/JPAdiagram.png)
 ![KV Diagram](https://github.com/guidogagl/LSMDB/blob/master/img/KVDiagram.png)
 
 
