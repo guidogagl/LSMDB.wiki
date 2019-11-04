@@ -446,6 +446,10 @@ It has the same attributes and methods as the DepositoDati class of the mysqlCon
 
 [JPA Tutorial](https://github.com/guidogagl/LSMDB/blob/master/JPA_Tutorial.pdf "JPA Tutorial Presentation PDF")
 
+# Feasibility study (LevelDB)
+
+[JPA Tutorial](https://github.com/guidogagl/LSMDB/blob/master/Presentation 2.pdf "Feasibility study Presentation PDF")
+
 # Database Implementation (LevelDB)
 
 ## lvDbConnect Package
