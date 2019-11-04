@@ -448,7 +448,7 @@ It has the same attributes and methods as the DepositoDati class of the mysqlCon
 
 # Feasibility study (LevelDB)
 
-[JPA Tutorial](https://github.com/guidogagl/LSMDB/blob/master/FeasibilityStudy.pdf "Feasibility study Presentation PDF")
+[Feasibility study](https://github.com/guidogagl/LSMDB/blob/master/FeasibilityStudy.pdf "Feasibility study Presentation PDF")
 
 # Database Implementation (LevelDB)
 
