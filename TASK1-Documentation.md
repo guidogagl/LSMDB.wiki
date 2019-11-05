@@ -1,7 +1,9 @@
 # 1 - To deepen the knowledge of how handling one-to-many and many-to-many relationships
 with JPA.
 
-Boh ? Che vor dì?
+## Report JPA
+
+[JPA Tutorial](https://github.com/guidogagl/LSMDB/blob/master/JPA_Tutorial.pdf "JPA Tutorial Presentation PDF")
 
 # 2 - Application Overview
 
@@ -120,13 +122,14 @@ Below are the four tables with detailed explanations of their fields.
 
 ## Database Implementation (JPA)
 
-The 
+The implementation of JPA has led us to the writing of four different JPA Entities (AziendaEntity, ProgettoEntity, FinanziamentoEntity, MessaggioEntity). The resulting schema, represented in the following image, will conserve the relationships between the tables, but the attribute names inside of them will be different than the MySql schema.
 
 
 ![JPA ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/JPA_ER_Diagram.png)
 
-An Entity represents a table that is saved into the database and each instance of an Entity represents a row of that table. 
-Within our application, in the jpaEntities package (backend package), there are 4 classes: AziendaEntity, FinanziamentoEntity, MessaggioEntity e ProgettoEntity. 
+
+An Entity in JPA represents a table that is saved into the database and each instance of an Entity represents a row of that table. 
+ 
 For each Entity we have decided to use unidirectional relationships, instead of bidirectional, in order to optimize the use of client-side memory. The 1:N relationships in our database have been translated using the @ManyToOne notation. In this way is possible to map a foreign key in the child entity, so that it has a reference to the parent entity.
 You can find @ManyToOne annotations in the Entities FinancingEntity, MessaggioEntity and ProgettoEntity.
 
@@ -141,6 +144,60 @@ With regard to the messages received from each company, to get the list, we shou
 Finally, within the ProjectEntity table, we do not need to keep the list of all messages sent for each project. This is because when, for example, we need to show the information about each project in the ProjectsTable table, we are not interested in the messages sent for each project.
 
 # 7 - Implementation
+
+# Software Architecture
+
+### Software Architecture-MySQL
+
+![SoftwareArchitectureDiagram](https://github.com/guidogagl/LSMDB/blob/master/img/softwareArchitectureMySQLMulti.png)
+
+The application has been designed as a multi-client application. Each company leader has the possibility to launch its own application, which will connect independently with the server side, or the database.
+The program can be divided into 3 macro-components: front-end, middleware and backend.
+
+The front-end is the part of the program visible to the user and with which he can interact, members of this level are all classes that make up the applicationFront package, so for short:
+- **Fundracing** : the main class, in which all objects that will be displayed are instantiated
+- **TableMessage** : the class that configures the message table
+- **TableProject** : the class that configures the project table
+- **RegistrationForm** : the class that manages the frame that opens when you click the button to register
+
+The middle layer is, as the name suggests, an intermediate layer between the front-end and the back-end; represented by the applicationMiddle package, it provides utilities at the top level and at the same time uses layer functionality lower. This level is composed by the classes:
+
+- **RowTableMessage** : Java construct needed to build the message table
+- **RowTableProject** : Java construct necessary for the construction of the table of projects
+- **Interface** : positions the elements within the graphical user interface visible to the user
+- **Gestore** : component that has the task of periodically updating the two tables (Projects Table and Message Table) and the drop-down menu containing all the companies enrolled in the network
+
+
+The backend is the "lower" level, which has the ability to create a connection with the database and use it to interact with the database itself through the execution of queries.
+The mysqlConnect package consists of the following classes:
+
+- **Connect** : creates the connection and performs the operations with the database 
+- **DepositoDati** : uses the Connect class functionality to offer functions that can be called from higher levels, so that they can relate to the database
+
+
+### Software Architecture-JPA
+
+![SoftwareArchitectureDiagram](https://github.com/guidogagl/LSMDB/blob/master/img/softwareArchitectureJPAMulti.png)
+
+The software architecture-jpa shares with the software architecture-mysql both the fact of being multi-client and the three-level structure (front end, middleware and backend) whose two out of three are identical (front end and middleware). What distinguishes them is the backend level.
+In this case, in fact, the backend, although it has the same task, is made up of the following packages:
+
+- **JpAEntities** : is a software abstraction of the tables that make up the database, and as such has a class for each of the tables themselves
+- **JPAConnect** : uses the structure provided by the JPAEntities package to interact with the database
+
+
+### Software Architecture-KeyValue
+
+![SoftwareArchitectureDiagram](https://github.com/guidogagl/LSMDB/blob/master/img/softwareArchitectureKVMulti.png)
+
+
+The software architecture, based on the JPA software architecture, fully shares the division into levels and the packages that make up each level. What distinguishes the two architectures is the additional package that makes up the layer
+backend package, namely the lvDBConnect package, which manages the KeyValueDataBase.
+The classes that make up this package are:
+
+- **Connect** : opens the connection with the levelDBStore and provides the operations to interact with it
+- **DepositoDatiLevelDb** : extension of the class DepositoDati present in the JPAConnect, in addition to being able to use its functionality, it offers additional functions that allow the higher level to obtain and write information on the cache
+
 
 # 8 - Manual of Usage
 
@@ -233,12 +290,8 @@ Finally, the user can send a new message to a company by entering a text, a stak
 !["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/SendMessage.PNG)
 *Fig. 14: The picture represents how the interface will appear before sending a new message*
 
-# 9 - Report JPA
 
-[JPA Tutorial](https://github.com/guidogagl/LSMDB/blob/master/JPA_Tutorial.pdf "JPA Tutorial Presentation PDF")
-
-# 10 - Feasibility Study 
+# 9 - Feasibility Study 
 ## Possibility to translate data model to a key-value model. 
 
-# 11 - Implementation
 
