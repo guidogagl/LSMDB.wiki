@@ -28,11 +28,11 @@ Furthermore all the informations used by the users in the front-end of the appli
 
 The simplicity of this "user-entities", in terms of "not-relationship" (they not have to be joined) is due to the fact that they are not really stored in the database but they are every time calculated by it, using his data, and than they are sanded by it to users.  
  
-Taking in considerations **Key-Value databases** for this entity, we could store this information and retrieve them in a simpler and faster way, since that key-value databases offer this opportunity.
-  
+Taking in considerations **Key-Value databases**, we could store this for this entities and retrieve them in a simpler and faster way, since that key-value databases offer this opportunity; furthermore some problems that happen with this kind of database, for example the typeless of the values, are not very important because, in the application, is quite simply identify them for the user.
 
+Another observation around key-value databases would be that it is not too expensive, neither in term of money, neither in terms of complexity, to create a little cluster of key-value databases with replications to avoid system failures in case that the network failed.
  
-
+Considering that key-value databases use a NoSQL relational model, they not provides ACID transaction, so it could be quite difficult use them for the entire application, since that the application needs to handle financial datas. Despite that, it could be interesting deepen the knowledge of the feasibility to integrate key-value databases in the application since they could solve the problems explained in the first part of this section. 
 
 
 
