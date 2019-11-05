@@ -117,6 +117,7 @@ Below are the four tables with detailed explanations of their fields.
 - **mittente** - name of the company (companyName) that writes (creates) the message.
 - **destinatario** - name of the company (companyName) receiving the message.
 - **progetto** - identification ( id ) of the project for which you intend to apply for funding through the message.
+- **testo** - description of the message
 - **stake** - the amount of money required to finance the project that is the subject of the message.
 - **data** - date the message was sent.
 
@@ -127,6 +128,41 @@ The implementation of JPA has led us to the writing of four different JPA Entiti
 
 
 ![JPA ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/JPA_ER_Diagram.png)
+
+
+Below are the four tables with detailed explanations of their fields.
+
+### Azienda
+- **nomeAzienda** - primary key, each company is supposed to have a different name.
+- **cap**
+- **indirizzo** 
+- **password** 
+- **urlLogo** - represents the reference (relative or absolute) to the company logo that is displayed in the application.
+- **urlSito** - represents the reference to the company's website.
+
+
+### Progetto
+- **id** - primary key, uniquely identifies the project in the database
+- **budget** - sum of money that the company that creates the project wants to obtain through the application to finance the entire project.
+- **descrizione** - description of the project
+- **nome** - name of the project. It is assigned by the company that creates it ( there may be several projects with the same name )
+- **azienda_id** - name (companyName) of the company that created the project.
+
+### Finanziamento
+- **id** - primary key, uniquely identifies the funding in the database.
+- **budget** - amount of money that the financing company has decided to invest in the financed project.
+- **azienda_id** - name (nameCompany) of the company that created the financing.
+- **progetto_id** - identification ( id ) of the project to be financed
+
+### Messaggio
+- **id** - primary key, uniquely identifies the message in the database.
+- **data** - date the message was sent.
+- **stake** - the amount of money required to finance the project that is the subject of the message.
+- **testo** - description of the message
+- **destinatario_id** - name of the company (companyName) receiving the message.
+- **mittente_id** - name of the company (companyName) that writes (creates) the message.
+- **progetto_id** - identification ( id ) of the project for which you intend to apply for funding through the message.
+
 
 
 An Entity in JPA represents a table that is saved into the database and each instance of an Entity represents a row of that table. 
