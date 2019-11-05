@@ -74,6 +74,9 @@ The application provides to the user six different main functionalities:
 ![JPA Diagram](https://github.com/guidogagl/LSMDB/blob/master/img/classDiagramText.png)
 
 # 6 - ER Diagram
+
+## Database Implementation (MySQL)
+
 The ER schema in the figure shows the relational structure of the database implemented by the Mysql server of the application.
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/ER.png)
 
