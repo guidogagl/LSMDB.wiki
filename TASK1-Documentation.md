@@ -282,7 +282,7 @@ of the application*
 
 A user can register on the network by pressing the 'Registration' button, filling in the registration form with their information and finally clicking the Submit button, as shown in Fig. 2. The user can also close the registration form by clicking the cross on the top right or reset all the fields with the Reset button.
 
-!["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/Registration.JPG)
+!["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/Registration.PNG)
 *Fig. 2: The picture shows the registration form that appears to the user after pressing the Register button*
 
 
