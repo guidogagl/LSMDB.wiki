@@ -38,7 +38,7 @@ Considering that key-value databases use a NoSQL relational model, they not prov
 In this section it is analysed the main problems regarding the possibility to translate the data model, for this application, from MySQL to a key-value model.
 
 Start to consider the ER diagram of the database, used in the application, shown in the picture below:
-![JPA ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/JPA_ER_Diagram.png)
+![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/ER.png)
 
  
 
