@@ -34,6 +34,8 @@ Another observation around key-value databases would be that it is not too expen
  
 Considering that key-value databases use a NoSQL relational model, they not provides ACID transaction, so it could be quite difficult use them for the entire application, since that the application needs to handle financial datas. Despite that, it could be interesting deepen the knowledge of the feasibility to integrate key-value databases in the application since they could solve the problems explained in the first part of this section. 
 
+# Justification
+
 
 
  
