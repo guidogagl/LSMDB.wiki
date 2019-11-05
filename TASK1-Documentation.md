@@ -277,7 +277,7 @@ At the opening, the application shows the interface as represented in the Fig. 1
 
 
 !["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/StartingInterface.JPG)
-*Fig. 1: The picture represents the interface tha will appear to the user at the opening
+*Fig. 1: The picture represents the interface that will appear to the user at the opening
 of the application*
 
 A user can register on the network by pressing the 'Registration' button, filling in the registration form with their information and finally clicking the Submit button, as shown in Fig. 2. The user can also close the registration form at any time by clicking on the corresponding Discard button.
