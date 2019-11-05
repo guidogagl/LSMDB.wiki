@@ -40,6 +40,5 @@ In this section it is analysed the main problems regarding the possibility to tr
 Start to consider the ER diagram of the database, used in the application, shown in the picture below:
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/ER.png)
 
- 
-
+The entities of this database are strongly related one to each other. Every relationship's type are "one to many" and there are entity which, alone, are not very meaningful. This kind of model is not simply to translate to a not-relational one.
 
