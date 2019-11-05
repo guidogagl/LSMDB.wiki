@@ -1,7 +1,5 @@
 # 1 - To deepen the knowledge of how handling one-to-many and many-to-many relationships
-with JPA.
 
-## Report JPA
 
 [JPA Tutorial](https://github.com/guidogagl/LSMDB/blob/master/JPA_Tutorial.pdf "JPA Tutorial Presentation PDF")
 
