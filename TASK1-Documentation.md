@@ -231,7 +231,8 @@ Finally, the user can send a new message to a company by entering a text, a stak
 
 [JPA Tutorial](https://github.com/guidogagl/LSMDB/blob/master/JPA_Tutorial.pdf "JPA Tutorial Presentation PDF")
 
-# 10 - Feasibility Study - Possibility to translate data model to a key-value model. 
+# 10 - Feasibility Study 
+## Possibility to translate data model to a key-value model. 
 
 # 11 - Implementation
 
