@@ -1,4 +1,7 @@
-# 1 - Tutorial? Non capisco
+# 1 - To deepen the knowledge of how handling one-to-many and many-to-many relationships
+with JPA.
+
+Boh ? Che vor dì?
 
 # 2 - Application Overview
 
