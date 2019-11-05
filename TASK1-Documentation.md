@@ -115,6 +115,9 @@ Below are the four tables with detailed explanations of their fields.
 
 ## Database Implementation (JPA)
 
+rifare questa parte - dobbiamo spiegare perchè abbiamo tradotto il diagramma ER di sopra in quello qui sotto
+
+
 ![JPA ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/JPA_ER_Diagram.png)
 
 ### jpaEntities Package
