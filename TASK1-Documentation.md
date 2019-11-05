@@ -227,4 +227,11 @@ Finally, the user can send a new message to a company by entering a text, a stak
 !["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/SendMessage.PNG)
 *Fig. 14: The picture represents how the interface will appear before sending a new message*
 
+# 9 - Report JPA
+
+[JPA Tutorial](https://github.com/guidogagl/LSMDB/blob/master/JPA_Tutorial.pdf "JPA Tutorial Presentation PDF")
+
+# 10 - Feasibility Study - Possibility to translate data model to a key-value model. 
+
+# 11 - Implementation
 
