@@ -195,10 +195,11 @@ We have conducted a feasibility study to decide if it was appropriate to impleme
 AziendaEntity:Volkswagen:indirizzo=Viale G.R. Gumpert 1, Verona
 AziendaEntity:Volkswagen:password=Volkswagen
 AziendaEntity:Volkswagen:urlLogo=https://www.stickpng.com/assets/images/580b585b2edbce24c47b2cf2.png
+
 AziendaEntity:Volkswagen:urlSito=https://www.volkswagen.it/it.html
-. . . 
+- - - 
 MessaggioEntity:3:testo=Vorremmo un finanziamento per pubblicizzare la nuova auto
-. . . 
+- - -
 ProgettoEntity:1:descrizione=Sono Elon Musk, e mi servono soldi per andare sulla luna
 ProgettoEntity:1:nome=Viaggio-Luna
 ProgettoEntity:1:budget=6000000
