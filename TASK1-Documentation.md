@@ -131,201 +131,97 @@ With regard to the messages received from each company, to get the list, we shou
 
 Finally, within the ProjectEntity table, we do not need to keep the list of all messages sent for each project. This is because when, for example, we need to show the information about each project in the ProjectsTable table, we are not interested in the messages sent for each project.
 
+# 7 - Implementation
 
-### jpaConnect Package
-
-The JPA Connect package consists of three classes: DepositoDati, FundracingEntityManager and FundracingManager and, together with the jpaEntities package, forms the backend of our application.
-
-
-**1)FundracingEntityManager**
-
-Within this class is created an object type EntityManager, which allows you to insert and remove instances of persistent entities, find entities using their primary key and query the various entities. Functions have also been implemented that allow the various CRUD operations to be performed, using Template classes both as the function's return value and as the type of arguments that are passed to the function itself.
-In this way it is possible to define generic CRUDs, which can be used for any entity, without the need to create a specific function for each entity. An example of a CRUD operation is shown in the following portion of code (Create operation).
-
-
-```
-public <T> T create( T entity ){
-        if( entity == null || em == null)
-            return null;
-
-        try {
-            em.getTransaction().begin();
-            em.persist(entity);
-            em.getTransaction().commit();
-            return entity;
-        } catch(Exception ex){
-            ex.printStackTrace();
-            return null;
-        }
-    }
-```
-
-In this example, the function argument represents the Entity we want to save in our database. 
-Also in the case of the update function the argument that is passed is the Entity on which we want to make changes.
-
-In the case of the read and delete functions, in addition to the id of the Entity that we want to read or delete, we must also pass as argument of the function the type of the class related to the Entity on which we want to perform the operation. This is in fact requested by the find() function, which returns a object belonging to the same class as the one specified as first argument and having as id the value specified as second argument, and by the function getReference(), used during the delete operation.
-
-
-```
-public <T> T read(Class<T> tableClass, int id) {
-        if (em == null)
-            return null;
-
-        T result = null;
-
-        try {
-            em.getTransaction().begin();
-            result  =  em.find(tableClass, id);
-        } catch (Exception ex) {
-            ex.printStackTrace();
-        } finally {
-            em.getTransaction().commit();
-            return result;
-        }
-    }
-```
-
-There are also functions that allow you to query and return both a list of objects (all belonging to the class specified as the argument of the function) and a single object. The scheme used is as follows:
-
-
-```
-check if EntityManager initialisation was successful (through isSetup() method)
-if successful:
-      create query on Entity Manager reference and save the result
-      if NoResultException exception thrown, return null
-      return the result
-
-```
-
-
-Private attributes:
-- **em:EntityManager**
-
-
-Public methods:
-- **FundracingEntityManager(EntityManagerFactory emf)** - constructor of the class
-- **isSetup():Boolean** - checks if the EntityManager was created correctly or not
-- **close():void** - closes the EntityManager
-- **query( Class<T> tableClass, String sql):<T> List<T>** - it executes the query passed as the second argument of the function on an entity whose class is specified as the first argument of the function. The use of the Template classes allows you to use the same function on entities belonging to different classes
-- **singleResultQuery( Class<T> tableClass, String sql):<T> T** - it has the same role as the class described above but returns a single result
-- **queryExecuteQuery(String sql):int** - allows you to run update queries
-- **create( T entity ):<T> T** - create operation. Inserts in the database the Entity passed as argument of the function
-- **update(T entity):<T> T** - update operation. It modifies the Entity passed as argument of the function
-- **read(Class<T> tableClass, String id):<T> T** - It reads the Entity whose class type is passed as the first argument of the function and whose id is passed as the second argument of the function (literal id)
-- **read(Class<T> tableClass, int id):<T> T** - It reads the Entity whose class type is passed as the first argument of the function and whose id is passed as the second argument of the function (numeric id)
-- **delete(Class<T> type, int id):<T> T** - It deletes the Entity whose class type is passed as the first argument of the function and whose id is passed as the second argument of the function (numeric id)
-- **delete(Class<T> type, String id):<T> T** - It deletes the Entity whose class type is passed as the first argument of the function and whose id is passed as the second argument of the function (literal id)
+# 8 - Manual of Usage
 
 
 
-**2)FundracingManager**
-
-Within this class are created the specific CRUD for each entity of our application (using the functions of the class FundracingEntityManager), such as the operation Create on the AziendaEntity below:
-
-```
-public AziendaEntity createAgency(String nomeAzienda,
-                        String urlLogo,
-                        String urlSito,
-                        String indirizzo,
-                        Integer cap,
-                        String password ){
-
-        AziendaEntity newAzienda = new AziendaEntity();
-        newAzienda.setNomeAzienda(nomeAzienda);
-        newAzienda.setUrlLogo(urlLogo);
-        newAzienda.setUrlSito(urlSito);
-        newAzienda.setIndirizzo(indirizzo);
-        newAzienda.setCap(cap);
-        newAzienda.setPassword(password);
-
-        fem = new FundracingEntityManager(factory);
-        if(fem == null){
-            System.out.print("Impossibile costruire connessione con il database");
-            return null;
-        }
-
-        AziendaEntity ret = fem.create(newAzienda);
-
-        fem.close();
-
-        if (ret == null)
-            System.out.print("Elemento non trovato nel database");
-
-        return ret;
-    }
-```
-
-It also handles any errors that may occur during the execution of the functions implemented in the class FundracingEntityManager following the schema below.
-
-```
-create an instance of FundracingEntityManager and assign it to the 'fem' variable
-if creation not successful (isSetup returns false)
-	return null
-operate the fem function
-close the connectionr
-return the result
-
-```
-
-Private attributes:
-- **factory:EntityManagerFactory**
-- **fem:FundracingEntityManager**
+At the opening, the application shows the interface as represented in the Fig. 1.
 
 
-Private methods:
-- **select(Class<T> classTable, int id):<T> T** - it performs the operation of reading on the entity whose class and id are passed as argument to the function
-- **update(Class<T> classTable, int id, T newEntity):<T> T** - It modifies the entity whose class and id are passed as first two arguments of the function with the entity passed as third argument of the function
-- **delete(Class<T> classTable, int id):<T> T** - It deletes from the database the entity whose class and id are passed as argument of the function
-- **create(T entity):<T> T** - It inserts into the database the entity passed as argument of the function
-- **setup():void** - it creates the EntityManagerFactory
+!["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/StartingInterface.JPG)
+*Fig. 1: The picture represents the interface tha will appear to the user at the opening
+of the application*
+
+A user can register on the network by pressing the 'Registration' button, filling in the registration form with their information and finally clicking the Submit button, as shown in Fig. 2. The user can also close the registration form at any time by clicking on the corresponding Discard button.
+
+!["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/Registration.JPG)
+*Fig. 2: The picture shows the registration form that appears to the user after pressing the Register button*
 
 
-Public Methods:
-- **FundracingManager()** - constructor of the class. It calls up the isSetup() function
-- **isSetup():Boolean** - It checks if the EntityManagerFactory was created correctly or not
-- **query(Class<T> tableClass, String sql ):<T> List<T>** - It executes the query() function of the class FundracingEntityManager
-- **executeUpdateQuery( String sql ):int** - It executes the queryExecuteQuery() function of the class FundracingEntityManager
-- **singleReturnQuery(Class<T> tableClass, String sql ):<T> T** - It executes the singleReturnQuery() function of the class FundracingEntityManagerqueryExecuteQuery() of the class FundracingEntityManager
-- **exit():void** - it closes the EntityManagerFactory
+The user can access to its private informations by inserting its credentials (username and password) and clicking on the 'Login' button.
 
-Methods that allow you to apply CRUD operations on the AziendaEntity:
-- **createAgency(String nomeAzienda, String urlLogo, String urlSito, String indirizzo, Integer cap, String password ):AziendaEntity**
-- **deleteAgency(String nomeAzienda):AziendaEntity**
-- **selectAgency(String nomeAzienda):AziendaEntity**
-- **updateAgency(String nomeAzienda, AziendaEntity newAzienda):AziendaEntity**
 
-Methods that allow you to apply CRUD operations on the FinanziamentoEntity:
-- **createFinanziamento(Integer budget, AziendaEntity azienda, ProgettoEntity progetto):FinanziamentoEntity**
-- **deleteFinanziamento(int id):FinanziamentoEntity**
-- **updateFinanziamento(int id, FinanziamentoEntity newFinanziamento):FinanziamentoEntity**
-- **selectFinanziamento(int id):FinanziamentoEntity**
+!["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/Login.PNG)
+*Fig. 3: The picture represents an example of login, using the credentials of the Ecord agency*
 
-Methods that allow you to apply CRUD operations on the MessaggioEntity:
-- **createMessage(String _testo, int _stake, Date _data, AziendaEntity _mittente, AziendaEntity _destinatario, ProgettoEntity _progetto):MessaggioEntity**
-- **deleteMessaggio(int id):MessaggioEntity**
-- **updateMessaggio(int id, MessaggioEntity newMessaggio):MessaggioEntity**
-- **selectMessaggio(int id): MessaggioEntity**
 
-Methods that allow you to apply CRUD operations on the ProgettoEntity:
-- **createProject(String nome, Integer budget, String descrizione, AziendaEntity azienda):ProgettoEntity**
-- **deleteProject(int id):ProgettoEntity**
-- **updateProject(int id, ProgettoEntity newProgetto):ProgettoEntity**
-- **selectProject(int id):ProgettoEntity**
+After a successfull login, the text fields and buttons become active and within the 'NetworkProjects' and 'MessagesReceived' tables the user can see its information. In particular, the first table shows the various data related to the projects in the network: the total budget, required to start the project; the progress, which represents the percentage of the funding received over the total budget; the name of the project; the project owner and the stake invested in that project by the company that logged in. 
+The second table shows all the messages received by the agency that logged in. (Fig. 4)
+
+!["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/AfterLogin.PNG)
+*Fig. 4: The picture represents an example of how the interface will appear after a successfull login*
+
+ 
+If the user wants to insert a new project in the network, it must specify the description, the project name and the total budget, and then click the 'Insert' button as shown in the Fig. 5.
+
+
+!["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/BeforeInserting.PNG)
+*Fig. 5: The picture represents an example of insertion of a new project*
+
+
+After the insertion of a new project, it will appear in the NetworkProjects table as shown in the figure Fig. 6.
+
+!["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/AfterInsertion.PNG)
+*Fig. 6: The picture represents how the interface will appear after inserting a new project*
+
+
+When the user wants to delete one of its project, it has to click on the corresponding row of the 'NetworkProjects' table and then the 'Delete' button as in the figure below. If the user tries to delete a project of which he is not the owner, but for which he had made a financing, the click of the 'Delete' button will only cause the reset of its stake for it. If the user wants to delete a project that is not its own and for which it has not made any financing, an alert window will be displayed.
+
+
+!["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/DeleteProject.PNG)
+*Fig. 7: The picture represents how the interface will appear before deleting a project*
+
+
+If the user wants to update its stake for a project, it has to click on the corresponding row of the table, inserts the new stake, and then clicks the 'Update' button, as in Fig. 8.
+
+
+!["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/UpdateStake.PNG)
+*Fig. 8: The picture represents how the interface will appear before updating a stake*
+
+
+For both messages and projects, by clicking on the corresponding row in the table the description will appear in their corresponding 'Description' text field .
+As shown in the Fig. 9 and in the Fig. 10.
+
+!["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/DescriptionMessage.PNG)
+*Fig. 9: The picture represents how the interface will appear after clicking on a row of the Messages Received table*
+
+!["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/DescriptionProject.PNG)
+*Fig. 10: The picture represents how the interface will appear after clicking on a row of the NetworkProjects table*
+
+
+Finally, a user can accept or reject a message received from another company and send a new one. 
+By selecting the row of the table 'MessagesReceived' and pressing the button 'Accept', the user agrees to make a new financing equal to the value of the stake expressed in the message. The images below show the application interface before and after pressing the 'Accept' button.
+
+
+!["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/BeforeAccepting.PNG)
+*Fig. 11: The picture represents how the interface will appear before accepting a received message*
 
 
 
-**3)DepositoDati**
+!["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/AfterAccepting.PNG)
+*Fig. 12: The picture represents how the interface will appear after accepting a received message*
 
-DepositoDati fornisce un insieme di metodi dipendenti dall'applicazione per interrogare il database e restituire al front-end le informazioni di cui ha bisogno. Per fare ciò utilizza un'istanza della classe FundracingManager. Lo schema seguito è il seguente:
 
-```
-create a FundracingManager object
-if creation not successful(isSetup returns false)
-	return null
-execute the query or the CRUD operation
-close the connection
-return the result
-```
+The user can decide to refuse a received message by selecting the corresponding row of the table and pressing the 'Refuse' button.
 
-It has the same attributes and methods as the DepositoDati class of the mysqlConnect package.
+!["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/DeleteMessage.PNG)
+*Fig. 13: The picture represents how the interface will appear before deleting a received message*
+
+Finally, the user can send a new message to a company by entering a text, a stake and the id of the project to which the message refers, in their corresponding fields, and selecting the company receiving the message, Fig. 14.
+
+!["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/SendMessage.PNG)
+*Fig. 14: The picture represents how the interface will appear before sending a new message*
+
 
