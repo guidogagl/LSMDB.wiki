@@ -37,9 +37,14 @@ Considering that key-value databases use a NoSQL relational model, they not prov
 # Justification
 In this section there are analysed justifications about translating the data model of application's database from a relational MySQL to a key-value ones.
 
-A key-value database, or key-value store, is a data storage paradigm designed for storing, retrieving, and managing associative arrays, a data structure more commonly known today as a dictionary or hash table. Dictionaries contain a collection of objects, or records, which in turn have many different fields within them, each containing data. These records are stored and retrieved using a key that uniquely identifies the record, and is used to quickly find the data within the database.
+In the first sub-section there are explained the main features of the key-value databases; in the second one, there are the main advantages to switch to a distributed key-value data model; finally in the last one there are the conclusions about the improvements that switch to a key-value model would represent for the application.
 
-Another example of key-value database is Oracle NoSQL Database. Oracle NoSQL Database provides a key-value paradigm to the application developer. Every entity (record) is a set of key-value pairs. A key has multiple components, specified as an ordered list. The major key identifies the entity and consists of the leading components of the key. The subsequent components are called minor keys. This organization is similar to a directory path specification in a file system (e.g., /Major/minor1/minor2/). The “value” part of the key-value pair is simply an uninterpreted string of bytes of arbitrary length
+## Key-Value Features
+A key-value database, or key-value store, is a data storage paradigm designed for storing, retrieving, and managing associative arrays, a data structure more commonly known today as a dictionary or hash table.
+
+This hash tables contain a collection of objects, or records, which in turn have many different fields within them, each containing data. These records are stored and retrieved using a key that uniquely identifies the record, and is used to quickly find the data within the database.
+
+A simple example of the representation of a key-value data structure is shown in the table below, where "key" column refer to the index of the array end "value" ones refer to the values stored at the corresponding index.
 
 | key 	| value        	|
 |-----	|--------------	|
@@ -47,8 +52,39 @@ Another example of key-value database is Oracle NoSQL Database. Oracle NoSQL Dat
 | id2 	| value_of_id2 	|
 | id3 	| value_of_id3 	| 
 
+The main essential features of key-value database regard to their
+* simplicity
+* speed
+* scalability
 
+## Distributed data store
+Distributed databases are usually non-relational databases that enable a quick access to data over a large number of nodes. Some distributed databases expose rich query abilities while others are limited to a key-value store semantics.
 
+### Shard
+A database shard is horizontal partition of data in a database.
+
+There are numerous advantages to the horizontal partitioning approach. Since the tables are divided and distributed into multiple servers, the total number of rows in each table in each database is reduced. 
+
+This reduces index size, which generally improves search performance. A database shard can be placed on separate hardware, and multiple shards can be placed on multiple machines. This enables a distribution of the database over a large number of machines, greatly improving performance. In addition, if the database shard is based on some real-world segmentation of the data (e.g., European customers v. American customers) then it may be possible to infer the appropriate shard membership easily and automatically, and query only the relevant shard.
+
+Disadvantages include:
+* A heavier reliance on the interconnection between servers
+* Increased latency when querying, especially where more than one shard must be searched.
+* Data or indexes are often only sharded one way, so that some searches are optimal, and others are slow or impossible.
+* Issues of consistency and durability due to the more complex failure modes of a set of servers, which often result in systems making no guarantees about cross-shard consistency or durability
+
+Considering a **key-value** database a lot of disadvantages could be avoided simply implementing the partition of the nodes in a good way. 
+
+If it is created a horizontal partition considering only the requests that different clients made on the cluster, the first three points of disadvantages could be solved. This because **key-value** model doesn't provide relational constraints, in this case splitting database in parts not so logically correlated, doesn't require that servers in the cluster must made  operations to ensure consistency of the datas. 
+
+## Conclusions
+The implementation of a key-value data model in the application, could improve the performance of the system due to the advantages listed in the points above.
+
+Specifically, at the clients side, due to high speed performance in write/read of the application, the translating of the data model could improve clients responsiveness.     
+
+At the server side, creating a key-value cluster could avoid the single point of failure represented by the presence of a single MySQL server, like network fail. 
+
+ 
 # Solution
 In this section there are analysed the main problems and the proposed solutions regarding the possibility to translate the data model, for this application, from MySQL to a key-value model.
 
