@@ -82,7 +82,7 @@ The implementation of a key-value data model in the application, could improve t
 
 Specifically, at the clients side, due to high speed performance in write/read of the application, the translating of the data model could improve clients responsiveness.     
 
-At the server side, creating a key-value cluster could avoid the single point of failure represented by the presence of a single MySQL server, like network fail. 
+At the server side, creating a key-value cluster could avoid the single point of failure represented by the presence of a single MySQL server, like network fails. 
 
  
 # Solution
