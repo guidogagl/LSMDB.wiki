@@ -71,7 +71,7 @@ The application provides to the user six different main functionalities:
 
 # 5 - UML Diagram of Analysis Classes
 
-![JPA Diagram](https://github.com/guidogagl/LSMDB/blob/master/img/classDiagramText.png)
+![JPA Diagram](https://github.com/guidogagl/LSMDB/blob/master/img/classiDiAnalisi.png)
 
 # 6 - ER Diagram
 
