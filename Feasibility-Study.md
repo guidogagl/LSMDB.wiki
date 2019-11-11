@@ -35,10 +35,26 @@ Another observation around key-value databases would be that it is not too expen
 Considering that key-value databases use a NoSQL relational model, they not provides ACID transaction, so it could be quite difficult use them for the entire application, since that the application needs to handle financial datas. Despite that, it could be interesting deepen the knowledge of the feasibility to integrate key-value databases in the application since they could solve the problems explained in the first part of this section. 
 
 # Justification
-In this section it is analysed the main problems regarding the possibility to translate the data model, for this application, from MySQL to a key-value model.
+In this section there are analysed justifications about translating the data model of application's database from a relational MySQL to a key-value ones.
+
+A key-value database, or key-value store, is a data storage paradigm designed for storing, retrieving, and managing associative arrays, a data structure more commonly known today as a dictionary or hash table. Dictionaries contain a collection of objects, or records, which in turn have many different fields within them, each containing data. These records are stored and retrieved using a key that uniquely identifies the record, and is used to quickly find the data within the database.
+
+Another example of key-value database is Oracle NoSQL Database. Oracle NoSQL Database provides a key-value paradigm to the application developer. Every entity (record) is a set of key-value pairs. A key has multiple components, specified as an ordered list. The major key identifies the entity and consists of the leading components of the key. The subsequent components are called minor keys. This organization is similar to a directory path specification in a file system (e.g., /Major/minor1/minor2/). The “value” part of the key-value pair is simply an uninterpreted string of bytes of arbitrary length
+
+| key 	| value        	|
+|-----	|--------------	|
+| id1 	| value_of_id1 	|
+| id2 	| value_of_id2 	|
+| id3 	| value_of_id3 	| 
+
+
+
+# Solution
+In this section there are analysed the main problems and the proposed solutions regarding the possibility to translate the data model, for this application, from MySQL to a key-value model.
 
 Start to consider the ER diagram of the database, used in the application, shown in the picture below:
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/ER.png)
 
 The entities of this database are strongly related one to each other. Every relationship's type are "one to many" and there are entity which, alone, are not very meaningful. This kind of model is not simply to translate to a not-relational one.
+
 
