@@ -710,3 +710,142 @@ Public Methods:
 - **getListAgency(): List<String>** - returns all the agencies in the database
 - **insertMessage(Vector<String>):void** - inserts in the database a new message containing the data passed as argument
 
+
+
+### jpaConnect package
+
+The JPA Connect package consists of three classes: DepositoDati, FundracingEntityManager and FundracingManager and, together with the jpaEntities package, forms the backend of our application.
+
+
+**1)FundracingEntityManager**
+
+Within this class is created an object type EntityManager, which allows you to insert and remove instances of persistent entities, find entities using their primary key and query the various entities.
+We have also implemented functions that allow you to perform the various operations CRUD, which use the classes Template both as a return value of the function as well as the type of arguments that are passed to the function itself.
+In this way it is possible to define generic CRUDs, which can be used for any entity, without the need to create a specific function for each entity. An example of a CRUD operation is shown in the following portion of code (Create operation)
+
+
+```
+public <T> T create( T entity ){
+        if( entity == null || em == null)
+            return null;
+
+        try {
+            em.getTransaction().begin();
+            em.persist(entity);
+            em.getTransaction().commit();
+            return entity;
+        } catch(Exception ex){
+            ex.printStackTrace();
+            return null;
+        }
+    }
+```
+
+In this example, the function argument represents the Entity we want to save in our database. 
+Also in the case of the update function the argument that is passed is the Entity on which we want to make changes.
+
+In the case of the read and delete functions, in addition to the id of the Entity that we want to read or delete, we must also pass as argument of the function the type of the class related to the Entity on which we want to perform the operation. This is in fact requested by the find() function, which returns a object belonging to the same class as the one specified as first argument and having as id the value specified as second argument, and by the function getReference(), used during the delete operation.
+
+
+```
+public <T> T read(Class<T> tableClass, int id) {
+        if (em == null)
+            return null;
+
+        T result = null;
+
+        try {
+            em.getTransaction().begin();
+            result  =  em.find(tableClass, id);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        } finally {
+            em.getTransaction().commit();
+            return result;
+        }
+    }
+```
+
+There are also functions that allow you to query and return both a list of objects (all belonging to the class specified as the argument of the function) and a single object. The scheme used is as follows:
+
+
+
+```
+check if EntityManager initialisation was successful (through isSetup() method)
+if successful:
+      create query on Entity Manager reference and save the result
+      if NoResultException exception thrown, return null
+      return the result
+```
+
+
+
+**2) FundracingManager**
+
+Within this class are created the specific CRUD for each entity of our application (using the functions of the class FundracingEntityManager), such as the operation Create on the CompanyEntity below:
+
+
+```
+public AziendaEntity createAgency(String nomeAzienda,
+                        String urlLogo,
+                        String urlSito,
+                        String indirizzo,
+                        Integer cap,
+                        String password ){
+
+        AziendaEntity newAzienda = new AziendaEntity();
+        newAzienda.setNomeAzienda(nomeAzienda);
+        newAzienda.setUrlLogo(urlLogo);
+        newAzienda.setUrlSito(urlSito);
+        newAzienda.setIndirizzo(indirizzo);
+        newAzienda.setCap(cap);
+        newAzienda.setPassword(password);
+
+        fem = new FundracingEntityManager(factory);
+        if(fem == null){
+            System.out.print("Impossibile costruire connessione con il database");
+            return null;
+        }
+
+        AziendaEntity ret = fem.create(newAzienda);
+
+        fem.close();
+
+        if (ret == null)
+            System.out.print("Elemento non trovato nel database");
+
+        return ret;
+    }
+```
+
+
+It also handles any errors that may occur during the execution of the functions implemented in the class FundracingEntityManager following the schema below.
+
+
+```
+create an instance of FundracingEntityManager and assign it to the 'fem' variable
+if creation not successful (isSetup returns false)
+	return null
+operate the fem function
+close the connectionr
+return the result
+```
+
+
+**3) DepositoDati**
+
+DepositoDati provides a set of application-dependent methods for querying the database and returning the information it needs to the front-end. To do this, it uses an instance of the FundracingManager class. The pattern followed is as follows
+
+
+```
+create a FundracingManager object
+if creation not successful(isSetup returns false)
+	return null
+execute the query or the CRUD operation
+close the connection
+return the result
+```
+
+
+
+
