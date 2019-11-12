@@ -96,6 +96,7 @@ The entities of this database are strongly related one to each other. Every rela
 In order to simplify the data model it is supposed that every client could connect itself to his personal key-value database, which maintains only his specific informations. In this case the MySQL server remains online maintaining the relational model, which is important for the application since the necessity to elaborate datas which represent financial and communication informations. 
 
 The software architecture of this model is explained in the figure below.
+
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/fs_sfw_arch.png)
 
 Since that every client has it's own key-value database, the data model could be simplify in order to retrieve only the client-related informations and not the entire data model. In order to do this every entities of the relational data-model has to be analysed, trying to understand if it is necessary or not in the new model.
@@ -119,4 +120,18 @@ First of all to guarantee availability it is important that every client is able
 
 In addition, due to the fact that the system must guarantee both partition protection and availability, it is important to made a **two-phase commit** procedure between the two databases. 
 In fact this implementation avoid the lost of informations if a part of the network failed: all transactions must be performed to the key-value database and than they must be copied to the MySQL server. In case that MySQL goes offline, the key-value database maintains transactions in memory and must wait that MySQL returns online. In case that key-value database goes offline, instead client must perform all transaction directly to MySQL server.
+
+## Key-Value database analysis
+Due to the fact that the system has to perform a two-phase commit it is important to understand what informations clients needs to **write** and **reads**. If the key-value database store only this two type of informations (reads-information and writes-informations) the structure of the data-model could be more simply to the relational one stored in the MySQL server.
+
+### Reads-informations
+Every client needs to read specific informations that are get querying the MySQL server. Specifically every client needs to read:
+
+* Azienda table - because the attribute of this entity are shown by the application to the user and permit to do the login. ​
+
+* Messaggio table - because the application must show messages sanded to the client. So it is not important to store all the informations of the Messaggio table, but only rows referring informations about the messages which are sanded to the client. 
+
+* Progetto table - because the attributes of this entity are shown by the application to the user. Furthermore the MySQL Server calculate even the "progress" and the "stake" values for each project when the client asks for the projects. This two informations, that are strong client related ( in particular the stakes one ) can be stored together with the Progetto table ones.
+
+### Writes-informations
 
