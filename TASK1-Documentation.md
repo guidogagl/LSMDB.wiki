@@ -231,17 +231,7 @@ In this case, in fact, the backend, although it has the same task, is made up of
 - **JPAConnect** : uses the structure provided by the JPAEntities package to interact with the database
 
 
-### Software Architecture-KeyValue
 
-![SoftwareArchitectureDiagram](https://github.com/guidogagl/LSMDB/blob/master/img/softwareArchitectureKVMulti.png)
-
-
-The software architecture, based on the JPA software architecture, fully shares the division into levels and the packages that make up each level. What distinguishes the two architectures is the additional package that makes up the layer
-backend package, namely the lvDBConnect package, which manages the KeyValueDataBase.
-The classes that make up this package are:
-
-- **Connect** : opens the connection with the levelDBStore and provides the operations to interact with it
-- **DepositoDatiLevelDb** : extension of the class DepositoDati present in the JPAConnect, in addition to being able to use its functionality, it offers additional functions that allow the higher level to obtain and write information on the cache
 
 
 # 9 - Manual of Usage
