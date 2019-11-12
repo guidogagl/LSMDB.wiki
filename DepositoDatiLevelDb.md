@@ -42,7 +42,7 @@ The classes that make up this package are:
 
 
 
-# Class Implementationù
+# Class Implementation
 
 ## lvDbConnect Package
 
