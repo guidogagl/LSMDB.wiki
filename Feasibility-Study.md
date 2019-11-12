@@ -100,5 +100,23 @@ The software architecture of this model is explained in the figure below.
 
 Since that every client has it's own key-value database, the data model could be simplify in order to retrieve only the client-related informations and not the entire data model. In order to do this every entities of the relational data-model has to be analysed, trying to understand if it is necessary or not in the new model.
 
- 
+Before to do this, it is important to make another observation: if every client comunicate with his key-value database and every key-value database comunicate with the main server, the result is that in the network there are spread informations between every databases, that have to be handled. So switching from a single database structure to a distributed ones, it is introduced the necessity to solve the CAP Theorem.
+
+## CAP Theorem - Analysis
+In order to solve the Bewer's Theorem the system must provides two of this tree feature consistency, availability and partition protection, but it can not provides all of that.
+
+Due to the specific application feature, there are chosen: ​
+* Availability​ - Companies enjoy the application as they can finance or create projects. if they could not, the application is useless. So the system must guarantee that data are always available.​
+
+* Partition Protection ​- Since key-value database is implement like a personal client store, there is no reason why, a partition of the network, must interfere with other clients work. In addition, due to the fact that companies want to earn and spend money in the application, it could not be tolerated that a partition of the network could invalidate a finance transaction that must be always permitted and ensured.  ​
+
+So, due to the CAP Theorem, the system is built not to provide a strong consistency of the data, which can be implemented in a softer way. ​
+
+## CAP Theorem - Solution
+In order to guarantee both availability and partition protection the system must be implemented in a proper way. 
+
+First of all to guarantee availability it is important that every client is able to query both key-value database and MySQL server. If the key-value database do not respond, the client could retrieve informations querying the MySQL server.
+
+In addition, due to the fact that the system must guarantee both partition protection and availability, it is important to made a **two-phase commit** procedure between the two databases. 
+In fact this implementation avoid the lost of informations if a part of the network failed: all transactions must be performed to the key-value database and than they must be copied to the MySQL server. In case that MySQL goes offline, the key-value database maintains transactions in memory and must wait that MySQL returns online. In case that key-value database goes offline, instead client must perform all transaction directly to MySQL server.
 
