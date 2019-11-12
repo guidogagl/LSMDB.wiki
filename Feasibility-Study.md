@@ -98,4 +98,7 @@ In order to simplify the data model it is supposed that every client could conne
 The software architecture of this model is explained in the figure below.
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/fs_sfw_arch.png)
 
+Since that every client has it's own key-value database, the data model could be simplify in order to retrieve only the client-related informations and not the entire data model. In order to do this every entities of the relational data-model has to be analysed, trying to understand if it is necessary or not in the new model.
+
+ 
 
