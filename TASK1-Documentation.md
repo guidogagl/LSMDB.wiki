@@ -124,7 +124,22 @@ Below are the four tables with detailed explanations of their fields.
 
 ## Database Implementation (JPA)
 
-The implementation of JPA has led us to the writing of four different JPA Entities (AziendaEntity, ProgettoEntity, FinanziamentoEntity, MessaggioEntity). The resulting schema, represented in the following image, will conserve the relationships between the tables, but the attribute names inside of them will be different than the MySql schema.
+An Entity in JPA represents a table that is saved into the database and each instance of an Entity represents a row of that table. 
+The implementation of JPA has led us to the writing of four different JPA Entities (AziendaEntity, ProgettoEntity, FinanziamentoEntity, MessaggioEntity). For each Entity we have decided to use unidirectional relationships, instead of bidirectional, in order to optimize the use of client-side memory. The 1:N relationships in our database have been translated using the @ManyToOne notation. In this way is possible to map a foreign key in the child entity, so that it has a reference to the parent entity.
+You can find @ManyToOne annotations in the Entities FinancingEntity, MessaggioEntity and ProgettoEntity.
+
+In the FinancingEntity class you can find a foreign key that refers to the primary key of the 'progetto' table. In this case there are situations, when you want to access a project, in which you are not interested in the funding made on it. For this reason we prefer to make an additional call to the 'funding' table in the database, using the project_id field, when we want to go back to the funding for the specified project, rather than maintaing in the memory the list of funding for each project. 
+
+In ProgettoEntity the @ManyToOne annotation allows you to create a foreign key related to the primary key of the 'azienda' table, so as to translate the relationship 1:N between the tables 'azienda' and 'progetto'. in this case we have decided to use a unidirectional relationship to avoid having to create, within AziendaEntity, a list containing all the projects created by the company. For our purposes, in fact, every time we want to get all the information about a company, we are not also interested in getting the list of projects created by it. 
+Instead of using such a list, which would slow down performance in terms of client-side memory if the company has created many projects, we prefer to make an extra access to the database whenever we want to know if a particular project belongs or not to a specific company.
+
+Finally, MessaggioEntity contains three external keys, one relating to the sender company, one relating to the receiving company and one relating to the project for which financing is being requested. For the purposes of our application it is not necessary to let companies know which messages are sent, so there is no need to keep this information in memory. 
+With regard to the messages received from each company, to get the list, we should still access the database and get, in addition to the desired list, all the other information about the company (useless for updating the table Message Table). So we prefer to access the database, using the name of the company that has logged in, rather than bring with us unnecessary information and update it constantly.
+
+Finally, within the ProjectEntity table, we do not need to keep the list of all messages sent for each project. This is because when, for example, we need to show the information about each project in the ProjectsTable table, we are not interested in the messages sent for each project.
+
+
+The resulting schema, represented in the following image, will conserve the relationships between the tables, but the attribute names inside of them will be different than the MySql schema.
 
 
 ![JPA ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/JPA_ER_Diagram.png)
@@ -165,51 +180,11 @@ Below are the four tables with detailed explanations of their fields.
 
 
 
-An Entity in JPA represents a table that is saved into the database and each instance of an Entity represents a row of that table. 
+
  
-For each Entity we have decided to use unidirectional relationships, instead of bidirectional, in order to optimize the use of client-side memory. The 1:N relationships in our database have been translated using the @ManyToOne notation. In this way is possible to map a foreign key in the child entity, so that it has a reference to the parent entity.
-You can find @ManyToOne annotations in the Entities FinancingEntity, MessaggioEntity and ProgettoEntity.
-
-In the FinancingEntity class you can find a foreign key that refers to the primary key of the 'progetto' table. In this case there are situations, when you want to access a project, in which you are not interested in the funding made on it. For this reason we prefer to make an additional call to the 'funding' table in the database, using the project_id field, when we want to go back to the funding for the specified project, rather than maintaing in the memory the list of funding for each project. 
-
-In ProgettoEntity the @ManyToOne annotation allows you to create a foreign key related to the primary key of the 'azienda' table, so as to translate the relationship 1:N between the tables 'azienda' and 'progetto'. in this case we have decided to use a unidirectional relationship to avoid having to create, within AziendaEntity, a list containing all the projects created by the company. For our purposes, in fact, every time we want to get all the information about a company, we are not also interested in getting the list of projects created by it. 
-Instead of using such a list, which would slow down performance in terms of client-side memory if the company has created many projects, we prefer to make an extra access to the database whenever we want to know if a particular project belongs or not to a specific company.
-
-Finally, MessaggioEntity contains three external keys, one relating to the sender company, one relating to the receiving company and one relating to the project for which financing is being requested. For the purposes of our application it is not necessary to let companies know which messages are sent, so there is no need to keep this information in memory. 
-With regard to the messages received from each company, to get the list, we should still access the database and get, in addition to the desired list, all the other information about the company (useless for updating the table Message Table). So we prefer to access the database, using the name of the company that has logged in, rather than bring with us unnecessary information and update it constantly.
-
-Finally, within the ProjectEntity table, we do not need to keep the list of all messages sent for each project. This is because when, for example, we need to show the information about each project in the ProjectsTable table, we are not interested in the messages sent for each project.
 
 
-## Database Implementation (Key-Value)
-### Feasibility Study 
 
-We have conducted a feasibility study to decide if it was appropriate to implement, at least partially, our database though key value.
-
-
-[Feasibility Study](https://github.com/guidogagl/LSMDB/blob/master/FeasibilityStudy.pdf "Feasibility Study Presentation PDF")
-
-
-### Key-Value Bucket
-
-AziendaEntity:Volkswagen:indirizzo=Viale G.R. Gumpert 1, Verona
-AziendaEntity:Volkswagen:password=Volkswagen
-AziendaEntity:Volkswagen:urlLogo=https://www.stickpng.com/assets/images/580b585b2edbce24c47b2cf2.png
-
-AziendaEntity:Volkswagen:urlSito=https://www.volkswagen.it/it.html
-
-//others
-
-MessaggioEntity:3:testo=Vorremmo un finanziamento per pubblicizzare la nuova auto
-
-//others
-
-ProgettoEntity:1:descrizione=Sono Elon Musk, e mi servono soldi per andare sulla luna
-ProgettoEntity:1:nome=Viaggio-Luna
-ProgettoEntity:1:budget=6000000
-ProgettoEntity:1:azienda=Tesla
-ProgettoEntity:1:Progress=100.0
-ProgettoEntity:1:Stake=6000000
 
 
 
