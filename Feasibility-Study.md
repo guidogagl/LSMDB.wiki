@@ -93,4 +93,9 @@ Start to consider the ER diagram of the database, used in the application, shown
 
 The entities of this database are strongly related one to each other. Every relationship's type are "one to many" and there are entity which, alone, are not very meaningful. This kind of model is not simply to translate to a not-relational one.
 
+In order to simplify the data model it is supposed that every client could connect itself to his personal key-value database, which maintains only his specific informations. In this case the MySQL server remains online maintaining the relational model, which is important for the application since the necessity to elaborate datas which represent financial and communication informations. 
+
+The software architecture of this model is explained in the figure below.
+![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/fs_sfw_arch.png)
+
 
