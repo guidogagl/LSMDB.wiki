@@ -326,6 +326,388 @@ Finally, the user can send a new message to a company by entering a text, a stak
 *Fig. 14: The picture represents how the interface will appear before sending a new message*
 
 
+# Class Implementation
 
+
+### ApplicationFront Package
+
+The classes have been implemented using the Java programming language.
+The software mechanism developed offers the user an interactive interface through which he can "work" within the network of companies.
+The Front End is composed of 3 classes:
+
+**1)Fundracing**
+
+It is the main class of the application, it instantiates all the entities necessary for the correct functioning of the interface and inserts them into the scene.
+
+```
+Group root = new Group(tf_companyName,tf_password, login, table_title, table, description,
+				name_project, total_budget, insert, delete, iv1, stake, update, 
+				name_agency, address_agency, site_agency,l_agencyName,l_password, table_message, l_stake, l_description, l_total_budget,
+				l_project_name, messages_received, accept, refuse, l_description_message, description_message, stake_message, project_message,
+				l_stake_message, l_project_message, send, choice_agency, message_receiver);
+		
+	Scene scene = new Scene(root, 1300,650);
+        stage.setTitle("My Fundracing Project");
+        stage.setScene(scene);
+        stage.show();
+```
+
+Public Methods
+
+- **start(Stage stage): void** - method that allows the application to be started.
+- **main(String[] args): void**
+- **selectTableRow():void** - the function uses a handler, able to detect the selection of a row table, in order to return the information contained in that row
+- **selectTableMessages():void** - the function uses a handle, able to detect the selection of a row table, in order to return the information contained in that row
+- **inizializeChoiceBox(): void** - the function initializes the drop-down menu with the list of companies in the database
+
+**2)TableProjects**
+
+This class builds the table of the application that will show all the projects entered by the various companies in the network.
+It is a typical Java construct that has both a constructor in which all columns are initialized and a function that allows you to update the content visible within the table itself.
+
+
+Private attributes:
+- **projectsList:ObservableList<RowTableProjects>** - This attribute represents a list containing all the rows in the table.
+
+Public Methods:
+- **TableProjects()** - class constructor, inizializes the table columns and then adds them to the table
+- **updateProjects(List<RowTableProjects> projects):void** - This function clears all the content of the table and replaces it with the informations stored in the List passed as argument.
+
+**3)TableMessage**
+
+Specular of TableProject but for messages, it is the table of the application that will show all the requests for financing received from the company that has logged in.
+It also has a constructor in which all the columns are initialized and a function that updates the contents of the table
+
+Private attributes:
+
+- **messagesList: ObservableList\<RowTableMessage>**
+This attribute represents a list containing all the rows in the table. 
+
+Public methods:
+
+- **TableMessage()** - class constructor, inizializes the table columns and then adds them to the table
+- **updateMessages(List\<RowTableMessage> messages):void** - This function clears all the content of the table and replaces it with
+the informations stored in the List passed as argument.
+
+
+
+**4) RegistrationForm**
+
+The main purpose of the RegistrationForm class is to provide the user with a mechanism for registering with the network of companies. During registration, the user is asked for all the information concerning his company, such as name, address, cap, etc.
+Checks are performed on all the inserted data before allowing the insert, that is:
+
+
+- The agency musn't already be enrolled with the same business name in the network.
+- The content of the fields _password_ and _confirm module password_ must be the same(inside the registration form is provided the possibility to enter the password without making visible the individual characters).
+- The CAP must have only numerical values.
+- All fields must be filled before submitting the form.
+
+The _submit_ button is associated with the mechanism to check whether the information provided in the registration form is correct against the above criteria. Depending on the violation detected, warning messages appear.
+The _discard_ button simply closes the window.
+
+Public attributes:
+- **deposito:DepositoDati**
+- **nameAgency:JLabel**
+- **address:JLabel**
+- **ZIP:JLabel**
+- **password:JPasswordField**
+- **confirm_password:JPasswordField**
+- **name_field:JTextField**
+- **address_field:JTextField**
+- **ZIP_field:JTextField**
+- **url:JTextField**
+- **insertPassword:JLabel**
+- **insertUrl:JLabel**
+- **urlLogo:JLabel**
+- **urlLogo_field:JTextField**
+- **submit:JButton**
+- **discard:JButton**
+
+Public Methods:
+- **RegistrationForm(DepositoDati deposito)** - class constructor, specifies the operation of the Submit and Discard buttons
+
+
+
+### ApplicationMiddle Package
+
+The classes have been implemented using the Java programming language.
+The 'Middle Layer' includes all those classes that provide support for front end classes, but without interacting directly with the user.
+These are the classes that interface directly with the backend.
+
+Specifically, the classes of Middle Layer are:
+
+**1) RowTableProject**
+
+This is a typical Java construct imitating the structure of the columns of the table of projects. The private fields represent the content of the various columns of the TableProgects table. In addition to the constructor, in which these private fields are initialized, there are also get methods necessary for filling the table
+
+
+Public attributes:
+
+- **id_project:SimpleIntegerProperty**
+- **nome:SimpleStringProperty**
+- **progress:SimpleStringProperty**
+- **budget:SimpleIntegerProperty**
+- **stake:SimpleIntegerProperty**
+- **azienda:SimpleStringProperty**
+
+Each attribute is a column in the table.
+
+Public methods:
+
+- **RowTableProjects(int ID_Project, String name_project, String progress, int total_budget, int stake, String name_owner)** - class constructor, it converts the attribute passed as argument in SimpleXProperty, where X is the type of the argument
+- **getId_project():Integer** - returns the private field 'id_project' of the class
+- **getNome():String** - returns the private field 'nome' of the class
+- **getProgress():String** - returns the private field 'progress' of the class
+- **getBudget():Integer** - returns the private field 'budget' of the class
+- **getStake():Integer** - returns the private field 'stake' of the class
+- **getAziendaMessaggio():String** - returns the private field 'azienda' of the class
+
+
+**2)RowTableMessages**
+
+This is the symmetrical class of RowTableProject but for messages. Even this class has a constructor in which are initialized all the private fields, each related to a column of the TableMessage table, and the get methods used to fill the table.
+
+
+Public attributes:
+
+- **id:SimpleIntegerProperty**
+- **id_project:SimpleIntegerProperty**
+- **data:SimpleStringProperty**
+- **mittente:SimpleStringProperty**
+- **destinatario:SimpleStringProperty**
+- **messaggio:SimpleStringProperty**
+- **stake:SimpleIntegerProperty**
+
+Each attribute is a column in the table.
+
+Public methods:
+
+- **RowTableMessage(int id, int id_project, String data, String mittente, String destinatario, String messaggio,
+	int stake)** - class constructor, it converts the attribute passed as argument in SimpleXProperty, where X is the type of the argument
+- **getId():int** - returns the private field 'id' of the class
+- **getId_project():int** - returns the private field 'id_project' of the class
+- **getData():String** - returns the private field 'data' of the class
+- **getMittente():String** - returns the private field 'mittente' of the class
+- **getDestinatario():String** - returns the private field 'destinatario' of the class
+- **getMessaggio():String** - returns the private field 'messaggio' of the class
+- **getStake():int** - returns the private field 'stake' of the class
+
+
+**3) Interface**
+
+The Interface class takes care of the entire graphic component of the interface. It has a constructor that takes in input all the fields created in the class Fundracing and positions them inside the scene, setting also possible dimensions and specific characteristics. Also it has a constructor only for the RegistrationForm.
+
+
+Public Methods:
+- **Interface(Button login, TextField tf_companyName, Label table_title, TableProjects table, 
+			TextArea description, TextField name_project, TextField total_budget, Button insert, Button delete,
+			ImageView iv1, TextField stake, Button update, Label name_agency, Label address_agency, Label site_agency,PasswordField tf_password,
+			Label l_agencyName,Label l_password, TableMessage table_message, Label l_stake, Label l_description, Label l_total_budget,
+			Label l_project_name, Label messages_received, Button accept, Button refuse, Label l_description_message, TextArea description_message,
+			TextField stake_message, TextField project_message, Label l_stake_message, Label l_project_message, Button send,
+			ChoiceBox choice_agency, Label message_receiver)**
+
+- **Interface(RegistrationForm form)**
+
+
+**4) Gestore**
+
+The class Gestore has the purpose of creating a "scheduler" that will update the messages table,projects table and agencies box, every 5 seconds
+
+Private attributes:
+
+- **d : DepositoDati** 
+- **tm : TableMessage**
+- **tp : TableProjects**
+- **cb : ChoiceBox**
+- **agencyName : String**
+- **timer : Timer = null**
+- **task : TimerTask = null**
+
+
+Public methods
+
+- **GestoreMessaggi(DepositoDati d,TableProjects tp,TableMessage tm,ChoiceBox cb,String agencyName):void** -Initialize all the private fields of GestoreMessaggi inside the constructor
+
+- **startAggiornamentoTabella():void** -create, using the constructs Timer and TimerTask, a "scheduler" that will call every 5 seconds the function aggiornaTabellaMessaggi()
+
+```
+timer = new Timer();
+task = new TimerTask() 
+{
+	public void run() 
+	{
+					
+		aggiorna();
+					
+	}
+};
+timer.schedule(task, 0, 5000);
+
+```
+
+- **endAggiornamento():void** -stop the "scheduler" previously created
+
+```
+
+{
+	timer.cancel();
+	timer.purge();
+}
+
+```
+
+Private methods
+
+- **aggiorna():void** -retrieve from the database the projects and messages related to the agency, that previously logged in, and also all the agencies, and update all the specific constructs
+
+```
+
+{
+	        tp.updateProjects(d.getProjects(agencyName));
+		List<RowTableMessage> messaggiDaAggiungere = d.getMessages(agencyName);
+		tm.updateMessages(messaggiDaAggiungere);
+		if(cb.getValue()==null||cb.getValue().toString().equals("")) 
+			cb.setItems(FXCollections.observableArrayList(d.getListAgency()));
+}
+
+```
+
+
+
+
+### MysqlConnect Package
+
+The classes are implemented using the Java programming language.
+
+
+![archetture diagram](https://github.com/guidogagl/LSMDB/blob/master/img/backend_diagram.png)
+
+
+The two classes of the mysqlConnect package are Connect and DepositoDati.
+
+
+**1)Connect**
+
+The Connect class has the purpose to hide to the DepositoDati class any information related to the database, so this class realizes the entire back-end level of the application. That's why it only sees the database and it is completely free of everything else. The class provides two public overloaded methods for querying the database. The first makes classic queries through the Statement class, the second prepares queries to make multiple calls efficient through the Prepared Statement class.
+The classic way to perform a query in the Connect class is to create the statement, execute the query, fetch the result and close the statement.
+
+
+```
+Statement stmt = conn.createStatement();
+stmt.execute(queryString);
+ResultSet rs = stmt.getResultSet();
+
+if( numColumns == 0 ) {
+	stmt.close();
+	return null;
+}
+
+List<Vector<String>> fetchedRows =  fetchRows(rs, numColumns);
+
+stmt.close();
+return fetchedRows;
+```
+
+If the resulting table has no columns, the function provides an optimization avoiding to fetch the result.
+Before closing the 'stmt', the fetch of the result is inserted in a list of string vectors, so as not to lose the ResultSets.
+The only alternative to fetching results would be to mix middle-layers and back-ends by creating stmts at the DepositoDati level. To avoid this we opted for the following implementation.
+
+
+```
+PreparedStatement pstmt = conn.prepareStatement(queryString);
+for(int i=0, j = 1; i < data.size() ; i++, j++) 
+	if(StringUtils.isStrictlyNumeric(data.get(i)))
+		pstmt.setInt(j, Integer.parseInt( data.get(i) ) );
+	else
+		pstmt.setString(j, data.get(i));	
+pstmt.execute();
+if( numColumns == 0 ) {
+	pstmt.close();
+	return null;
+}
+ResultSet rs = pstmt.getResultSet();
+if( rs == null) {
+	pstmt.close();
+	return null;
+}
+List<Vector<String>> fetchedRows =  fetchRows(rs, numColumns);
+pstmt.close();		
+return fetchedRows;		
+```
+
+
+If you want to make a call with a PreparedStatement statement, Connection recognizes the type of variable to be set through the directive StringUtils.isStriclyNumeric(), for this reason throughout the application must be carried out checks on the types to prevent that by filling in fields corresponding to strings, the user enters numerical values, which would be recognized incorrectly by Connection and would cause errors in the database.
+
+
+Public Attributes:
+
+- **username : String = root** 
+- **password : String = root**
+- **SSL : String =  &requireSSL=true**
+- **connStr: String**
+- **conn : Connection = null**
+
+
+Private Methods:
+
+- **fetchRows(Result, int) : List<Vector<String>>** - it takes the result set of a query along with the number of columns in the result table and fetches the result on a list, which is then returned by the function
+
+
+Public Methods:
+
+- **Connect()** - constructor, creates a Connection-type connection with the database and assigns it to the private attribute conn
+- **close()** - it closes the connection instantiated by the private attribute conn
+- **query(String, int): List<Vector<String>>** - it executes a query passed by argument and returns the result set in a list. The number of columns in the result table is passed as argument
+- **query(String, int, Vector<String>): List<Vector<String>>** - method in overload with the previous one that executes a query through a preparedStatement. The data to assign to the prepared statement are passed as argument.
+
+
+**2)DepositoDati**
+
+DepositoDati provides a set of application-dependent methods to query the database and return to the front-end the information it needs.
+The classic method by which DepositoDati interrogates the database is to write the desired query by the user, build an instance of Connect, call a method of Connect and close the connection:
+
+```
+ String sql = " SELECT * FROM ANYWHERE ; ";
+ Connect conn = new Connect();
+ 
+ List<Vector<String>> result = conn.query(sql, numeroColonneTabellaResult);
+ 
+ conn.close();
+```
+
+
+Private Attributes:
+
+- **conn : Connect = null**
+
+
+
+Private Methods:
+
+- **getRowTableProjects(String, Vector<string>):List<RowTableProjects>** - returns the information related to the projects, which will be shown within the table of projects
+- **getRowTableMessage(String, Vector<string>):List<RowTableMessage>** - returns the information related to the messages, which will be shown within the table of messages
+
+
+Public Methods:
+
+- **getProjects(String, Vector<string>):List<RowTableProjects>** - returns information about the projects in the network, calculates the progress and funding invested by the user who logged in (the name of the company logged in is passed as an argument)
+- **getMessage(String, Vector<string>):List<RowTableMessage>** - returns all messages received from the user who logged in(the name of the company logged in is passed as an argument)
+- **getDescriptionMessage(int):String** - returns the description of the message whose id is passed as an argument to the function
+- **getSommaStakes(int):int** - returns the sum of all funding received for the project whose id is passed as an argument to the function
+- **getProgress(int):double** - calculates the progress of the project whose id is passed as an argument to the function
+- **getProjectsWithoutStake:List<RowTableProjects>** - returns the list of projects in the network, without showing the funding received from each of them
+- **insertProject(Vector<String> val): void** - allows you to insert a new project into the database. The values to be inserted are passed as argument to the function
+- **iAmOwner(int, String): boolean** - checks if the user who logged in (passed as the function argument) is the owner of the project whose id is passed as the function argument
+- **myStake(String, int): Boolean** - checks if the company that logged(whose name is the argument to the function) in has made funding for the project whose id is passed as an argument of the function
+- **deleteProject(int):void** - it deletes the project whose id is passed as the argument of the function
+- **deleteMessage(int):void** - it deletes the message whose id is passed as the argument of the function
+- **getAgency(String, String): Vector<String>** - checks if the company name and password passed as argument are correct and in case of positive outcome returns all company information
+- **getDescriptionProject(int): String** - this method returns the description of the project whose id is passed as an argument of the function
+- **deleteMyStake(int, String): void** - deletes the funding made by the agency on a project both passed as argument
+- **updateStake(int, String, int): void** - The function is passed as arguments the value of the stake, the name of the company, the id of the project to be funded and a Boolean value that if true adds to the stake in the database the one passed as argument, otherwise updates it with that value. If there is no funding from the company for the project, this is created
+- **getProject(int): List<Vector<String>>** - returns the informations relative to the project whose id is passed as argument of the function
+- **getListAgency(): List<String>** - returns all the agencies in the database
+- **insertMessage(Vector<String>):void** - inserts in the database a new message containing the data passed as argument
 
 
