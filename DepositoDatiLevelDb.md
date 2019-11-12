@@ -3,8 +3,7 @@
 
 We have conducted a feasibility study to decide if it was appropriate to implement, at least partially, our database though key value.
 
-
-[Feasibility Study](https://github.com/guidogagl/LSMDB/blob/master/?????? "Feasibility Study Presentation PDF")
+Feasibility Study Presentazione
 
 
 ### Key-Value Bucket
