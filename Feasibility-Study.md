@@ -184,3 +184,7 @@ Continuing this reasons it is possible to apply all the considerations done from
 
 The picture below shows the software architecture of the new system with a cluster of 4 shard.
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/fs_sfw_sh2.png)
+
+# Benefits-Cost Analysis 
+
+
