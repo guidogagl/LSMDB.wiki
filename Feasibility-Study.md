@@ -166,8 +166,21 @@ read:MessaggioEntity:147939:mittente = Tesla
 read:MessaggioEntity:147939:stake = 1000
 
 ```
+### Sharding
+At this point it is possibile to take another observation: there is no reason to take all of this informations together in the same database. In fact the read-informations and the write-information are not strong logically correlated and they are requested and inserted from the key-value database in different part of the entire system at different times.
 
+So it is possibile to split in two parts the key-value database in horizontal way putting all of the read-informations in one node and all of the write-ones in other ones.
 
+This implementation could strongly increment the horizontal scalability of the key-value data model and principally strongly increase the partition-protection and availability of the entire system: if one of this two nodes goes offline, the system could start to comunicate with the MySQL-server only for the specific type of data stored in the offline-node and continue to use the online-one as usual. 
 
-  
+The picture below shows the software architecture of the sharded-model
+![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/sf_arch_sh1.png)
 
+Another advantage of this solution is related to the choice of the key in the key-value database: since that the write-informations and the read-informations are store in two different nodes, there is no reason to discern this two information using the key, that is related to the information stored in one particular node.
+
+So in this case it is possibile to simply eliminate the "read" and "write" keyword inserted in the key before, simplifying the key structure.
+
+Continuing this reasons it is possible to apply all the considerations done from the read and write informations, with the update, insert and delete ones. In order to do this, it is necessary to create a cluster of 4 shards, where every one of that contains his specific information. This method simplify a lot the key structure of the key-value model, that in this case could became the same for all the shards.
+
+The picture below shows the software architecture of the new system with a cluster of 4 shard.
+![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/fs_sfw_sh2.png)
