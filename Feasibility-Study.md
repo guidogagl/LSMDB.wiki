@@ -158,13 +158,13 @@ Then, if the information is related to a **write** operation it is important to 
 Finally the key must show the **entity** related to the information stored, the **primary-key** that identify the row of the relational model related to the information and, at the end, the name of the attribute of the relational model related to the information stored.
 
 An example of bucket is shown below:
-`
+``
 read:MessaggioEntity:147939:testo = Ciao Mario, finanzia il mio progetto
 read:MessaggioEntity:147939:mittente = Tesla
 read:MessaggioEntity:147939:stake = 1000
 
 
-`
+``
 
 
 
