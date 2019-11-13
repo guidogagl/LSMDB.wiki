@@ -1,7 +1,7 @@
 ### Summary
 In this study is analyses the possibility of translating the data model used in the project "My Fundracing Project" - MySQL relational model -  or even just a portion of it, to a key-value model.
 
-The study is divided in 3 parts: in the first it is analyses the structure of the key-value data model and it is explains the reason why it would be interesting to apply this feature to the project; in the second one the main problems regarding the change of the data model are explained and in the last one there are purposed a solution and a benefit-cost analysis.
+The study is divided in 3 parts: in the first it is analyses the structure of the key-value data model and it is explains the reason why it would be interesting to apply this feature to the project; in the second one the main problems regarding the change of the data model are explained and there are proposed solutions, in the last one a benefit-cost analysis is explained to conclude the feasibility study.
 
 The sections of this paper are divided as shown below
 
@@ -186,5 +186,12 @@ The picture below shows the software architecture of the new system with a clust
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/fs_sfw_sh2.png)
 
 # Benefits-Cost Analysis 
+The translation between the initial MySQL data model and his software architecture and the new sharded key-value model changes drastically all back-end of the applications. 
 
+This changes are related to the switch from a simple single-server multi-client architecture to a more complex ones with the presence of one MySQL main-server, a set of key-value sharded cluster for each clients and the clients applications.
 
+The system explained above represent a lot of advantages from the previous ones, this advantages could be summarised as:
+
+* **Drastic reduction of the request done to the MySQL server**: due to the fact that the majority of the operations done running the application involve only the key-value part of the entire system.
+*   
+ 
