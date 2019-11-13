@@ -1,0 +1,1 @@
+quì la spiegazione di come si è implementato con leveldb
