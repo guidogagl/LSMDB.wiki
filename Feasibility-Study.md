@@ -121,6 +121,8 @@ First of all to guarantee availability it is important that every client is able
 In addition, due to the fact that the system must guarantee both partition protection and availability, it is important to made a **two-phase commit** procedure between the two databases. 
 In fact this implementation avoid the lost of informations if a part of the network failed: all transactions must be performed to the key-value database and than they must be copied to the MySQL server. In case that MySQL goes offline, the key-value database maintains transactions in memory and must wait that MySQL returns online. In case that key-value database goes offline, instead client must perform all transaction directly to MySQL server.
 
+Since that there is the necessity to maintains a certain level of **consistency** of the datas from the nodes, it is necessary to provide an update-routine that periodically get all the updated information from the MySQL server and replace the old-ones in the key-value database.
+
 ## Key-Value database analysis
 Due to the fact that the system has to perform a two-phase commit it is important to understand what informations clients needs to **write** and **reads**. If the key-value database store only this two type of informations (reads-information and writes-informations) the structure of the data-model could be more simply to the relational one stored in the MySQL server.
 
@@ -162,7 +164,6 @@ An example of bucket is shown below:
 read:MessaggioEntity:147939:testo = Ciao Mario, finanzia il mio progetto
 read:MessaggioEntity:147939:mittente = Tesla
 read:MessaggioEntity:147939:stake = 1000
-
 
 ```
 
