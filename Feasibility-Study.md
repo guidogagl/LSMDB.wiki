@@ -125,13 +125,48 @@ In fact this implementation avoid the lost of informations if a part of the netw
 Due to the fact that the system has to perform a two-phase commit it is important to understand what informations clients needs to **write** and **reads**. If the key-value database store only this two type of informations (reads-information and writes-informations) the structure of the data-model could be more simply to the relational one stored in the MySQL server.
 
 ### Reads-informations
-Every client needs to read specific informations that are get querying the MySQL server. Specifically every client needs to read:
+Every client needs to read specific informations gotten by querying the MySQL server. Specifically every client needs to read:
 
 * Azienda table - because the attribute of this entity are shown by the application to the user and permit to do the login. ​
 
-* Messaggio table - because the application must show messages sanded to the client. So it is not important to store all the informations of the Messaggio table, but only rows referring informations about the messages which are sanded to the client. 
+* Messaggio table - because the application must show messages sanded to the client. It is not important to store all the informations of the Messaggio table, but only rows referring informations about the messages which are sanded to the client. 
 
 * Progetto table - because the attributes of this entity are shown by the application to the user. Furthermore the MySQL Server calculate even the "progress" and the "stake" values for each project when the client asks for the projects. This two informations, that are strong client related ( in particular the stakes one ) can be stored together with the Progetto table ones.
 
 ### Writes-informations
+Every client needs to write only few informations to the server, this informations are stored by MySQL-server and, in order to make a two-phase commit, they are store before in the key-value database, so it is important to take all the informations consistent with the relational model.
+
+* Progetto table - the application permit to every client to insert a new project into the MySQL-database.
+
+* Finanziamento table -  when clients fund one project in the application, one row of this table must be inserted in the MySQL database.  
+
+* Messaggio table - when clients send messages to each other, this information is shared by them storing it in the MySQL database.
+
+In addition every client could also update or delete the first two of this informations, this action in a key-value database is the same as a "write" operation, but it has to be translate to a relational insert-update-delete ones. 
+
+In order to do this the key-value database must store additional informations: for the **delete** ones, it is necessary to store the "action" that MySQL must perform ( delete ), the name of the entity involved ( Finanziamento or Progetto ) and his identifier. For the **update** ones, instead it is necessary not also the "action" (update), the name and the identifier of the entity but even the name of the attribute that they want to change and his updated value.
+
+### Choose the key
+In a key-value database, the **key** is represented by a string that identify uniquely a value in the model. In this case, the **values** of the key-value database are related to the values of the **attributes** of entities in the relational model.
+
+In order to identify a value of the relational model it is necessary to represent the key in a proper way, since that the system has to provide communications between the two model ( key-value and relational ) and between the client and the key-value model.
+
+First of all, since informations are very logically dived from each other, it is necessary to identify the type of this information, in sense that the system must understand if this information must be communicated to the client or to the MySQL server. So the **key** of the key-value database must firstly identify this type: **read** or **write**.
+
+Then, if the information is related to a **write** operation it is important to identify which operation it is related in the relational model **insert, update or delete**.
+
+Finally the key must show the **entity** related to the information stored, the **primary-key** that identify the row of the relational model related to the information and, at the end, the name of the attribute of the relational model related to the information stored.
+
+An example of bucket is shown below:
+`
+read:MessaggioEntity:147939:testo = Ciao Mario, finanzia il mio progetto
+read:MessaggioEntity:147939:mittente = Tesla
+read:MessaggioEntity:147939:stake = 1000
+
+
+`
+
+
+
+  
 
