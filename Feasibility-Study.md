@@ -12,7 +12,7 @@ The sections of this paper are divided as shown below
 
 # Introduction
 
-At this state the application could have some little failure that probably could corrupt the functionalities of all the application network. For example, if the MySQL Server crash or simply go offline, this represent a single point of failure for the software: none of clients could not connect to the server and therefore they could not running correctly the application.
+At this state the application could have some little failure that probably could corrupt the functionalities of all the application network. For example, if the MySQL Server crash or simply go offline, this represent a single point of failure for the software: none of clients could connect to the server and run correctly the application.
 
 This important issue could be simply solved by using a little cluster of MySQL Server, obtaining a network of servers all with the same informations. This solution could be implemented, despite it is very expensive in terms of money, but it would add a lot of complexity to the application. For example: every node of the cluster would have to be updated every time there is even a single transaction. 
 
