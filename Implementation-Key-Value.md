@@ -1,1 +1,1 @@
-quì la spiegazione di come si è implementato con leveldb
+qui la spiegazione di come si è implementato con leveldb
