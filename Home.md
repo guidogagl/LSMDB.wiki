@@ -9,7 +9,7 @@ There are listed the steps of the final documentation of the workgroup 1 from th
 7. [Implementation](https://github.com/guidogagl/LSMDB/wiki/Implementation)
 8. [Manual of Usage](https://github.com/guidogagl/LSMDB/wiki/Manual-of-Usage)
 
-Finally it is produced a [feasibility study](https://github.com/guidogagl/LSMDB/wiki/Feasibility-Study) about the possibility of translating their data model to a key-value model and a possible [implementation](https://github.com/guidogagl/LSMDB/wiki/Implementation-Key-Value).
+Finally it is produced a [feasibility study](https://github.com/guidogagl/LSMDB/wiki/Feasibility-Study) about the possibility of translating the data model to a key-value model and a possible [implementation](https://github.com/guidogagl/LSMDB/wiki/Implementation-Key-Value).
 
 author: Lucia Zinelli, Guido Gagliardi, Matteo Dessì, Daria Maggi.
 
