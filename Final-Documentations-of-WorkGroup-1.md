@@ -11,6 +11,6 @@ There are listed the steps of the final documentation of the workgroup 1 from th
 
 Finally it is produced a [feasibility study](https://github.com/guidogagl/LSMDB/wiki/Feasibility-Study) about the possibility of translating their data model to a key-value model and a possible [implementation](https://github.com/guidogagl/LSMDB/wiki/Implementation-Key-Value).
 
-author: 
+author: Lucia Zinelli, Guido Gagliardi, Matteo Dessì, Daria Maggi.
 
 
