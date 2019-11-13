@@ -193,5 +193,17 @@ This changes are related to the switch from a simple single-server multi-client 
 The system explained above represent a lot of advantages from the previous ones, this advantages could be summarised as:
 
 * **Drastic reduction of the request done to the MySQL server**: due to the fact that the majority of the operations done running the application involve only the key-value part of the entire system.
-*   
- 
+
+* **Improvement of client responsiveness**: due to the fact that all the operations done by the client are performed a key-value database.
+
+* **High protection to network fails**: due to the fact that all the data model is distributed the lost of one single node deteriorate the performance of the application but it doesn't invalidate the usage of the application.
+
+Furthermore this implementation has high level of scalability in terms of clients connected to the server, because the insertion of one new client in the network doesn't represent an expensive increase of main-server work.  
+
+The main **disadvantages** about the translation of the model regards the **cost** of this implementation: the system needs to provides a cluster of 4 nodes for each client and, since that this new architecture is done to manage an high increase of the number of client joining the network, the cost would be very expensive.
+
+Despite that a shard key-value database doesn't occupy a lot of memory and his handle is quite simply, due to the fact that it has only to read and write a little number of information to the server or to the client. So it is not necessary use a server for each shard in the network: for example one solution could be to cluster the shards of the same type ( like read-shards ) and store them in the same server, or in a group of servers. This solution could decrease a lot the cost of the system but decrease a lot the partition protection and availability of the systems. 
+
+Another solution could be store all the shard-cluster to the client side: in this case the cost of this implementation in terms of money goes to zero and it doesn't represent an high problem in terms of availability and partition protection, because if one of the shard goes offline it means that even the client is offline ( they stay on the same node ) and so it is not necessary to maintain the cluster available. Despite that this implementation put all the complexity to the client-side, that could be not strong enough to handle it.          
+
+In this project is proposed an implementation of this last solution explained, using LevelDb as a key-value database.
