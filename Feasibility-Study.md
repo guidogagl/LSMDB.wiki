@@ -32,7 +32,7 @@ Taking in considerations **Key-Value databases**, we could store this for this e
 
 Another observation around key-value databases would be that it is not too expensive, neither in term of money, neither in terms of complexity, to create a little cluster of key-value databases with replications to avoid system failures in case that the network failed.
  
-Considering that key-value databases use a NoSQL relational model, they not provides ACID transaction, so it could be quite difficult use them for the entire application, since that the application needs to handle financial datas. Despite that, it could be interesting deepen the knowledge of the feasibility to integrate key-value databases in the application since they could solve the problems explained in the first part of this section. 
+Considering that key-value databases use a NoSQL relational model, they not provides always ACID transaction, so it could be quite difficult use them for the entire application, since that the application needs to handle financial datas. Despite that, it could be interesting deepen the knowledge of the feasibility to integrate key-value databases in the application since they could solve the problems explained in the first part of this section. 
 
 # Justification
 In this section there are analysed justifications about translating the data model of application's database from a relational MySQL to a key-value ones.
