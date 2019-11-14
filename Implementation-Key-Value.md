@@ -97,12 +97,12 @@ this.changeConnection(cache);
 
 ```
 
-Private attributes
+**Private attributes**
 
 -**option:Option** = new Option() 
 -**db:Db**=null 
 
-Public Methods
+**Public Methods**
 
 -**isSetup()**:Boolean - checks wheter the connection to one of the shards was succesfull or not 
 -**Connect()**:void create the default connection with the read shard 
@@ -125,7 +125,7 @@ DepositoDatiLevelDb provides a set of application-dependent methods to interact 
 ordering the values passed as arguments in the same way of their relative attributes,execute one of the functions provided by the Connect class
 and then,if needed,return the results in a way that can be interpretable by the class that called the function
 
-Private attributes
+**Private attributes**
 
 -**conn:Connection**=null
 -**agencyAtt**:Vector<String>=new Vector<String>() 
@@ -136,7 +136,7 @@ Private attributes
 -**aggiornamentoFatto**:boolean=false  
 -**routinesInExecution**:boolean=false 
 
-Public methods
+**Public methods**
 
 - **createConnection()**:Boolean - it checks whether the connection to the database was successful or not
 - **getEntityFromLevelDb(String EntityName, String entityID )**:Vector<String> - returns the list of instances present in the read shard with the value of Entity name and Primary Key equal to those specified as a function parameter
