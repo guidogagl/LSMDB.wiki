@@ -158,18 +158,18 @@ Public methods
 - **getSommaStakes(int selectedProjectID):int** - returns the sum of the funding received by the project whose id is passed as argument to the function. This information is taken from the read shard
 - **getMessages(String agencyName):List<RowTableMessage>** - returns from the read shard the list of messages having as receiver the company whose name is passed as argument of the function 
 - **getDescriptionMessage(int id_message):String** - returns the description present in the read shard relative to the message whose id is passed as argument of the function
-- **deleteMessage(int messageId):void - delete from the read and delete shard the message, if present, whose id is passed as argument of the function
-- **insertProject(Vector<String>vector):void - insert into the read and insert shard a new project with the values passed as arguments
-- **insertMessage(Vector<String>vector):void - insert into the read and insert shard a new message with the values passed as arguments
-- **updateStake(int selectedStake,String agencyName,int selectedProjectid,boolean add): depending on the boolean add,the function will add/update with the newStake passed as argument the relative project and its funds,both in the read and update shard
-- **deleteMyStake(int selectedProjectId,String agencyName):void - the function reset the fund of a project(and consequently the progress) of a project in the read shard
-- **deleteProject(int selectedProjectId):void - delete the project from the read shard and add a now row in the delete shard,meaning the project that will be deleted when the routine is in execution
-- **clearCache(String cacheName):void - clear the specified shard
-- **readProgettoFromMySql(String agencyName): void - read all the projects from mysql db and add their relative informations in the read shard
-- **readMessagioFromMySql(String agencyname): void - read all the messages, whose receiver is the one specified in the argument, from mysql db and add their relative informations in the read shard
-- **readAziendaFromMySql(): void - read all the agencies from mysql db and add them in the read shard
-- **getProjectsWrites(): List<Vector<String>> - retrieve from the read shard all the projects. The distinction will be next made based on the value of the id
-- **getMessagesWrites(): List<Vector<String>> - retrieve from the insert shard all the messages that will be insert in the mysql db
-- **copyProjectAndFundsInDB(List<vector<String>> projects,String agencyName):void - insert into the mysql db the projects specified in the argument,with the respective funds taken from the update shard.A remapping of the id will be executed if needed.
-- **copyMessagesInDB(List<Vector<String>> messages):void - insert into the mysql db the messages given in the argument
-- **deleteEntitiesInMySql(String agencyName):void - retrive from the delete shard all the entities that must be deleted from the mysql db
+- **deleteMessage(int messageId):void**- delete from the read and delete shard the message, if present, whose id is passed as argument of the function
+- **insertProject(Vector<String>vector):void**- insert into the read and insert shard a new project with the values passed as arguments
+- **insertMessage(Vector<String>vector):void** - insert into the read and insert shard a new message with the values passed as arguments
+- **updateStake(int selectedStake,String agencyName,int selectedProjectid,boolean add)**: depending on the boolean add,the function will add/update with the newStake passed as argument the relative project and its funds,both in the read and update shard
+- **deleteMyStake(int selectedProjectId,String agencyName):void **- the function reset the fund of a project(and consequently the progress) of a project in the read shard
+- **deleteProject(int selectedProjectId):void** - delete the project from the read shard and add a now row in the delete shard,meaning the project that will be deleted when the routine is in execution
+- **clearCache(String cacheName):void** - clear the specified shard
+- **readProgettoFromMySql(String agencyName): void **- read all the projects from mysql db and add their relative informations in the read shard
+- **readMessagioFromMySql(String agencyname): void **- read all the messages, whose receiver is the one specified in the argument, from mysql db and add their relative informations in the read shard
+- **readAziendaFromMySql(): void** - read all the agencies from mysql db and add them in the read shard
+- **getProjectsWrites(): List<Vector<String>> **- retrieve from the read shard all the projects. The distinction will be next made based on the value of the id
+- **getMessagesWrites(): List<Vector<String>> **- retrieve from the insert shard all the messages that will be insert in the mysql db
+- **copyProjectAndFundsInDB(List<vector<String>> projects,String agencyName):void **- insert into the mysql db the projects specified in the argument,with the respective funds taken from the update shard.A remapping of the id will be executed if needed.
+- **copyMessagesInDB(List<Vector<String>> messages):void **- insert into the mysql db the messages given in the argument
+- **deleteEntitiesInMySql(String agencyName):void **- retrive from the delete shard all the entities that must be deleted from the mysql db
