@@ -99,8 +99,8 @@ this.changeConnection(cache);
 
 Private attributes
 
--** option:Option = new Option() **
--** db:Db=null**
+-**option:Option = new Option()**
+-**db:Db=null**
 
 Public Methods
 
@@ -143,10 +143,10 @@ Public methods
 - **DepositoDatiLevelDb()** - class constructor, initializes the vectors agencyAtt, projectsAtt,messageAtt,finanziamentoAtt,deleteAtt with the names of the attributes of the various entities
 - **getAgency(String agencyName):Vector<String>** - it returns cached information about the company whose name is specified as a function parameter
 - **getAgency(String agencyName,String password):Vector<String>** - returns an empty vector in the case in which a company with the name and value of the password specified as argument of the function are not present in the cache, otherwise returns the information of the specified company
-- **getAggiornamentoFatto(): return the boolean aggiornamentoFatto,used to indicate wheter or not the update of the mysql db is finished
-- **setAggiornamentofatto(boolean aggiornamentoFatto): set the value of boolean aggiornamentoFatto inside the class with the one specified in the argument
-- **getRoutinesInExecution(): return the boolean routinesInExecution,used to indicate wheter or not the routines of update(meaning both from shards to db and viceversa) is still going
-- **setRoutinesInExecution(boolean routinesInExecution): return the value of the boolean routinesInExecution inside the class with the one specified in the argument
+- **getAggiornamentoFatto()**: return the boolean aggiornamentoFatto,used to indicate wheter or not the update of the mysql db is finished
+- **setAggiornamentofatto(boolean aggiornamentoFatto)**: set the value of boolean aggiornamentoFatto inside the class with the one specified in the argument
+- **getRoutinesInExecution()**: return the boolean routinesInExecution,used to indicate wheter or not the routines of update(meaning both from shards to db and viceversa) is still going
+- **setRoutinesInExecution(boolean routinesInExecution):void**: return the value of the boolean routinesInExecution inside the class with the one specified in the argument
 - **insertAgency(Vector<String> val):void** - it inserts the company in the mysql db,and the updating the read shard with all the agencies present in the db
 - **getListAgency():List<String>** - returns the list of agencies in the read shard
 - **getProjects(String agencyName):List<RowTableProjects>** - returns the list of projects (having as owner the company whose name is specified as a function parameter) that are present in the read shard 
