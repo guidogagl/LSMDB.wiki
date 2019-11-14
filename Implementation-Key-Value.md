@@ -99,22 +99,22 @@ this.changeConnection(cache);
 
 Private attributes
 
--**option:Option** = new Option() 
--**db:Db**=null 
+- **option:Option** = new Option() 
+- **db:Db**=null 
 
 Public Methods
 
--**isSetup()**:Boolean - checks wheter the connection to one of the shards was succesfull or not 
--**Connect()**:void create the default connection with the read shard 
--**close()**:void  close the opened connection 
--**changeConnection(String str)**:void - close the opened connection,of there is one,and open the new one the the shard specified in the argument 
--**clearEntity(String cache,String entityName)**:void - delete from the specified connection all the key-value pairs that present as entityName the value passed as the second argument 
--**writeEntity(String entityName, Vector attributes, Vector values)**: void  writes into the specified shard a new key-value instance with the attributes and values given as arguments 
--**deleteSingleEntity(String cache,String entityName,String primaryKey)**: delete from the specified shard all the key-value rows related to the entity and key given as arguments 
--**updateSingleValue(String cache,String entityName,String primaryKey,String attribute,String newValue)**:update an attribute of entity of a shard,all specified in the arguments,with the new value 
--**readSingleValue(String cache,String entityName,String primaryKey,String attribute)**:String- return the value of the attribute of the entity in the specified shard 
-*readEntity(String cache,String entityName,String primaryKey)**:List<Vector<String>> - return a list of all the values belonging to the specified entity in a shard 
--**readAllEntity(String cache,String entityName)**:List<Vector<String>> return all the values belonging to a certain type of entity in a shard 
+- **isSetup()**:Boolean - checks wheter the connection to one of the shards was succesfull or not 
+- **Connect()**:void create the default connection with the read shard 
+- **close()**:void  close the opened connection 
+- **changeConnection(String str)**:void - close the opened connection,of there is one,and open the new one the the shard specified in the argument 
+- **clearEntity(String cache,String entityName)**:void - delete from the specified connection all the key-value pairs that present as entityName the value passed as the second argument 
+- **writeEntity(String entityName, Vector attributes, Vector values)**: void  writes into the specified shard a new key-value instance with the attributes and values given as arguments 
+- **deleteSingleEntity(String cache,String entityName,String primaryKey)**: delete from the specified shard all the key-value rows related to the entity and key given as arguments 
+- **updateSingleValue(String cache,String entityName,String primaryKey,String attribute,String newValue)**:update an attribute of entity of a shard,all specified in the arguments,with the new value 
+- **readSingleValue(String cache,String entityName,String primaryKey,String attribute)**:String- return the value of the attribute of the entity in the specified shard 
+- **readEntity(String cache,String entityName,String primaryKey)**:List<Vector<String>> - return a list of all the values belonging to the specified entity in a shard 
+- **readAllEntity(String cache,String entityName)**:List<Vector<String>> return all the values belonging to a certain type of entity in a shard 
 
 
 
@@ -127,14 +127,14 @@ and then,if needed,return the results in a way that can be interpretable by the 
 
 **Private attributes**
 
--**conn:Connection**=null
--**agencyAtt**:Vector<String>=new Vector<String>() 
--**projectsAtt**:Vector<String>=new Vector<String>() 
--**messageAtt**:Vector<String>=new Vector<String>() 
--**finanziamentoAtt**:Vector<String>=new Vector<String>() 
--**deleteAtt**:Vector<String>=new Vector<String>() 
--**aggiornamentoFatto**:boolean=false  
--**routinesInExecution**:boolean=false 
+- **conn:Connection**=null
+- **agencyAtt**:Vector<String>=new Vector<String>() 
+- **projectsAtt**:Vector<String>=new Vector<String>() 
+- **messageAtt**:Vector<String>=new Vector<String>() 
+- **finanziamentoAtt**:Vector<String>=new Vector<String>() 
+- **deleteAtt**:Vector<String>=new Vector<String>() 
+- **aggiornamentoFatto**:boolean=false  
+- **routinesInExecution**:boolean=false 
 
 
 Public methods
