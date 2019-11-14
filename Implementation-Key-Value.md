@@ -136,10 +136,12 @@ and then,if needed,return the results in a way that can be interpretable by the 
 -**aggiornamentoFatto**:boolean=false  
 -**routinesInExecution**:boolean=false 
 
-**Public methods**
+Public methods
 
 - **createConnection()**:Boolean - it checks whether the connection to the database was successful or not
+
 - **getEntityFromLevelDb(String EntityName, String entityID )**:Vector<String> - returns the list of instances present in the read shard with the value of Entity name and Primary Key equal to those specified as a function parameter
+
 - **DepositoDatiLevelDb()** - class constructor, initializes the vectors agencyAtt, projectsAtt,messageAtt,finanziamentoAtt,deleteAtt with the names of the attributes of the various entities
 - **getAgency(String agencyName)**:Vector<String>** - it returns cached information about the company whose name is specified as a function parameter
 - **getAgency(String agencyName,String password)**:Vector<String>** - returns an empty vector in the case in which a company with the name and value of the password specified as argument of the function are not present in the cache, otherwise returns the information of the specified company
