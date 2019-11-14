@@ -99,8 +99,8 @@ this.changeConnection(cache);
 
 Private attributes
 
--**option:Option = new Option()**
--**db:Db=null**
+-**option:Option** = new Option()
+-**db:Db**=null
 
 Public Methods
 
@@ -153,8 +153,8 @@ Public methods
 - **getProjectsWithoutStake()**:List<RowTableProjects> - returns the list of all projects in the read shard without their progress 
 - **getProject(int idProgetto)**:List<Vector<String>> - returns information about the project whose id is passed as an argument of the function that are present in the read shard
 - **getProgress(int id_progetto)**:double - returns the value of the progress relative to the project whose id is passed as the function's argument. To do this, the function uses the information in the database
-- **getDescriptionProject(int id_project):String - returns the description, present in the read shard,relative to the project whose id is passed as argument of the function
-- **iAmOwner(int projectId,String agencyName):boolean - returns true if the company, whose id is passed as function parameter, is the company owner of the project whose id is passed as function parameter, otherwise it returns false. The function uses the information present in the read shard
+- **getDescriptionProject(int id_project)**:String - returns the description, present in the read shard,relative to the project whose id is passed as argument of the function
+- **iAmOwner(int projectId,String agencyName)**:boolean - returns true if the company, whose id is passed as function parameter, is the company owner of the project whose id is passed as function parameter, otherwise it returns false. The function uses the information present in the read shard
 - **getSommaStakes(int selectedProjectID)**:int - returns the sum of the funding received by the project whose id is passed as argument to the function. This information is taken from the read shard
 - **getMessages(String agencyName)**:List<RowTableMessage> - returns from the read shard the list of messages having as receiver the company whose name is passed as argument of the function 
 - **getDescriptionMessage(int id_message)**:String - returns the description present in the read shard relative to the message whose id is passed as argument of the function
