@@ -128,13 +128,13 @@ and then,if needed,return the results in a way that can be interpretable by the 
 **Private attributes**
 
 - **conn:Connection**=null
-- **agencyAtt**:Vector<String>=new Vector<String>() 
-- **projectsAtt**:Vector<String>=new Vector<String>() 
-- **messageAtt**:Vector<String>=new Vector<String>() 
-- **finanziamentoAtt**:Vector<String>=new Vector<String>() 
-- **deleteAtt**:Vector<String>=new Vector<String>() 
-- **aggiornamentoFatto**:boolean=false  
-- **routinesInExecution**:boolean=false 
+- **agencyAtt:Vector<String>**=new Vector<String>() 
+- **projectsAtt:Vector<String>**=new Vector<String>() 
+- **messageAtt:Vector<String>**=new Vector<String>() 
+- **finanziamentoAtt:Vector<String>**=new Vector<String>() 
+- **deleteAtt:Vector<String>**=new Vector<String>() 
+- **aggiornamentoFatto:boolean**:boolean=false  
+- **routinesInExecution:boolean**=false 
 
 
 Public methods
