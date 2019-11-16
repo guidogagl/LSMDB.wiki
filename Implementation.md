@@ -473,9 +473,9 @@ In the case of the read and delete functions, in addition to the id of the Entit
 
 
 ```
-public <T> T read(Class<T> tableClass, int id) {
-        if (em == null)
-            return null;
+    public <T> T read(Class<T> tableClass, String id) {
+       if(!em.isOpen())
+    	   em=emf.createEntityManager();
 
         T result = null;
 
@@ -486,6 +486,7 @@ public <T> T read(Class<T> tableClass, int id) {
             ex.printStackTrace();
         } finally {
             em.getTransaction().commit();
+            em.close();
             return result;
         }
     }
