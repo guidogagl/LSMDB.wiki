@@ -224,11 +224,11 @@ Public Methods:
 
 **4) Gestore**
 
-The class Gestore has the purpose of creating a "scheduler" that will update the messages table,projects table and agencies box, every 15 seconds
+The class Gestore has the purpose of creating a "scheduler" that will execute the routine of data exchange from shards to database and viceversa,and then update the messages table,projects table and agencies box, every 30 seconds
 
 Private attributes:
 
-- **d : DepositoDati** 
+- **d : DepositoDatiLevelDb** 
 - **tm : TableMessage**
 - **tp : TableProjects**
 - **cb : ChoiceBox**
@@ -241,17 +241,13 @@ Private attributes:
 
 Public methods
 
-- **Gestore(DepositoDati d,TableProjects tp,TableMessage tm,ChoiceBox cb,String agencyName)** - class constructor, initializes the class attributes with the variables passed as the argument
+- **Gestore(DepositoDatiLevelDb d,TableProjects tp,TableMessage tm,ChoiceBox cb,String agencyName)** - class constructor, initializes the class attributes with the variables passed as the argument
 
 - **setStatusMySql(Boolean value):void** - it initializes the Mysql_active variable with the value passed as the argument of the function
 
 - **setStatusKV(Boolean value):void** - it initializes the KV_active variable with the value passed as the argument of the function
 
 - **startAggiornamento():void** - create, using the constructs Timer and TimerTask, a "scheduler" that will call every 15 seconds the function aggiorna()
-
-- **fromCacheToDB():void** - it copies projects, funding and messages from the cache to the database and clears the cache
-
-
 
 ```
 timer = new Timer();
@@ -268,7 +264,22 @@ timer.schedule(task, 0, 15000);
 
 ```
 
-- **endAggiornamento():void** -stop the "scheduler" previously created
+- **fromCacheToDB():void** - it copies projects, fundings and messages from the shards to the database and clears the shards
+
+```
+		List<Vector<String>> projects = d.getProjectsWrites();
+		//Copio i progetti e i finanziamenti nel database
+		d.copyProjectAndFundsInDB(projects,agencyName);
+		List<Vector<String>> messages = d.getMessagesWrites();	
+		//Copio i messaggi nel database e aggiorno l'id nella cache
+		d.copyMessagesInDB(messages);
+		d.deleteEntitiesInMysql();
+		d.clearCache("insert");
+		d.clearCache("update");
+		d.clearCache("delete");
+```
+
+- **endAggiornamento():void** -stops the "scheduler" previously created
 
 ```
 
@@ -281,7 +292,7 @@ timer.schedule(task, 0, 15000);
 
 Private methods
 
-- **aggiorna():void** -retrieve from the database the projects and messages related to the agency, that previously logged in, and also all the agencies, and update all the specific constructs
+- **aggiorna():void** -retrieves from the database/read shard the projects and messages related to the agency that previously logged in, and also all the agencies, and updates all the specific constructs
 
 ```
 
