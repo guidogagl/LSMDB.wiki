@@ -512,12 +512,13 @@ Within this class are created the specific CRUD for each entity of our applicati
 
 
 ```
-public AziendaEntity createAgency(String nomeAzienda,
+    public AziendaEntity createAgency(String nomeAzienda,
                         String urlLogo,
                         String urlSito,
                         String indirizzo,
                         Integer cap,
-                        String password ){
+                        String password )
+    {
 
         AziendaEntity newAzienda = new AziendaEntity();
         newAzienda.setNomeAzienda(nomeAzienda);
@@ -527,15 +528,12 @@ public AziendaEntity createAgency(String nomeAzienda,
         newAzienda.setCap(cap);
         newAzienda.setPassword(password);
 
-        fem = new FundracingEntityManager(factory);
-        if(fem == null){
+       if(fem == null){
             System.out.print("Impossibile costruire connessione con il database");
             return null;
         }
 
         AziendaEntity ret = fem.create(newAzienda);
-
-        fem.close();
 
         if (ret == null)
             System.out.print("Elemento non trovato nel database");
