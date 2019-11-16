@@ -447,18 +447,21 @@ In this way it is possible to define generic CRUDs, which can be used for any en
 
 
 ```
-public <T> T create( T entity ){
-        if( entity == null || em == null)
+    public <T> T create( T entity ){
+        if( entity == null )
             return null;
-
+        if(!em.isOpen())
+        	em=emf.createEntityManager();
         try {
             em.getTransaction().begin();
             em.persist(entity);
-            em.getTransaction().commit();
-            return entity;
+            em.getTransaction().commit();    
         } catch(Exception ex){
             ex.printStackTrace();
             return null;
+        }finally {
+        	em.close();
+        	return entity;
         }
     }
 ```
