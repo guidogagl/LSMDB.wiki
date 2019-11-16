@@ -224,7 +224,7 @@ Public Methods:
 
 **4) Gestore**
 
-The class Gestore has the purpose of creating a "scheduler" that will update the messages table,projects table and agencies box, every 5 seconds
+The class Gestore has the purpose of creating a "scheduler" that will update the messages table,projects table and agencies box, every 15 seconds
 
 Private attributes:
 
@@ -235,13 +235,23 @@ Private attributes:
 - **agencyName : String**
 - **timer : Timer = null**
 - **task : TimerTask = null**
+- **Mysql_active:Boolean**
+- **KV_active:Boolean**
 
 
 Public methods
 
-- **GestoreMessaggi(DepositoDati d,TableProjects tp,TableMessage tm,ChoiceBox cb,String agencyName):void** -Initialize all the private fields of GestoreMessaggi inside the constructor
+- **Gestore(DepositoDati d,TableProjects tp,TableMessage tm,ChoiceBox cb,String agencyName)** - class constructor, initializes the class attributes with the variables passed as the argument
 
-- **startAggiornamentoTabella():void** -create, using the constructs Timer and TimerTask, a "scheduler" that will call every 5 seconds the function aggiornaTabellaMessaggi()
+- **setStatusMySql(Boolean value):void** - it initializes the Mysql_active variable with the value passed as the argument of the function
+
+- **setStatusKV(Boolean value):void** - it initializes the KV_active variable with the value passed as the argument of the function
+
+- **startAggiornamento():void** - create, using the constructs Timer and TimerTask, a "scheduler" that will call every 15 seconds the function aggiorna()
+
+- **fromCacheToDB():void** - it copies projects, funding and messages from the cache to the database and clears the cache
+
+
 
 ```
 timer = new Timer();
@@ -254,7 +264,7 @@ task = new TimerTask()
 					
 	}
 };
-timer.schedule(task, 0, 5000);
+timer.schedule(task, 0, 15000);
 
 ```
 
