@@ -4,7 +4,7 @@
 
 ## Non-functional requirements
 
-The system has to perform, every 15 seconds, the following operations:
+The system has to perform, every 30 seconds, the following operations:
 
 **(i)** Real-time fetching of the projects insered in the network by all the agencies and consequential update of the personal project table
 
