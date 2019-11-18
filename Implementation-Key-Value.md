@@ -2,9 +2,8 @@
 
 ![SoftwareArchitectureDiagram](https://github.com/guidogagl/LSMDB/blob/master/img/softwareArchitectureKVMulti.png)
 
-As explained in the feasibility study, we have decided to entirely translate our relational model into a key-value on  with the exception
-of the relations existing between the tables. Initially the translation has lead us to a single file 'levelDbStore' containing all the key-value backet
-but later that single file has been splitted into 4 different shard, each one of them assigned to a specific operation(read,insert,update,delete).
+As explained in the feasibility study, we have decided to entirely translate our relational model into a key-value one  with the exception
+of the relations existing between the tables. The buckets of key-value data will be stored on the client-side in a shard-cluster,
 
 
 
