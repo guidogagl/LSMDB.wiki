@@ -178,7 +178,7 @@ Public methods
 - **deleteEntitiesInMySql(String agencyName)**:void - retrive from the delete shard all the entities that must be deleted from the mysql db
 
 
-**4) Gestore**
+**Gestore**
 
 The class Gestore has the purpose of creating a "scheduler" that will execute the routine of data exchange from shards to database and viceversa,and then update the messages table,projects table and agencies box, every 30 seconds
 
