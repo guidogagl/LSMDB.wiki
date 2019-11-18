@@ -1,7 +1,7 @@
 ### Summary
-In this study is analyses the possibility of translating the data model used in the project "My Fundracing Project" - MySQL relational model -  or even just a portion of it, to a key-value model.
+In this study is analysed the possibility of translating the data model used in the project "My Fundracing Project" - MySQL relational model -  or even just a portion of it, to a key-value model.
 
-The study is divided in 3 parts: in the first it is analyses the structure of the key-value data model and it is explains the reason why it would be interesting to apply this feature to the project; in the second one the main problems regarding the change of the data model are explained and there are proposed solutions, in the last one a benefit-cost analysis is explained to conclude the feasibility study.
+The study is divided in 3 parts: in the first one it is analysed the structure of the key-value data model and explained the reason why it would be interesting to apply this feature to the project; in the second one the main problems regarding the change of the data model are explained and there are some solutions proposed; finally in the last one a benefit-cost analysis is realized to conclude the feasibility study.
 
 The sections of this paper are divided as shown below
 
@@ -12,39 +12,39 @@ The sections of this paper are divided as shown below
 
 # Introduction
 
-At this state the application could have some little failure that probably could corrupt the functionalities of all the application network. For example, if the MySQL Server crash or simply go offline, this represent a single point of failure for the software: none of clients could connect to the server and run correctly the application.
+At this state the application could have some little failure that could probably corrupt the functionalities of all the application network. For example, if the MySQL Server crashes or simply goes offline, this represents a single point of failure for the software: none of clients would be able to connect to the server and run correctly the application.
 
-This important issue could be simply solved by using a little cluster of MySQL Server, obtaining a network of servers all with the same informations. This solution could be implemented, despite it is very expensive in terms of money, but it would add a lot of complexity to the application. For example: every node of the cluster would have to be updated every time there is even a single transaction. 
+This important issue could be simply solved by using a little cluster of MySQL Server, obtaining a network of servers all with the same informations. This solution could be implemented, despite being very expensive in terms of money, but it would add a lot of complexity to the application. For example: every node of the cluster would have to be updated every time there is even a single transaction. 
 
-Another observation that could be done at this state would be that not all the informations stored in the database strongly require to use a relational data model. Indeed, despite the main feature of the database is to handle financial data, that is important are deal with an ACID way, all of the other datas that are handled by the database has no strong requirements in terms of ACID features.
+Another observation that could be done at this state is that not all the informations stored in the database strongly require to use a relational data model. Indeed, despite the main feature of the database is to handle financial data, and that type of data requires to be dealt in an ACID way, all of the other datas that are handled by the database has no strong requirements in terms of ACID features.
 
-For example if an agency sends message to another one, the most important thing is that the message arrives to the second one, possibly in the shortest time possibile. In order to do this it would be enough to create a peer2peer connection between the two agencies; so is not too important that the transaction is done in an ACID way: ones the message is received, it is not important that it remains durable in the database.  
+For example if an agency sends a message to another one, the most important thing is that the message arrives to the second one, possibly in the shortest time possibile. In order to do so it would be possible to create a peer2peer connection between the two agencies; so it is not obligatory that the transaction is done in an ACID way, in fact when the message is received, is not important that it remains durable in the database.  
 
-Furthermore all the informations used by the users in the front-end of the application have not a complex structure and they are also not strongly related. In particular they are:
+Furthermore all the informations used by the users in the front-end of the application have not a complex structure and are also not strongly related between themselves. In particular they are:
 
 * Project's list with some additional attributes
 * Messages' list
 * Agencies name's list 
 
-The simplicity of this "user-entities", in terms of "not-relationship" (they not have to be joined) is due to the fact that they are not really stored in the database but they are every time calculated by it, using his data, and than they are sanded by it to users.  
+The simplicity of this "user-entities", in terms of "not-relationship" (they not have to be joined) is given by the fact that some informations are not really stored in the database but are every time calculated by it, using its data, and then sended to  the users.  
  
-Taking in considerations **Key-Value databases**, we could store this for this entities and retrieve them in a simpler and faster way, since that key-value databases offer this opportunity; furthermore some problems that happen with this kind of database, for example the typeless of the values, are not very important because, in the application, is quite simply identify them for the user.
+Taking in considerations **Key-Value databases**, we could store these particular informations for the entities and retrieve them, when it's needed, in a simpler and faster way because the key-value databases offer this opportunity; furthermore some problems that happen with this kind of database, for example the typeless of the values, are not very important because in the application is quite simply to identify them for the user.
 
-Another observation around key-value databases would be that it is not too expensive, neither in term of money, neither in terms of complexity, to create a little cluster of key-value databases with replications to avoid system failures in case that the network failed.
+Another observation around key-value databases is that it is not too expensive, neither in term of money neither in terms of complexity, to create a little cluster of key-value databases with replications to avoid system failures in case that the network failed.
  
-Considering that key-value databases use a NoSQL relational model, they not provides always ACID transaction, so it could be quite difficult use them for the entire application, since that the application needs to handle financial datas. Despite that, it could be interesting deepen the knowledge of the feasibility to integrate key-value databases in the application since they could solve the problems explained in the first part of this section. 
+Considering that key-value databases use a NoSQL relational model, they don't always provide ACID transaction, so it could be quite difficult to use them for the entire application since that the application has to handle financial datas. Despite that, it could be interesting to deepen the knowledge of the feasibility of integrating key-value databases in the application since they could solve the problems explained in the first part of this section. 
 
 # Justification
-In this section there are analysed justifications about translating the data model of application's database from a relational MySQL to a key-value ones.
+In this section there are analysed justifications about translating the data model of application's database from a relational MySQL to a key-value one.
 
-In the first sub-section there are explained the main features of the key-value databases; in the second one, there are the main advantages to switch to a distributed key-value data model; finally in the last one there are the conclusions about the improvements that switch to a key-value model would represent for the application.
+In the first sub-section there are explained the main features of the key-value databases; in the second one there are the main advantages to switch to a distributed key-value data model; finally in the last one there are the conclusions about the improvements that switching to a key-value model would represent for the application.
 
 ## Key-Value Features
-A key-value database, or key-value store, is a data storage paradigm designed for storing, retrieving, and managing associative arrays, a data structure more commonly known today as a dictionary or hash table.
+A key-value database, or a key-value store, is a data storage paradigm designed for storing, retrieving, and managing associative arrays, a data structure more commonly known today as a dictionary or hash table.
 
-This hash tables contain a collection of objects, or records, which in turn have many different fields within them, each containing data. These records are stored and retrieved using a key that uniquely identifies the record, and is used to quickly find the data within the database.
+This hash tables contain a collection of objects, or records, which in turn have many different fields within them, each containing data. These records are stored and retrieved using a key that uniquely identifies the record  and is used to quickly find the data within the database.
 
-A simple example of the representation of a key-value data structure is shown in the table below, where "key" column refer to the index of the array end "value" ones refer to the values stored at the corresponding index.
+A simple example of the representation of a key-value data structure is shown in the table below where "key" column refers to the index of the array and "value" ones refer to the value stored at the corresponding index.
 
 | key 	| value        	|
 |-----	|--------------	|
@@ -52,7 +52,7 @@ A simple example of the representation of a key-value data structure is shown in
 | id2 	| value_of_id2 	|
 | id3 	| value_of_id3 	| 
 
-The main essential features of key-value database regard to their
+The main essential features of key-value database are related to their
 * simplicity
 * speed
 * scalability
@@ -65,7 +65,7 @@ A database shard is horizontal partition of data in a database.
 
 There are numerous advantages to the horizontal partitioning approach. Since the tables are divided and distributed into multiple servers, the total number of rows in each table in each database is reduced. 
 
-This reduces index size, which generally improves search performance. A database shard can be placed on separate hardware, and multiple shards can be placed on multiple machines. This enables a distribution of the database over a large number of machines, greatly improving performance. In addition, if the database shard is based on some real-world segmentation of the data (e.g., European customers v. American customers) then it may be possible to infer the appropriate shard membership easily and automatically, and query only the relevant shard.
+This reduces index size which generally improves search performance. A database shard can be placed on separate hardware  and multiple shards can be placed on multiple machines. This enables a distribution of the database over a large number of machines greatly improving performances. In addition, if the database shard is based on some real-world segmentation of the data (e.g., European customers v. American customers) then it may be possible to deduct the appropriate shard membership easily and automatically, and query only the relevant shard.
 
 Disadvantages include:
 * A heavier reliance on the interconnection between servers
@@ -73,12 +73,12 @@ Disadvantages include:
 * Data or indexes are often only sharded one way, so that some searches are optimal, and others are slow or impossible.
 * Issues of consistency and durability due to the more complex failure modes of a set of servers, which often result in systems making no guarantees about cross-shard consistency or durability
 
-Considering a **key-value** database a lot of disadvantages could be avoided simply implementing the partition of the nodes in a good way. 
+Considering a **key-value** database a lot of disadvantages could be avoided simply by implementing the partition of the nodes in a good way. 
 
-If it is created a horizontal partition considering only the requests that different clients made on the cluster, the first three points of disadvantages could be solved. This because **key-value** model doesn't provide relational constraints, in this case splitting database in parts not so logically correlated, doesn't require that servers in the cluster must made  operations to ensure consistency of the datas. 
+If it is created a horizontal partition considering only the requests that different clients make on the cluster, the first three points of disadvantages could be solved. This because **key-value** model doesn't provide relational constraints, so in our case splitting database in parts not so logically correlated  doesn't require to the servers in the cluster to make operations to ensure consistency of the datas. 
 
 ## Conclusions
-The implementation of a key-value data model in the application, could improve the performance of the system due to the advantages listed in the points above.
+The implementation of a key-value data model in the application could improve the performance of the system due to the advantages listed in the points above.
 
 Specifically, at the clients side, due to high speed performance in write/read of the application, the translating of the data model could improve clients responsiveness.     
 
@@ -88,76 +88,76 @@ At the server side, creating a key-value cluster could avoid the single point of
 # Solution
 In this section there are analysed the main problems and the proposed solutions regarding the possibility to translate the data model, for this application, from MySQL to a key-value model.
 
-Start to consider the ER diagram of the database, used in the application, shown in the picture below:
+We start from doing some considerations on the ER diagram of the database, used in the application and shown in the picture below:
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/ER.png)
 
-The entities of this database are strongly related one to each other. Every relationship's type are "one to many" and there are entity which, alone, are not very meaningful. This kind of model is not simply to translate to a not-relational one.
+The entities of this database are strongly relateted between themselves. Every relationship's type are "one to many" and there are entity which, alone, are not very meaningful. This kind of model is not simply to translate to a not-relational one.
 
-In order to simplify the data model it is supposed that every client could connect itself to his personal key-value database, which maintains only his specific informations. In this case the MySQL server remains online maintaining the relational model, which is important for the application since the necessity to elaborate datas which represent financial and communication informations. 
+In order to simplify the data model it is supposed that every client could connect itself to its personal key-value database which maintains only his specific informations. In this case the MySQL server remains online maintaining the relational model which is important for the application given the necessity to elaborate datas that represent financial and communication informations. 
 
 The software architecture of this model is explained in the figure below.
 
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/fs_sfw_arch.png)
 
-Since that every client has it's own key-value database, the data model could be simplify in order to retrieve only the client-related informations and not the entire data model. In order to do this every entities of the relational data-model has to be analysed, trying to understand if it is necessary or not in the new model.
+Since that every client has its own key-value database, the data model could be simplified in order to retrieve only the client-related informations and not the entire data model. In order to do so every entities of the relational data-model has to be analysed, trying to understand if it is necessary or not in the new model.
 
-Before to do this, it is important to make another observation: if every client comunicate with his key-value database and every key-value database comunicate with the main server, the result is that in the network there are spread informations between every databases, that have to be handled. So switching from a single database structure to a distributed ones, it is introduced the necessity to solve the CAP Theorem.
+Before to do that, it is important to make another observation: if every client comunicates with its key-value database and every key-value database comunicates with the main server, the result is that in the network there are spread informations between every databases, that have to be handled. So switching from a single database structure to a distributed ones introduces the necessity to solve the CAP Theorem.
 
 ## CAP Theorem - Analysis
-In order to solve the Bewer's Theorem the system must provides two of this tree feature consistency, availability and partition protection, but it can not provides all of that.
+In order to solve the Bewer's Theorem the system must provide two of this tree feature, in order consistency, availability and partition protection, but it can not provide all of that.
 
-Due to the specific application feature, there are chosen: ​
-* Availability​ - Companies enjoy the application as they can finance or create projects. if they could not, the application is useless. So the system must guarantee that data are always available.​
+Due to the specific application features, the following one are chosen: ​
+* Availability​ - Companies enjoy the application to finance or create projects. If they can't, the application is useless. So the system must guarantee that data are always available.​
 
-* Partition Protection ​- Since key-value database is implement like a personal client store, there is no reason why, a partition of the network, must interfere with other clients work. In addition, due to the fact that companies want to earn and spend money in the application, it could not be tolerated that a partition of the network could invalidate a finance transaction that must be always permitted and ensured.  ​
+* Partition Protection ​- Since key-value database is implemented like a personal client store, there is no reason why a partition of the network must interfere with other clients' work. In addition, due to the fact that companies want to earn and spend money in the application, it could not be tolerated that a partition of the network could invalidate a finance transaction that must be always permitted and ensured.  ​
 
 So, due to the CAP Theorem, the system is built not to provide a strong consistency of the data, which can be implemented in a softer way. ​
 
 ## CAP Theorem - Solution
-In order to guarantee both availability and partition protection the system must be implemented in a proper way. 
+In order to guarantee both availability and partition protection, the system must be implemented in a proper way. 
 
 First of all to guarantee availability it is important that every client is able to query both key-value database and MySQL server. If the key-value database do not respond, the client could retrieve informations querying the MySQL server.
 
-In addition, due to the fact that the system must guarantee both partition protection and availability, it is important to made a **two-phase commit** procedure between the two databases. 
-In fact this implementation avoid the lost of informations if a part of the network failed: all transactions must be performed to the key-value database and than they must be copied to the MySQL server. In case that MySQL goes offline, the key-value database maintains transactions in memory and must wait that MySQL returns online. In case that key-value database goes offline, instead client must perform all transaction directly to MySQL server.
+In addition, due to the fact that the system must guarantee both partition protection and availability, it is important to make a **two-phase commit** procedure between the two databases. 
+In fact this implementation avoids the lost of informations if a part of the network fails: all transactions must be performed to the key-value database and than they copied to the MySQL server. In case that MySQL goes offline, the key-value database maintains transactions in memory and must wait that MySQL returns online. In case that key-value database goes offline, instead client must perform all transaction directly to MySQL server.
 
-Since that there is the necessity to maintains a certain level of **consistency** of the datas from the nodes, it is necessary to provide an update-routine that periodically get all the updated information from the MySQL server and replace the old-ones in the key-value database.
+Since that there is the necessity to maintains a certain level of **consistency** of the datas onthe nodes, it is necessary to provide an update-routine that periodically gets all the updated information from the MySQL server and replacse the old-ones in the key-value database.
 
 ## Key-Value database analysis
 Due to the fact that the system has to perform a two-phase commit it is important to understand what informations clients needs to **write** and **reads**. If the key-value database store only this two type of informations (reads-information and writes-informations) the structure of the data-model could be more simply to the relational one stored in the MySQL server.
 
 ### Reads-informations
-Every client needs to read specific informations gotten by querying the MySQL server. Specifically every client needs to read:
+Every client needs to read specific informations obtained by querying the MySQL server. Specifically every client needs to read:
 
-* Azienda table - because the attribute of this entity are shown by the application to the user and permit to do the login. ​
+* Azienda table - because the attribute of this entity are shown by the application to the user and permits to do the login. ​
 
-* Messaggio table - because the application must show messages sanded to the client. It is not important to store all the informations of the Messaggio table, but only rows referring informations about the messages which are sanded to the client. 
+* Messaggio table - because the application must show messages sended to the client. It is not important to store all the informations of the Messaggio table, but only the rows containing informations about the messages sended to the client. 
 
-* Progetto table - because the attributes of this entity are shown by the application to the user. Furthermore the MySQL Server calculate even the "progress" and the "stake" values for each project when the client asks for the projects. This two informations, that are strong client related ( in particular the stakes one ) can be stored together with the Progetto table ones.
+* Progetto table - because the attributes of this entity are shown by the application to the user. Furthermore the MySQL Server calculates even the "progress" and the "stake" values for each project when the client asks for the specific projects. This two informations, that are strongly client related ( in particular the stakes one ) can be stored together with the Progetto table ones.
 
 ### Writes-informations
-Every client needs to write only few informations to the server, this informations are stored by MySQL-server and, in order to make a two-phase commit, they are store before in the key-value database, so it is important to take all the informations consistent with the relational model.
+Every client needs to write only few informations to the server; this informations are stored by MySQL-server and, in order to make a two-phase commit, are previously stored in the key-value database, so it is important to keep all the informations consistent with the relational model.
 
-* Progetto table - the application permit to every client to insert a new project into the MySQL-database.
+* Progetto table - the application permits to every client to insert a new project into the MySQL-database.
 
 * Finanziamento table -  when clients fund one project in the application, one row of this table must be inserted in the MySQL database.  
 
 * Messaggio table - when clients send messages to each other, this information is shared by them storing it in the MySQL database.
 
-In addition every client could also update or delete the first two of this informations, this action in a key-value database is the same as a "write" operation, but it has to be translate to a relational insert-update-delete ones. 
+In addition every client could also update or delete the first two of this informations; this action in a key-value database is the same as a "write" operation, but it has to be translate to a relational insert-update-delete ones. 
 
-In order to do this the key-value database must store additional informations: for the **delete** ones, it is necessary to store the "action" that MySQL must perform ( delete ), the name of the entity involved ( Finanziamento or Progetto ) and his identifier. For the **update** ones, instead it is necessary not also the "action" (update), the name and the identifier of the entity but even the name of the attribute that they want to change and his updated value.
+In order to do this the key-value database must store additional informations: for the **delete** ones, it is necessary to store the "action" that MySQL must perform ( delete ), the name of the entity involved ( Finanziamento or Progetto ) and its identifier. For the **update** ones instead, it is necessary not also the "action" (update), the name and the identifier of the entity, but even the name of the attribute that they want to change and its updated value.
 
 ### Choose the key
 In a key-value database, the **key** is represented by a string that identify uniquely a value in the model. In this case, the **values** of the key-value database are related to the values of the **attributes** of entities in the relational model.
 
-In order to identify a value of the relational model it is necessary to represent the key in a proper way, since that the system has to provide communications between the two model ( key-value and relational ) and between the client and the key-value model.
+In order to identify a value of the relational model it is necessary to represent the key in a proper way since that the system has to provide communications between the two model ( key-value and relational ) and between the client and the key-value model.
 
-First of all, since informations are very logically dived from each other, it is necessary to identify the type of this information, in sense that the system must understand if this information must be communicated to the client or to the MySQL server. So the **key** of the key-value database must firstly identify this type: **read** or **write**.
+First of all, since informations are very logically divided from each other, it is necessary to identify the type of this information, in a way that the system can understand if this information has to be communicated to the client or to the MySQL server. So the **key** of the key-value database must firstly identify this type: **read** or **write**.
 
 Then, if the information is related to a **write** operation it is important to identify which operation it is related in the relational model **insert, update or delete**.
 
-Finally the key must show the **entity** related to the information stored, the **primary-key** that identify the row of the relational model related to the information and, at the end, the name of the attribute of the relational model related to the information stored.
+Finally the key must show the **entity** related to the information stored, the **primary-key** that identifies the row of the relational model related to the information and, at the end, the name of the attribute of the relational model related to the information stored.
 
 An example of bucket is shown below:
 ```
@@ -167,11 +167,11 @@ read:MessaggioEntity:147939:stake = 1000
 
 ```
 ### Sharding
-At this point it is possibile to take another observation: there is no reason to take all of this informations together in the same database. In fact the read-informations and the write-information are not strong logically correlated and they are requested and inserted from the key-value database in different part of the entire system at different times.
+At this point it is possibile to make another observation: there is no reason to take all of this informations together in the same database. In fact the read-informations and the write-information are not strong logically correlated and they are requested and inserted from the key-value database in different part of the entire system at different times.
 
-So it is possibile to split in two parts the key-value database in horizontal way putting all of the read-informations in one node and all of the write-ones in other ones.
+So it is possibile to split in two parts the key-value database in the horizontal way putting all of the read-informations in one node and all of the write-ones in other ones.
 
-This implementation could strongly increment the horizontal scalability of the key-value data model and principally strongly increase the partition-protection and availability of the entire system: if one of this two nodes goes offline, the system could start to comunicate with the MySQL-server only for the specific type of data stored in the offline-node and continue to use the online-one as usual. 
+This implementation strongly increments the horizontal scalability of the key-value data model and strongly increases the partition-protection and availability of the entire system: if one of this two nodes goes offline, the system could start to comunicate with the MySQL-server only for the specific type of data stored in the offline-node and continue to use the online-one as usual. 
 
 The picture below shows the software architecture of the sharded-model
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/sf_arch_sh1.png)
@@ -180,7 +180,7 @@ Another advantage of this solution is related to the choice of the key in the ke
 
 So in this case it is possibile to simply eliminate the "read" and "write" keyword inserted in the key before, simplifying the key structure.
 
-Continuing this reasons it is possible to apply all the considerations done from the read and write informations, with the update, insert and delete ones. In order to do this, it is necessary to create a cluster of 4 shards, where every one of that contains his specific information. This method simplify a lot the key structure of the key-value model, that in this case could became the same for all the shards.
+Following this though flow it is possible to apply all the considerations done from the read and write informations, with the update, insert and delete ones. In order to do this, it is necessary to create a cluster of 4 shards where every one of them contains its specific information. This method simplifes a lot the key structure of the key-value model, that in this case will became the same for all the shards.
 
 The picture below shows the software architecture of the new system with a cluster of 4 shard.
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/fs_sfw_sh2.png)
@@ -190,20 +190,20 @@ The translation between the initial MySQL data model and his software architectu
 
 This changes are related to the switch from a simple single-server multi-client architecture to a more complex ones with the presence of one MySQL main-server, a set of key-value sharded cluster for each clients and the clients applications.
 
-The system explained above represent a lot of advantages from the previous ones, this advantages could be summarised as:
+The system explained above presents a lot of advantages from the previous ones; this advantages could be summarised as:
 
-* **Drastic reduction of the request done to the MySQL server**: due to the fact that the majority of the operations done running the application involve only the key-value part of the entire system.
+* **Drastic reduction of the request done to the MySQL server**: due to the fact that the majority of the operations done running the application involves only the key-value part of the entire system.
 
 * **Improvement of client responsiveness**: due to the fact that all the operations done by the client are performed a key-value database.
 
-* **High protection to network fails**: due to the fact that all the data model is distributed the lost of one single node deteriorate the performance of the application but it doesn't invalidate the usage of the application.
+* **High protection to network fails**: due to the fact that all the data model is distributed, the lost of a single node deteriorates the performance of the application but it doesn't invalidate the usage of the application.
 
-Furthermore this implementation has high level of scalability in terms of clients connected to the server, because the insertion of one new client in the network doesn't represent an expensive increase of main-server work.  
+Furthermore this implementation has high level of scalability in terms of clients connected to the server because the insertion of a new client in the network doesn't represent an expensive increase of main-server work.  
 
-The main **disadvantages** about the translation of the model regards the **cost** of this implementation: the system needs to provides a cluster of 4 nodes for each client and, since that this new architecture is done to manage an high increase of the number of client joining the network, the cost would be very expensive.
+The main **disadvantages** about the translation of the model regards the **cost** of this implementation: the system needs to provides a cluster of 4 nodes for each client and, given that this new architecture is done to manage an high increase in the number of the client joining the network, the cost could be very expensive.
 
-Despite that a shard key-value database doesn't occupy a lot of memory and his handle is quite simply, due to the fact that it has only to read and write a little number of information to the server or to the client. So it is not necessary use a server for each shard in the network: for example one solution could be to cluster the shards of the same type ( like read-shards ) and store them in the same server, or in a group of servers. This solution could decrease a lot the cost of the system but decrease a lot the partition protection and availability of the systems. 
+Despite that, a shard key-value database doesn't occupy a lot of memory and its handle is quite simple because it has only to read and write a little number of informations from/to the server or from/to the client. So it is not necessary to use a server for each shard in the network: for example one solution could be to cluster the shards of the same type ( like read-shards ) and store them in the same server, or in a group of servers. This solution could decrease a lot the cost of the system but decrease at the same time the partition protection and availability of the systems. 
 
-Another solution could be store all the shard-cluster to the client side: in this case the cost of this implementation in terms of money goes to zero and it doesn't represent an high problem in terms of availability and partition protection: if one of the shard goes offline it means that even the client is offline ( they stay on the same node ) and so it is not necessary to maintain the cluster available. Despite that this implementation put all the complexity to the client-side, that could be not strong enough to handle it.          
+Another solution could be to store all the shard-cluster on the client side: in this case the cost of this implementation in terms of money goes to zero and it doesn't represent an high problem in terms of availability and partition protection: if one of the shard goes offline it means that even the client is offline ( they stay on the same node ) and so it is not necessary to maintain the cluster available. Despite that this implementation put all the complexity to the client-side, that could be not strong enough to handle it.          
 
 In this project is proposed an implementation of this last solution explained, using LevelDb as a key-value database.
