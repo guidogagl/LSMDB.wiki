@@ -3,7 +3,7 @@
 ![SoftwareArchitectureDiagram](https://github.com/guidogagl/LSMDB/blob/master/img/softwareArchitectureKVMulti.png)
 
 As explained in the feasibility study, we have decided to entirely translate our relational model into a key-value one  with the exception
-of the relations existing between the tables. The buckets of key-value data will be stored on the client-side in a shard-cluster,
+of the relations existing between the tables. The buckets of key-value data will be stored on the client-side in a shard-cluster and constantly updated from a routine executed by the Gestore class.
 
 
 
