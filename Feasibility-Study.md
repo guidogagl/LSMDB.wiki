@@ -91,9 +91,13 @@ In this section there are analysed the main problems and the proposed solutions 
 We start from doing some considerations on the ER diagram of the database, used in the application and shown in the picture below:
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/ER.png)
 
-The entities of this database are strongly relateted between themselves. Every relationship's type are "one to many" and there are entity which, alone, are not very meaningful. This kind of model is not simply to translate to a not-relational one.
+The entities of this database are strongly related between themselves. Every relationship's type are "one to many" and there are entity which, alone, are not very meaningful. This kind of model is not simply to translate to a not-relational one.
 
-In order to simplify the data model it is supposed that every client could connect itself to its personal key-value database which maintains only his specific informations. In this case the MySQL server remains online maintaining the relational model which is important for the application given the necessity to elaborate datas that represent financial and communication informations. 
+The reason of the complexity of doing such a thing is that, it is necessary to exploit the relationship between all the entities of the relational model, in the key-value ones. Due to do this the key-value data model has to provides a very complex structure of the key ( in particular when there are more than one "foreign-key" in the relational model, that happens in the database shown, for example with the entity _Finanziamento_  ).
+
+Even if it would be possibile to translate the entire model of the data structure, this would create a lot of complexity in the key-structure and it would compromise the clarity and the readability of the model. Due to the fact that the system would acquire both high performance and data organisation, in order to handle financial and sensitive data ( as passwords ), the best solution would be simplify the data model first and then translates it.  
+
+In order to simplify the data model it is supposed that every client could connect itself to its personal key-value database which maintains only his client-specific informations. In this case the MySQL server remains online maintaining the relational model which is important for the application given the necessity to elaborate datas that represent financial and communication informations. 
 
 The software architecture of this model is explained in the figure below.
 
@@ -121,26 +125,30 @@ First of all to guarantee availability it is important that every client is able
 In addition, due to the fact that the system must guarantee both partition protection and availability, it is important to make a **two-phase commit** procedure between the two databases. 
 In fact this implementation avoids the lost of informations if a part of the network fails: all transactions must be performed to the key-value database and than they copied to the MySQL server. In case that MySQL goes offline, the key-value database maintains transactions in memory and must wait that MySQL returns online. In case that key-value database goes offline, instead client must perform all transaction directly to MySQL server.
 
-Since that there is the necessity to maintains a certain level of **consistency** of the datas onthe nodes, it is necessary to provide an update-routine that periodically gets all the updated information from the MySQL server and replacse the old-ones in the key-value database.
+Since that there is the necessity to maintains a certain level of **consistency** of the datas onthe nodes, it is necessary to provide an update-routine that periodically gets all the updated information from the MySQL server and replace the old-ones in the key-value database.
 
 ## Key-Value database analysis
-Due to the fact that the system has to perform a two-phase commit it is important to understand what informations clients needs to **write** and **reads**. If the key-value database store only this two type of informations (reads-information and writes-informations) the structure of the data-model could be more simply to the relational one stored in the MySQL server.
+It starts from the consideration that the key-value model has to handle only the specific-client-side information that are stored in the relational model. If it extracts this kinds of information from the relational model, it is obtained a new relational model shown below.
+
+![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/er_simply.png)
+
+Due to the fact that the system has to perform a two-phase commit it is important to understand what informations clients needs to **write** and **reads**. If the key-value database store only this two type of informations (reads-information and writes-informations) the structure of the data-model could be more simply to the relational one.
 
 ### Reads-informations
 Every client needs to read specific informations obtained by querying the MySQL server. Specifically every client needs to read:
 
 * Azienda table - because the attribute of this entity are shown by the application to the user and permits to do the login. ​
 
-* Messaggio table - because the application must show messages sended to the client. It is not important to store all the informations of the Messaggio table, but only the rows containing informations about the messages sended to the client. 
+* Messaggio table - because the application must show messages sanded to the client. It is not important to store all the informations of the Messaggio table, but only the rows containing informations about the messages sanded to the client. Due to this the relationship _Mittenza_ is deprecated in the simplify relational model and it is not translated in the key-value ones.
 
-* Progetto table - because the attributes of this entity are shown by the application to the user. Furthermore the MySQL Server calculates even the "progress" and the "stake" values for each project when the client asks for the specific projects. This two informations, that are strongly client related ( in particular the stakes one ) can be stored together with the Progetto table ones.
+* Progetto table - because the attributes of this entity are shown by the application to the user. Furthermore the MySQL Server calculates even the "progress" and the "stake" values for each project when the client asks for the specific projects. This two informations, that are strongly client related ( in particular the stakes one ) can be stored together with the Progetto table ones. Due to this the _Finanziamento_ relationship could be simplify. Moreover client needs to know even what agency is the owner of a Progetto entity, this information is represented by the _Possesso_  relationship in the relational model and could be translated in the key-value one as a value ( the primary key of Azienda Table ) of the entity Progetto. 
 
 ### Writes-informations
 Every client needs to write only few informations to the server; this informations are stored by MySQL-server and, in order to make a two-phase commit, are previously stored in the key-value database, so it is important to keep all the informations consistent with the relational model.
 
-* Progetto table - the application permits to every client to insert a new project into the MySQL-database.
+* Progetto table - the application permits to every client to insert a new project into the MySQL-database, in this case, the Progetto information are only those ones requested in the relational model.
 
-* Finanziamento table -  when clients fund one project in the application, one row of this table must be inserted in the MySQL database.  
+* Finanziamento table -  when clients fund one project in the application, one row of this table must be inserted in the MySQL database. This entity is not show in the simplify relational model due to the fact that the system only write it 
 
 * Messaggio table - when clients send messages to each other, this information is shared by them storing it in the MySQL database.
 
