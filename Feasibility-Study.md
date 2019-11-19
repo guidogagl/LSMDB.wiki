@@ -128,13 +128,13 @@ In fact this implementation avoids the lost of informations if a part of the net
 Since that there is the necessity to maintains a certain level of **consistency** of the datas onthe nodes, it is necessary to provide an update-routine that periodically gets all the updated information from the MySQL server and replace the old-ones in the key-value database.
 
 ## Key-Value database analysis
+Due to the fact that the system has to perform a two-phase commit it is important to understand what informations clients needs to **write** and **reads**. If the key-value database store only this two type of informations (reads-information and writes-informations) the structure of the data-model could be more simply to the relational one.
+
+### Reads-informations
 It starts from the consideration that the key-value model has to handle only the specific-client-side information that are stored in the relational model. If it extracts this kinds of information from the relational model, it is obtained a new relational model shown below.
 
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/er_simply.png)
 
-Due to the fact that the system has to perform a two-phase commit it is important to understand what informations clients needs to **write** and **reads**. If the key-value database store only this two type of informations (reads-information and writes-informations) the structure of the data-model could be more simply to the relational one.
-
-### Reads-informations
 Every client needs to read specific informations obtained by querying the MySQL server. Specifically every client needs to read:
 
 * Azienda table - because the attribute of this entity are shown by the application to the user and permits to do the login. ​
@@ -146,9 +146,12 @@ Every client needs to read specific informations obtained by querying the MySQL 
 ### Writes-informations
 Every client needs to write only few informations to the server; this informations are stored by MySQL-server and, in order to make a two-phase commit, are previously stored in the key-value database, so it is important to keep all the informations consistent with the relational model.
 
+The picture below show the simplify ER relational model in order to retrieve only the write-client-side informations. 
+![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/er_simply_wr.png)
+
 * Progetto table - the application permits to every client to insert a new project into the MySQL-database, in this case, the Progetto information are only those ones requested in the relational model.
 
-* Finanziamento table -  when clients fund one project in the application, one row of this table must be inserted in the MySQL database. This entity is not show in the simplify relational model due to the fact that the system only write it 
+* Finanziamento table -  when clients fund one project in the application, one row of this table must be inserted in the MySQL database.  
 
 * Messaggio table - when clients send messages to each other, this information is shared by them storing it in the MySQL database.
 
