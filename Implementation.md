@@ -492,3 +492,267 @@ execute the query or the CRUD operation
 close the connection
 return the result
 ```
+
+### jpaEntities package
+
+The JPA Entities package consists of four classes: AziendaEntity, FinanziamentoEntity, MessaggioEntity, ProgettoEntity. Each Entity represents a table that is saved in the database and each instance of an Entity represents a row of that table.
+
+
+**1)AziendaEntity**
+
+It represents the implementation of the 'azienda' table in the database.
+
+```
+@Entity
+@Table(name = "azienda", schema = "esercizio1", catalog = "")
+public class AziendaEntity {
+    private String nomeAzienda;
+    private String urlLogo;
+    private String urlSito;
+    private String indirizzo;
+    private Integer cap;
+    private String password;
+
+    @Id
+    @Column(name = "nomeAzienda", nullable = false, length = 500)
+    public String getNomeAzienda() {
+        return nomeAzienda;
+    }
+    public void setNomeAzienda(String nomeAzienda) {
+        this.nomeAzienda = nomeAzienda;
+    }
+
+    @Basic
+    @Column(name = "urlLogo", nullable = true, length = 500)
+    public String getUrlLogo() {
+        return urlLogo;
+    }
+    public void setUrlLogo(String urlLogo) {
+        this.urlLogo = urlLogo;
+    }
+
+    @Basic
+    @Column(name = "urlSito", nullable = true, length = 500)
+    public String getUrlSito() {
+        return urlSito;
+    }
+    public void setUrlSito(String urlSito) {
+        this.urlSito = urlSito;
+    }
+
+    @Basic
+    @Column(name = "indirizzo", nullable = true, length = 500)
+    public String getIndirizzo() {
+        return indirizzo;
+    }
+    public void setIndirizzo(String indirizzo) {
+        this.indirizzo = indirizzo;
+    }
+
+    @Basic
+    @Column(name = "cap", nullable = true)
+    public Integer getCap() {
+        return cap;
+    }
+    public void setCap(Integer cap) {
+        this.cap = cap;
+    }
+
+    @Basic
+    @Column(name = "password", nullable = true, length = 50)
+    public String getPassword() {
+        return password;
+    }
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+}
+
+```
+
+**2) FinanziamentoEntity**
+
+It represents the implementation of the 'finanziamento' table in the database. It contains an external key related to the company that carried out the financing and an external key related to the project financed.
+
+
+```
+@Entity
+@Table(name = "finanziamento", schema = "esercizio1", catalog = "")
+public class FinanziamentoEntity {
+    private int id;
+    private Integer budget;
+
+    private AziendaEntity azienda;
+    private ProgettoEntity progetto;
+
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "azienda_id", nullable = false)
+    public AziendaEntity getAzienda(){ return this.azienda ;};
+    public void setAzienda(AziendaEntity _azienda){ this.azienda = _azienda; };
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "progetto_id", nullable = false)
+    public ProgettoEntity getProgetto(){ return this.progetto ;};
+    public void setProgetto(ProgettoEntity _progetto){ this.progetto = _progetto; };
+
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+    public int getId() {
+        return id;
+    }
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    @Basic
+    @Column(name = "budget", nullable = true)
+    public Integer getBudget() {
+        return budget;
+    }
+    public void setBudget(Integer budget) {
+        this.budget = budget;
+    }
+
+}
+
+```
+
+
+**3) MessaggioEntity**
+
+It represents the implementation of the 'messaggio' table in the database. It contains an external key related to the sending company, an external key related to the receiving company and finally an external key related to the project for which financing is requested through the message.
+
+
+```
+@Entity
+@Table(name = "messaggio", schema = "esercizio1", catalog = "")
+public class MessaggioEntity {
+    private int id;
+    private String testo;
+    private int stake;
+    private Date data;
+
+    private AziendaEntity destinatario;
+    private AziendaEntity mittente;
+    private ProgettoEntity progetto;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "destinatario_id", nullable = false)
+    public AziendaEntity getDestinatario(){ return this.destinatario ;};
+    public void setDestinatario(AziendaEntity _destinatario){ this.destinatario = _destinatario; };
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "mittente_id", nullable = false)
+    public AziendaEntity getMittente(){ return this.mittente ;};
+    public void setMittente(AziendaEntity _mittente){ this.mittente = _mittente; };
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "progetto_id", nullable = false)
+    public ProgettoEntity getProgetto(){ return this.progetto ;};
+    public void setProgetto(ProgettoEntity _progetto){ this.progetto = _progetto; };
+
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+    public int getId() {
+        return id;
+    }
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    @Basic
+    @Column(name = "testo", nullable = false, length = 500)
+    public String getTesto() {
+        return testo;
+    }
+    public void setTesto(String testo) {
+        this.testo = testo;
+    }
+
+    @Basic
+    @Column(name = "stake", nullable = false)
+    public int getStake() {
+        return stake;
+    }
+    public void setStake(int stake) {
+        this.stake = stake;
+    }
+
+    @Basic
+    @Column(name = "data", nullable = false)
+    public Date getData() {
+        return data;
+    }
+    public void setData(Date data) {
+        this.data = data;
+    }
+}
+
+```
+
+
+**3) ProgettoEntity**
+
+It represents the implementation of the 'progetto' table in the database. It contains a foreign key related to the company that created the project.
+
+
+```
+@Entity
+@Table(name = "progetto", schema = "esercizio1", catalog = "")
+public class ProgettoEntity {
+    private int id;
+    private String nome;
+    private String descrizione;
+    private Integer budget;
+    private AziendaEntity azienda;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "azienda_id", nullable = false)
+    public AziendaEntity getAzienda(){ return this.azienda ;};
+    public void setAzienda(AziendaEntity _azienda){ this.azienda = _azienda; };
+    
+
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+    public int getId() {
+        return id;
+    }
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    @Basic
+    @Column(name = "nome", nullable = true, length = 500)
+    public String getNome() {
+        return nome;
+    }
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    @Basic
+    @Column(name = "budget", nullable = true)
+    public Integer getBudget() {
+        return budget;
+    }
+    public void setBudget(Integer budget) {
+        this.budget = budget;
+    }
+
+    @Basic
+    @Column(name = "descrizione", nullable = true, length = 500)
+    public String getDescrizione() {
+        return descrizione;
+    }
+    public void setDescrizione(String descrizione) {
+        this.descrizione = descrizione;
+    }
+}
+```
+
+
+
+
+
