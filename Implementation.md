@@ -693,7 +693,7 @@ public class MessaggioEntity {
 ```
 
 
-**3) ProgettoEntity**
+**4) ProgettoEntity**
 
 It represents the implementation of the 'progetto' table in the database. It contains a foreign key related to the company that created the project.
 
