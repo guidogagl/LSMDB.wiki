@@ -2,10 +2,7 @@
 
 ![SoftwareArchitectureDiagram](https://github.com/guidogagl/LSMDB/blob/master/img/softwareArchitectureKVMulti.png)
 
-As explained in the feasibility study, we have decided to entirely translate our relational model into a key-value one  with the exception
-of the relations existing between the tables. The buckets of key-value data will be stored on the client-side in a shard-cluster and constantly updated from a routine executed by the Gestore class.
-
-
+As explained in the feasibility study, we have decided to entirely translate our relational model into a key-value one  . The buckets of key-value data will be stored on the client-side in a shard-cluster and constantly updated from a routine executed by the Gestore class.
 
 The classes are implemented using the Java programming language
 
@@ -14,10 +11,10 @@ The two classes of the lvDbConnect are Connect and DepositoDatiLevelDb
 1) **Connect**
 
 The Connect class has the purpose of hiding to the DepositoDatiLevelDb any information related
-to the connection with the shards the horizontal partition of the data in the database,so
+to the connection with the shards forming the horizontal partition of the data in the database,so
 this class realizes the lower back-end level of the application.
 The class provides a public function allowing,depending on the name specified in the argument,
-to switch from one shard to another one,where it will be executed the action.
+to switch from one shard to another one, where it will be executed the action.
 
 ```
 
@@ -67,7 +64,7 @@ this.close();
 ```
 
 This function is part of the paradigm used for all the other functions defined in the class:
-change the connection,execute the operation,close the connection.
+change the connection, execute the operation, close the connection.
 
 example
 
@@ -123,8 +120,8 @@ Public Methods
 
 
 DepositoDatiLevelDb provides a set of application-dependent methods to interact with one of the shard.The classic method consists on
-ordering the values passed as arguments in the same way of their relative attributes,execute one of the functions provided by the Connect class
-and then,if needed,return the results in a way that can be interpretable by the class that called the function
+ordering the values passed as arguments in the same way of their relative attributes, execute one of the functions provided by the Connect class
+and then, if needed, return the results in a way that can be interpretable by the class that called the function
 
 **Private attributes**
 
