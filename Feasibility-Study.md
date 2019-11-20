@@ -12,13 +12,14 @@ The sections of this paper are divided as shown below
 
 # Introduction
 
-At this state the application could have some little failure that could probably corrupt the functionalities of all the application network. For example, if the MySQL Server crashes or simply goes offline, this represents a single point of failure for the software: none of clients would be able to connect to the server and run correctly the application.
+At this state, the application could have some little failure that may corrupt the functionalities of all the application network. For example, if the MySQL Server crashes or simply goes offline, this represents a single point of failure for the software: none of the clients would then be able to connect to the server and correctly run the application.
 
-This important issue could be simply solved by using a little cluster of MySQL Server, obtaining a network of servers all with the same informations. This solution could be implemented, despite being very expensive in terms of money, but it would add a lot of complexity to the application. For example: every node of the cluster would have to be updated every time there is even a single transaction. 
 
-Another observation that could be done at this state is that not all the informations stored in the database strongly require to use a relational data model. Indeed, despite the main feature of the database is to handle financial data, and that type of data requires to be dealt in an ACID way, all of the other datas that are handled by the database has no strong requirements in terms of ACID features.
+This important issue could be simply solved by using a little cluster of MySQL Server, obtaining a network of servers all with the same informations. This solution could be implemented, despite being very expensive in terms of money, but it would add a lot in terms of complexity to the application. For example: every node of the cluster would have to be updated every time there is even a single transaction.
 
-For example if an agency sends a message to another one, the most important thing is that the message arrives to the second one, possibly in the shortest time possibile. In order to do so it would be possible to create a peer2peer connection between the two agencies; so it is not obligatory that the transaction is done in an ACID way, in fact when the message is received, is not important that it remains durable in the database.  
+
+Another observation that could be done at this state is that not all the informations stored in the database strongly require to use a relational data model. Indeed, despite the main feature of the database is to handle financial data, and that type of data requires to be dealt in an ACID way, all of the other data that are handled by the database have no strong requirements in terms of ACID features.
+For example, if an agency sends a message to another one, the most important thing is that the message arrives to the second one, possibly in the shortest time possibile. In order to do so it would be possible to create a peer2peer connection between the two agencies; so it is not mandatory that the transaction is done in an ACID way, in fact when the message is received, is not important that it remains durable in the database.
 
 Furthermore all the informations used by the users in the front-end of the application have not a complex structure and are also not strongly related between themselves. In particular they are:
 
@@ -26,23 +27,24 @@ Furthermore all the informations used by the users in the front-end of the appli
 * Messages' list
 * Agencies name's list 
 
-The simplicity of this "user-entities", in terms of "not-relationship" (they not have to be joined) is given by the fact that some informations are not really stored in the database but are every time calculated by it, using its data, and then sended to  the users.  
+The simplicity of these "user-entities", in terms of "not-relationship" (they don’t have to be joined) is given by the fact that some informations are not actually stored in the database but rather are every time calculated by it, using its data, and then sent to the users.  
  
-Taking in considerations **Key-Value databases**, we could store these particular informations for the entities and retrieve them, when it's needed, in a simpler and faster way because the key-value databases offer this opportunity; furthermore some problems that happen with this kind of database, for example the typeless of the values, are not very important because in the application is quite simply to identify them for the user.
+Taking in consideration **Key-Value databases**, we could store these particular informations for the entities and retrieve them, when it's needed, in a simpler and faster way because the key-value databases offers this opportunity; furthermore some problems that happen with this kind of database, for example the typelessness of the values, are not very important because in the application is quite simply to identify them for the user.
 
-Another observation around key-value databases is that it is not too expensive, neither in term of money neither in terms of complexity, to create a little cluster of key-value databases with replications to avoid system failures in case that the network failed.
+Another observation about key-value databases is that it is not too expensive, neither in terms of money nor in terms of complexity, to create a little cluster of key-value databases with replications to avoid system failures in case that the network failed.
  
-Considering that key-value databases use a NoSQL relational model, they don't always provide ACID transaction, so it could be quite difficult to use them for the entire application since that the application has to handle financial datas. Despite that, it could be interesting to deepen the knowledge of the feasibility of integrating key-value databases in the application since they could solve the problems explained in the first part of this section. 
+Considering that key-value databases use a NoSQL relational model, they don't always provide ACID transaction, so it could be quite difficult to use them for the entire application, since the application has to handle financial datas. Despite that, it could be interesting to deepen the knowledge of the feasibility of integrating key-value databases in the application since they could solve the problems explained in the first part of this section.
+
 
 # Justification
 In this section there are analysed justifications about translating the data model of application's database from a relational MySQL to a key-value one.
 
-In the first sub-section there are explained the main features of the key-value databases; in the second one there are the main advantages to switch to a distributed key-value data model; finally in the last one there are the conclusions about the improvements that switching to a key-value model would represent for the application.
+In the first sub-section there are explained the main features of the key-value databases; in the second one there are the main advantages of switching to a distributed key-value data model; finally, in the last one, there are the conclusions about the improvements that switching to a key-value model would represent for the application.
 
 ## Key-Value Features
 A key-value database, or a key-value store, is a data storage paradigm designed for storing, retrieving, and managing associative arrays, a data structure more commonly known today as a dictionary or hash table.
 
-This hash tables contain a collection of objects, or records, which in turn have many different fields within them, each containing data. These records are stored and retrieved using a key that uniquely identifies the record  and is used to quickly find the data within the database.
+These hash tables contain a collection of objects, or records, which in turn have many different fields within them, each one containing data. These records are stored and retrieved using a key that uniquely identifies the record and is used to quickly find the data within the database.
 
 A simple example of the representation of a key-value data structure is shown in the table below where "key" column refers to the index of the array and "value" ones refer to the value stored at the corresponding index.
 
@@ -52,20 +54,20 @@ A simple example of the representation of a key-value data structure is shown in
 | id2 	| value_of_id2 	|
 | id3 	| value_of_id3 	| 
 
-The main essential features of key-value database are related to their
+The main essential features of key-value databases are related to their
 * simplicity
 * speed
 * scalability
 
 ## Distributed data store
-Distributed databases are usually non-relational databases that enable a quick access to data over a large number of nodes. Some distributed databases expose rich query abilities while others are limited to a key-value store semantics.
+Distributed databases are usually non-relational databases that enable a quick access to data over a large number of nodes. Some distributed databases expose rich query abilities whereas others are limited to a key-value store semantics.
 
 ### Shard
-A database shard is horizontal partition of data in a database.
+A database shard is a horizontal partition of data in a database.
 
-There are numerous advantages to the horizontal partitioning approach. Since the tables are divided and distributed into multiple servers, the total number of rows in each table in each database is reduced. 
+There are many advantages to the horizontal partitioning approach. Since the tables are divided and distributed into multiple servers, the total number of rows in each table in each database is reduced. 
 
-This reduces index size which generally improves search performance. A database shard can be placed on separate hardware  and multiple shards can be placed on multiple machines. This enables a distribution of the database over a large number of machines greatly improving performances. In addition, if the database shard is based on some real-world segmentation of the data (e.g., European customers v. American customers) then it may be possible to deduct the appropriate shard membership easily and automatically, and query only the relevant shard.
+This reduces index size, which generally improves search performance. A database shard can be placed on separate hardware and multiple shards can be placed on multiple machines. This enables a distribution of the database over a large number of machines, thus greatly improving the overall performance. In addition, if the database shard is based on some real-world segmentation of the data (e.g., European customers v. American customers) then it may be possible to deduct the appropriate shard membership easily and automatically, and query only the relevant shard.
 
 Disadvantages include:
 * A heavier reliance on the interconnection between servers
@@ -82,7 +84,7 @@ The implementation of a key-value data model in the application could improve th
 
 Specifically, at the clients side, due to high speed performance in write/read of the application, the translating of the data model could improve clients responsiveness.     
 
-At the server side, creating a key-value cluster could avoid the single point of failure represented by the presence of a single MySQL server, like network fails. 
+At the server side, creating a key-value cluster could avoid the single point of failure represented by the presence of a single MySQL server, such as network fails. 
 
  
 # Solution
