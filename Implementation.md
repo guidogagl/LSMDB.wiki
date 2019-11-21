@@ -365,8 +365,8 @@ Together with the jpaEntities package, forms the back-end of our application.
 
 **1)FundracingEntityManager**
 
-Within this class is created an object type EntityManager, which allows you to insert and remove instances of persistent entities, find entities using their primary key and query the various entities.
-We have also implemented functions that allow you to perform the various operations CRUD, which use the classes Template both as a return value of the function as well as the type of arguments that are passed to the function itself.
+Within this class an object of type EntityManager is created. This instance allows the insert and the removal of instances of persistent entities, as well as to find entities using their primary key and to query the various entities.
+We have also implemented functions that allow to perform the various operations CRUD; the classes Template are used both as a return value of the function as well as the type of arguments that are passed to the function itself.
 In this way it is possible to define generic CRUDs, which can be used for any entity, without the need to create a specific function for each entity. An example of a CRUD operation is shown in the following portion of code (Create operation)
 
 
@@ -393,7 +393,7 @@ In this way it is possible to define generic CRUDs, which can be used for any en
 In this example, the function argument represents the Entity we want to save in our database. 
 Also in the case of the update function the argument that is passed is the Entity on which we want to make changes.
 
-In the case of the read and delete functions, in addition to the id of the Entity that we want to read or delete, we must also pass as argument of the function the type of the class related to the Entity on which we want to perform the operation. This is in fact requested by the find() function, which returns a object belonging to the same class as the one specified as first argument and having as id the value specified as second argument, and by the function getReference(), used during the delete operation.
+In the case of the read and delete operations, in addition to the id of the Entity to be read or deleted, we must also pass as argument of the function the type of the class related to the Entity on which we want to perform the operation. This is in fact required by the find() function, which returns a object belonging to the same class as the one specified as first argument and having as id the value specified as second argument, and by the function getReference(), used during the delete operation.
 
 
 ```
@@ -432,7 +432,7 @@ if successful:
 
 **2) FundracingManager**
 
-Within this class are created the specific CRUD for each entity of our application (using the functions of the class FundracingEntityManager), such as the operation Create on the CompanyEntity below:
+Within this class the specific CRUD are created for each entity of our application (using the functions of the class FundracingEntityManager), such as the operation Create on the CompanyEntity below:
 
 
 ```
@@ -467,7 +467,7 @@ Within this class are created the specific CRUD for each entity of our applicati
 ```
 
 
-It also handles any errors that may occur during the execution of the functions implemented in the class FundracingEntityManager following the schema below.
+It also handles any errors that may occur during the execution of the functions implemented in the class FundracingEntityManager, following the schema below.
 
 
 ```
@@ -623,7 +623,7 @@ public class FinanziamentoEntity {
 
 **3) MessaggioEntity**
 
-It represents the implementation of the 'messaggio' table in the database. It contains an external key related to the sending company, an external key related to the receiving company and finally an external key related to the project for which financing is requested through the message.
+It represents the implementation of the 'messaggio' table in the database. It contains an external key related to the sending company, an external key related to the receiving company and an external key related to the project for which financing is requested through the message.
 
 
 ```
@@ -696,7 +696,7 @@ public class MessaggioEntity {
 
 **4) ProgettoEntity**
 
-It represents the implementation of the 'progetto' table in the database. It contains a foreign key related to the company that created the project.
+It represents the implementation of the 'progetto' table in the database. It contains a foreign key related to the agency which created the project.
 
 
 ```
