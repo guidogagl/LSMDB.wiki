@@ -5,37 +5,38 @@
 ![SoftwareArchitectureDiagram](https://github.com/guidogagl/LSMDB/blob/master/img/softwareArchitectureMySQLMulti.png)
 
 The application has been designed as a multi-client application. Each company leader has the possibility to launch its own application, which will connect independently with the server side, or the database.
-The program can be divided into 3 macro-components: front-end, middleware and backend.
+The program can be divided into 3 macro-components: front-end, middleware and back-end.
 
-The front-end is the part of the program visible to the user and with which he can interact, members of this level are all classes that make up the applicationFront package, so for short:
+The front-end is the part of the program visible to the user and with which he can interact. This level is made up of all classes belonging to the applicationFront package:
 - **Fundracing** : the main class, in which all objects that will be displayed are instantiated
 - **TableMessage** : the class that configures the message table
 - **TableProject** : the class that configures the project table
 - **RegistrationForm** : the class that manages the frame that opens when you click the button to register
 
-The middle layer is, as the name suggests, an intermediate layer between the front-end and the back-end; represented by the applicationMiddle package, it provides utilities at the top level and at the same time uses layer functionality lower. This level is composed by the classes:
+The middle layer, or middleware, is, as the name itself suggests, an intermediate layer between the front-end and the back-end; it is represented by the applicationMiddle package and provides utilities at the top level while exploiting functionalities pertaining to the lower one. 
+The middle layer is made up of the following classes:
 
 - **RowTableMessage** : Java construct needed to build the message table
 - **RowTableProject** : Java construct necessary for the construction of the table of projects
-- **Interface** : positions the elements within the graphical user interface visible to the user
-- **Gestore** : component that has the task of periodically updating the two tables (Projects Table and Message Table) and the drop-down menu containing all the companies enrolled in the network
+- **Interface** : component that positions the elements within the graphical interface visible to the user.
+- **Gestore** : component that has the task of periodically updating the two tables (Projects Table and Message Table) and the drop-down menu containing all the agencies enrolled in the network.
 
 
-The backend is the "lower" level, which has the ability to create a connection with the database and use it to interact with the database itself through the execution of queries.
-The mysqlConnect package consists of the following classes:
+The back-end is the "lower" level, which has the ability to create a connection with the database and use it to interact with the database itself through the execution of queries.
+The back-end classes, belonging to the mysqlConnect package, are:
 
-- **Connect** : creates the connection and performs the operations with the database 
-- **DepositoDati** : uses the Connect class functionality to offer functions that can be called from higher levels, so that they can relate to the database
+- **Connect** : creates the connection and performs the operations with the database. 
+- **DepositoDati** : exploits the Connect class functionality in order to offer functions that can be called from higher levels, so that they can relate to the database.
 
 
 ### Software Architecture-JPA
 
 ![SoftwareArchitectureDiagram](https://github.com/guidogagl/LSMDB/blob/master/img/softwareArchitectureJPAMulti.png)
 
-The software architecture-jpa shares with the software architecture-mysql both the fact of being multi-client and the three-level structure (front end, middleware and backend) whose two out of three are identical (front end and middleware). What distinguishes them is the backend level.
-In this case, in fact, the backend, although it has the same task, is made up of the following packages:
+The software architecture-jpa shares with the software architecture-mysql both the fact of being multi-client and the three-level structure (front-end, middleware and back-end) whose two out of three are identical (front end and middleware). What distinguishes them is the back-end level.
+In this case, in fact, the back-end, although having the same task, is made up of the following packages:
 
-- **JpAEntities** : is a software abstraction of the tables that make up the database, and as such has a class for each of the tables themselves
+- **JpAEntities** : is a software abstraction of the tables that make up the database, and as such each table involved is mapped onto a class
 - **JPAConnect** : uses the structure provided by the JPAEntities package to interact with the database
 
 # Class Implementation
@@ -44,12 +45,12 @@ In this case, in fact, the backend, although it has the same task, is made up of
 ### ApplicationFront Package
 
 The classes have been implemented using the Java programming language.
-The software mechanism developed offers the user an interactive interface through which he can "work" within the network of companies.
+The software mechanism developed presents the user with an interactive interface through which he can "work" within the network of companies.
 The Front End is composed of 3 classes:
 
 **1)Fundracing**
 
-It is the main class of the application, it instantiates all the entities necessary for the correct functioning of the interface and inserts them into the scene.
+It is the main class of the application, as it instantiates all the entities necessary for the correct functioning of the interface and inserts them into the scene.
 
 ```
 Group root = new Group(tf_companyName,tf_password, login, table_title, table, description,
@@ -74,51 +75,49 @@ Public Methods
 
 **2)TableProjects**
 
-This class builds the table of the application that will show all the projects entered by the various companies in the network.
-It is a typical Java construct that has both a constructor in which all columns are initialized and a function that allows you to update the content visible within the table itself.
+This class builds up the table of the application that will show all the projects entered by the enrolled companies in the network.
+It is a typical Java construct that has both a constructor in which all columns are initialized and a function that allows the user to update the content visible within the table itself.
 
 
 Private attributes:
-- **projectsList:ObservableList<RowTableProjects>** - This attribute represents a list containing all the rows in the table.
+- **projectsList:ObservableList<RowTableProjects>** - this attribute represents a list containing all the rows in the table.
 
 Public Methods:
-- **TableProjects()** - class constructor, inizializes the table columns and then adds them to the table
-- **updateProjects(List<RowTableProjects> projects):void** - This function clears all the content of the table and replaces it with the informations stored in the List passed as argument.
+- **TableProjects()** - this class constructor inizializes the table columns and then adds them to the table
+- **updateProjects(List<RowTableProjects> projects):void** - this function clears all the content of the table and replaces it with the informations stored in the List passed as argument.
 
 **3)TableMessage**
 
-Specular of TableProject but for messages, it is the table of the application that will show all the requests for financing received from the company that has logged in.
-It also has a constructor in which all the columns are initialized and a function that updates the contents of the table
+Specular of TableProject, but for messages, it is the table of the application that will show all the requests for financing received from the agency that has logged in.
+It also has a constructor in which all the columns are initialized and a function that updates the contents of the table itself.
 
 Private attributes:
 
-- **messagesList: ObservableList\<RowTableMessage>**
-This attribute represents a list containing all the rows in the table. 
+- **messagesList: ObservableList\<RowTableMessage>** - this attribute represents a list containing all the rows in the table. 
 
 Public methods:
 
-- **TableMessage()** - class constructor, inizializes the table columns and then adds them to the table
-- **updateMessages(List\<RowTableMessage> messages):void** - This function clears all the content of the table and replaces it with
-the informations stored in the List passed as argument.
+- **TableMessage()** - class constructor, inizializes the table columns and then adds them to the table.
+- **updateMessages(List\<RowTableMessage> messages):void** - this function clears all the content of the table and replaces it with the informations stored in the List, passed as argument.
 
 
 
 **4) RegistrationForm**
 
-The main purpose of the RegistrationForm class is to provide the user with a mechanism for registering with the network of companies. During registration, the user is asked for all the information concerning his company, such as name, address, cap, etc.
-Checks are performed on all the inserted data before allowing the insert, that is:
+The main purpose of the RegistrationForm class is to provide the user with a mechanism for registering in the network of companies. During registration, the user is required to provide all the information regarding the to-be-enrolled company, such as business name, location and so on.
+Checks are performed on all the provided data before they are actually inserted. The enforced constraints are:
 
 
 - The agency musn't already be enrolled with the same business name in the network.
-- The content of the fields _password_ and _confirm module password_ must be the same(inside the registration form is provided the possibility to enter the password without making visible the individual characters).
-- The CAP must have only numerical values.
+- The content of the fields _password_ and _confirm module password_ must be the same (inside the registration form the possibility to enter the password without making the individual characters visible is provided).
+- The ZIP code field must have only numerical values.
 - All fields must be filled before submitting the form.
 
-The _submit_ button is associated with the mechanism to check whether the information provided in the registration form is correct against the above criteria. Depending on the violation detected, warning messages appear.
-The _discard_ button simply closes the window.
+The _submit_ button is associated with the mechanism to check whether the information provided in the registration form is correct against the aforementioned constraints. Depending on the violation detected, different warning messages appear.
+The _discard_ button closes the window.
 
 Public attributes:
-- **deposito:DepositoDati**
+- **deposito:DepositoDati** 
 - **nameAgency:JLabel**
 - **address:JLabel**
 - **ZIP:JLabel**
@@ -143,14 +142,13 @@ Public Methods:
 ### ApplicationMiddle Package
 
 The classes have been implemented using the Java programming language.
-The 'Middle Layer' includes all those classes that provide support for front end classes, but without interacting directly with the user.
-These are the classes that interface directly with the backend.
+The middle layer includes all those classes that provide support for front-end classes, but with whom the user do not interact directly.
+These classes are the ones which interact directly with the back-end level. They are:
 
-Specifically, the classes of Middle Layer are:
 
 **1) RowTableProject**
 
-This is a typical Java construct imitating the structure of the columns of the table of projects. The private fields represent the content of the various columns of the TableProgects table. In addition to the constructor, in which these private fields are initialized, there are also get methods necessary for filling the table
+This is a typical Java construct imitating the structure of the columns of the table of projects. The private fields represent the content of the various columns of the TableProgects table. In addition to the constructor, in which these private fields are initialized, _getter_ methods necessary for filling the table are also provided.
 
 
 Public attributes:
@@ -177,7 +175,7 @@ Public methods:
 
 **2)RowTableMessages**
 
-This is the symmetrical class of RowTableProject but for messages. Even this class has a constructor in which are initialized all the private fields, each related to a column of the TableMessage table, and the get methods used to fill the table.
+This class has the same purpose of RowTableProject, but works with messages rather than projects. As in the previous case, this class has a constructor in which all the private fields are initialized, and the _getter_ methods used to fill the table. Each private field corresponds to a column of the TableMessage table.
 
 
 Public attributes:
@@ -190,7 +188,7 @@ Public attributes:
 - **messaggio:SimpleStringProperty**
 - **stake:SimpleIntegerProperty**
 
-Each attribute is a column in the table.
+Each attribute of the class corresponds a column in the table.
 
 Public methods:
 
@@ -207,7 +205,7 @@ Public methods:
 
 **3) Interface**
 
-The Interface class takes care of the entire graphic component of the interface. It has a constructor that takes in input all the fields created in the class Fundracing and positions them inside the scene, setting also possible dimensions and specific characteristics. Also it has a constructor only for the RegistrationForm.
+The Interface class handles the entire graphic component of the interface. It presents two constructors, one that takes in input all the fields created in the class Fundracing and positions them inside the scene, setting also possible dimensions and specific characteristics, and one which handles the setting up and positioning of the graphic components of RegistrationForm.
 
 
 Public Methods:
@@ -234,8 +232,10 @@ The two classes of the mysqlConnect package are Connect and DepositoDati.
 
 **1)Connect**
 
-The Connect class has the purpose to hide to the DepositoDati class any information related to the database, so this class realizes the entire back-end level of the application. That's why it only sees the database and it is completely free of everything else. The class provides two public overloaded methods for querying the database. The first makes classic queries through the Statement class, the second prepares queries to make multiple calls efficient through the Prepared Statement class.
-The classic way to perform a query in the Connect class is to create the statement, execute the query, fetch the result and close the statement.
+The Connect class has the purpose to shield from the DepositoDati class any information related to the database, thus realizing the entire back-end level of the application. This is the reason why it is only aware of the existence of the database and it is completely shielded from everything else. 
+
+The class provides two public overloaded methods for querying the database. The first makes classic queries through the Statement class, while the second prepares queries to make multiple calls efficient through the Prepared Statement class.
+The classic way to perform a query in the Connect class is to create the statement, execute the query, fetch the result and finally close the statement.
 
 
 ```
@@ -255,8 +255,8 @@ return fetchedRows;
 ```
 
 If the resulting table has no columns, the function provides an optimization avoiding to fetch the result.
-Before closing the 'stmt', the fetch of the result is inserted in a list of string vectors, so as not to lose the ResultSets.
-The only alternative to fetching results would be to mix middle-layers and back-ends by creating stmts at the DepositoDati level. To avoid this we opted for the following implementation.
+Before closing the 'stmt', the fetch of the result is inserted in a list of string vectors, in order not to lose the ResultSets.
+The only alternative to fetching results would be to mix middle-layers and back-ends by creating _smtm_s at the DepositoDati level. In order to avoid this, we opted for the following implementation.
 
 
 ```
@@ -282,7 +282,7 @@ return fetchedRows;
 ```
 
 
-If you want to make a call with a PreparedStatement statement, Connection recognizes the type of variable to be set through the directive StringUtils.isStriclyNumeric(), for this reason throughout the application must be carried out checks on the types to prevent that by filling in fields corresponding to strings, the user enters numerical values, which would be recognized incorrectly by Connection and would cause errors in the database.
+When a call with a PreparedStatement statement is made, Connection class recognizes the type of variable to be set through the directive StringUtils.isStriclyNumeric(). This is the reason why, throughout the application, checks must be carried out on the actual type of the inserted data. In fact, if the user were to enter a numerical value in a field requiring a string one, this value would be incorrectly identified by Connection class, resulting in errors in the database.
 
 
 Public Attributes:
@@ -296,7 +296,7 @@ Public Attributes:
 
 Private Methods:
 
-- **fetchRows(Result, int) : List<Vector<String>>** - it takes the result set of a query along with the number of columns in the result table and fetches the result on a list, which is then returned by the function
+- **fetchRows(Result, int) : List<Vector<String>>** - it takes as an argument the result set of a query along with the number of columns in the result table and fetches the result on a list, which is then returned by the function.
 
 
 Public Methods:
@@ -309,8 +309,8 @@ Public Methods:
 
 **2)DepositoDati**
 
-DepositoDati provides a set of application-dependent methods to query the database and return to the front-end the information it needs.
-The classic method by which DepositoDati interrogates the database is to write the desired query by the user, build an instance of Connect, call a method of Connect and close the connection:
+DepositoDati provides a set of application-dependent methods to query the database and to return to the front-end the required information.
+The classic method by which DepositoDati interrogates the database consists of writing the query desired by the user, building an instance of Connect, calling a method of Connect and then closing the connection:
 
 ```
  String sql = " SELECT * FROM ANYWHERE ; ";
@@ -359,7 +359,8 @@ Public Methods:
 
 ### jpaConnect package
 
-The JPA Connect package consists of three classes: DepositoDati, FundracingEntityManager and FundracingManager and, together with the jpaEntities package, forms the backend of our application.
+The JPA Connect package consists of three classes: DepositoDati, FundracingEntityManager and FundracingManager.
+Together with the jpaEntities package, forms the back-end of our application.
 
 
 **1)FundracingEntityManager**
