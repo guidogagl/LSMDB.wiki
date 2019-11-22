@@ -179,6 +179,23 @@ read:MessaggioEntity:147939:mittente = Tesla
 read:MessaggioEntity:147939:stake = 1000
 
 ```
+For a progetto entity, an example of bucket might be the following:
+
+```
+read:ProgettoEntity:132323:nome= Ampliamento 2.0 
+read:ProgettoEntity:132323:descrizione= ampliare l'ala ovest dell'ospedale
+read:ProgettoEntity:132323:budget= 300000
+read:ProgettoEntity:132323:progress=33.4
+read:ProgettoEntity:132323:stake=1500
+```
+For an azienda entity, an example of bucket might be the following:
+```
+read:AziendaEntity:Tesla:password= Tesla
+read:AziendaEntity:Tesla:urlLogo= www.tesla.com/image
+read:AziendaEntity:Tesla:urlSito= www.tesla.com
+read:AziendaEntity:Tesla:indirizzo= Via Ripafratta 32
+read:AziendaEntity:Tesla:cap= 09071
+```
 ### Sharding
 At this point it is possibile to make another observation: there is no reason to store all of these information together in the same database. In fact the read-information and the write-information are not strong logically correlated and they are requested and inserted from the key-value database in different part of the entire system at different times.
 
