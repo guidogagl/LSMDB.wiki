@@ -145,6 +145,32 @@ Every client needs to read specific informations obtained by querying the MySQL 
 
 * Progetto table - because the attributes of this entity are shown by the application to the user. Furthermore the MySQL Server calculates even the "progress" and the "stake" values for each project when the client asks for the projects. This two informations, that are strongly client related ( in particular the stakes one ), can be stored together with the Progetto table ones. Due to this the _Finanziamento_ relationship could be simplified. Moreover client needs to know even what agency is the owner of a Progetto entity; this information is represented by the _Possesso_  relationship in the relational model and could be translated in the key-value one as a value ( the primary key of Azienda Table ) of the entity Progetto. 
 
+An example of bucket for an azienda entity is shown below:
+
+```
+read:AziendaEntity:Tesla:password=Tesla
+read:AziendaEntity:Tesla:urlLogo=https://it.wikipedia.org/wiki/Tesla_(azienda)#/media/File:Tesla_Motors.svg
+read:AziendaEntity:Tesla:urlSito=www.tesla.com
+read:AziendaEntity:Tesla:indirizzo= Via Ripafratta 13, Abbasanta
+read:AziendaEntity:Tesla:cap= 09071
+```
+An example of bucket for a messaggio entity is shown below:
+
+```
+read:MessaggioEntity:213:testo= Per favore finanziami!
+read:MessaggioEntity:213:stake=2000
+read:MessaggioEntity:213:data= 2019/12/23
+```
+
+An example of bucket for a progetto entity is shown below:
+
+```
+read:ProgettoEntity:2143:nome= Ampliamento ala ovest
+read:ProgettoEntity:2143:descrizione= Ampliamento ala ovest ambulatorio 14 Abbasanta Centro
+read:ProgettoEntity:2143:budget= 900000
+read:ProgettoEntity:2143:progress=23.3
+read:ProgettoEntity:2143:stake=2300
+```
 ### Writes-informations
 Every client needs to write only few informations to the server; theses informations are stored by MySQL-server and, in order to make a two-phase commit, are previously stored in the key-value database, so it is important to keep all the informations consistent with the relational model.
 
