@@ -238,6 +238,43 @@ Following this though flow it is possible to apply all the considerations done f
 The picture below shows the software architecture of the new system with a cluster of 4 shard.
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/fs_sfw_sh2.png)
 
+In the "write" shard one may have:
+
+```
+ProgettoEntity:3232:nome=Parigi2019
+ProgettoEntity:3232:descrizione=Andiamo a Parigi
+ProgettoEntity:3232:budget=32400
+ProgettoEntity:3232:azienda=Tesla
+
+MessaggioEntity:12:testo= Necessario finanziamento!
+MessaggioEntity:12:stake=2500
+MessaggioEntity:12:data= 2019/11/14
+```
+In the "update" shard one may have:
+```
+FinanziamentoEntity:15:budget=2300
+
+FinanziamentoEntity:31:budget=1500
+```
+In the "delete" shard one may have:
+```
+MessaggioEntity:25
+
+FinanziamentoEntity:2345
+
+ProgettoEntity:29
+```
+In the "read" shard one may have:
+```
+ProgettoEntity:3232:nome=Roma2019
+ProgettoEntity:3232:descrizione=Andiamo a Roma
+ProgettoEntity:3232:budget=4500
+ProgettoEntity:3232:azienda=Tesla
+
+MessaggioEntity:32:testo= Necessario finanziamento!
+MessaggioEntity:32:stake=5400
+MessaggioEntity:32:data= 2019/10/2
+```
 # Benefits-Cost Analysis 
 The translation between the initial MySQL data model and his software architecture and the new sharded key-value model changes drastically all back-end of the applications. 
 
