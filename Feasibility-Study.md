@@ -146,9 +146,9 @@ Every client needs to read specific informations obtained by querying the MySQL 
 * Progetto table - because the attributes of this entity are shown by the application to the user. Furthermore the MySQL Server calculates even the "progress" and the "stake" values for each project when the client asks for the projects. This two informations, that are strongly client related ( in particular the stakes one ), can be stored together with the Progetto table ones. Due to this the _Finanziamento_ relationship could be simplified. Moreover client needs to know even what agency is the owner of a Progetto entity; this information is represented by the _Possesso_  relationship in the relational model and could be translated in the key-value one as a value ( the primary key of Azienda Table ) of the entity Progetto. 
 
 ### Writes-informations
-Every client needs to write only few informations to the server; this informations are stored by MySQL-server and, in order to make a two-phase commit, are previously stored in the key-value database, so it is important to keep all the informations consistent with the relational model.
+Every client needs to write only few informations to the server; theses informations are stored by MySQL-server and, in order to make a two-phase commit, are previously stored in the key-value database, so it is important to keep all the informations consistent with the relational model.
 
-The picture below shows the simplified ER relational model in order to retrieve only the write-client-side informations. 
+The picture below shows the simplified ER relational model in order to retrieve only the write-client-side information. 
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/er_simply_wr.png)
 
 * Progetto table - the application permits to every client to insert a new project into the MySQL-database; in this case, the Progetto information are only the ones requested in the relational model.
@@ -159,7 +159,7 @@ The picture below shows the simplified ER relational model in order to retrieve 
 
 In addition every client could also update or delete the first two of this informations; this action in a key-value database is the same as a "write" operation, but it has to be translate to a relational insert-update-delete ones. 
 
-In order to do this the key-value database must store additional informations: for the **delete** ones, it is necessary to store the "action" that MySQL must perform ( delete ), the name of the entity involved ( Finanziamento or Progetto ) and its identifier. For the **update** ones instead, it is necessary not also the "action" (update), the name and the identifier of the entity, but even the name of the attribute that they want to change and its updated value.
+In order to do this the key-value database must store additional information: for the **delete** ones, it is necessary to store the "action" that MySQL must perform ( delete ), the name of the entity involved ( Finanziamento or Progetto ) and its identifier. For the **update** ones instead, it is necessary not also the "action" (update), the name and the identifier of the entity, but even the name of the attribute that they want to change and its updated value.
 
 ### Choose the key
 In a key-value database, the **key** is represented by a string that identifies uniquely a value in the model. In this case, the **values** of the key-value database are related to the values of the **attributes** of entities in the relational model.
@@ -180,9 +180,9 @@ read:MessaggioEntity:147939:stake = 1000
 
 ```
 ### Sharding
-At this point it is possibile to make another observation: there is no reason to take all of this informations together in the same database. In fact the read-informations and the write-information are not strong logically correlated and they are requested and inserted from the key-value database in different part of the entire system at different times.
+At this point it is possibile to make another observation: there is no reason to store all of these information together in the same database. In fact the read-information and the write-information are not strong logically correlated and they are requested and inserted from the key-value database in different part of the entire system at different times.
 
-So it is possibile to split in two parts the key-value database in the horizontal way putting all of the read-informations in one node and all of the write-ones in other ones.
+So it is possibile to split in two parts the key-value database in the horizontal way putting all of the read-information in one node and all of the write-ones in other ones.
 
 This implementation strongly increments the horizontal scalability of the key-value data model and strongly increases the partition-protection and availability of the entire system: if one of this two nodes goes offline, the system could start to comunicate with the MySQL-server only for the specific type of data stored in the offline-node and continue to use the online-one as usual. 
 
@@ -193,7 +193,7 @@ Another advantage of this solution is related to the choice of the key in the ke
 
 So in this case it is possibile to simply eliminate the "read" and "write" keyword inserted in the key before, simplifying the key structure.
 
-Following this though flow it is possible to apply all the considerations done from the read and write informations, with the update, insert and delete ones. In order to do this, it is necessary to create a cluster of 4 shards where every one of them contains its specific information. This method simplifes a lot the key structure of the key-value model, that in this case will became the same for all the shards.
+Following this though flow it is possible to apply all the considerations done from the read and write informations, with the update, insert and delete ones. In order to do this, it is necessary to create a cluster of 4 shards, such that  every one of them contains its specific information. This method simplifes a lot the key structure of the key-value model, that in this case will became the same for all the shards.
 
 The picture below shows the software architecture of the new system with a cluster of 4 shard.
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/fs_sfw_sh2.png)
@@ -205,18 +205,18 @@ This changes are related to the switch from a simple single-server multi-client 
 
 The system explained above presents a lot of advantages from the previous ones; this advantages could be summarised as:
 
-* **Drastic reduction of the request done to the MySQL server**: due to the fact that the majority of the operations done running the application involves only the key-value part of the entire system.
+* **Drastic reduction of the request done to the MySQL server**: due to the fact that the majority of the operations done while running the application involves only the key-value part of the entire system.
 
 * **Improvement of client responsiveness**: due to the fact that all the operations done by the client are performed a key-value database.
 
-* **High protection to network fails**: due to the fact that all the data model is distributed, the lost of a single node deteriorates the performance of the application but it doesn't invalidate the usage of the application.
+* **High protection to network fails**: due to the fact that the whole data model is distributed, the lost of a single node deteriorates the performance of the application but does nott invalidate complitely its usage.
 
-Furthermore this implementation has high level of scalability in terms of clients connected to the server because the insertion of a new client in the network doesn't represent an expensive increase of main-server work.  
+Furthermore, this implementation boasts a high level of scalability in terms of clients connected to the server because the insertion of a new client in the network doesn't represent an expensive increase of main-server work.  
 
-The main **disadvantages** about the translation of the model regards the **cost** of this implementation: the system needs to provides a cluster of 4 nodes for each client and, given that this new architecture is done to manage an high increase in the number of the client joining the network, the cost could be very expensive.
+The main **disadvantages** about the translation of the model regards the **cost** of this implementation: the system needs to provide a 4-node cluster to each client and the cost of this, given that this new architecture is done to manage an high increase in the number of the client joining the network, could be very high.
 
-Despite that, a shard key-value database doesn't occupy a lot of memory and its handle is quite simple because it has only to read and write a little number of informations from/to the server or from/to the client. So it is not necessary to use a server for each shard in the network: for example one solution could be to cluster the shards of the same type ( like read-shards ) and store them in the same server, or in a group of servers. This solution could decrease a lot the cost of the system but decrease at the same time the partition protection and availability of the systems. 
+Despite this, a shard key-value database doesn't occupy a lot of memory and its handling is quite simple because it is only required to read and write a low number of informations from/to the server or from/to the client. So it is not necessary to use a server for each shard in the network: for example one solution could be to cluster the shards of the same type ( like read-shards ) and store them in the same server, or in a group of servers. This solution could decrease a lot the cost of the system but decrease at the same time the partition protection and availability of the systems. 
 
-Another solution could be to store all the shard-cluster on the client side: in this case the cost of this implementation in terms of money goes to zero and it doesn't represent an high problem in terms of availability and partition protection: if one of the shard goes offline it means that even the client is offline ( they stay on the same node ) and so it is not necessary to maintain the cluster available. Despite that this implementation put all the complexity to the client-side, that could be not strong enough to handle it.          
+Another way to handle this could be to store all the shard-cluster on the client-side: in this case, the cost of this implementation in terms of money goes to zero and it doesn't represent a huge problem in terms of availability and partition protection: in fact, if one of the shard goes offline, this means that also the client is offline ( as they stay on the same node ) and thus it is not necessary to maintain the cluster available. Despite that this implementation put all the complexity to the client-side, that could be not strong enough to handle it.          
 
-In this project is proposed an implementation of this last solution explained, using LevelDb as a key-value database.
+In this project, an implementation of this last solution explained is proposed, using LevelDb as a key-value database.
