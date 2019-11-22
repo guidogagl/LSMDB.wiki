@@ -145,7 +145,7 @@ Every client needs to read specific informations obtained by querying the MySQL 
 
 * Progetto table - because the attributes of this entity are shown by the application to the user. Furthermore the MySQL Server calculates even the "progress" and the "stake" values for each project when the client asks for the projects. This two informations, that are strongly client related ( in particular the stakes one ), can be stored together with the Progetto table ones. Due to this the _Finanziamento_ relationship could be simplified. Moreover client needs to know even what agency is the owner of a Progetto entity; this information is represented by the _Possesso_  relationship in the relational model and could be translated in the key-value one as a value ( the primary key of Azienda Table ) of the entity Progetto. 
 
-An example of bucket for an azienda entity is shown below:
+An example of the bucket is shown below:
 
 ```
 read:AziendaEntity:Tesla:password=Tesla
@@ -153,18 +153,13 @@ read:AziendaEntity:Tesla:urlLogo=https://it.wikipedia.org/wiki/Tesla_(azienda)#/
 read:AziendaEntity:Tesla:urlSito=www.tesla.com
 read:AziendaEntity:Tesla:indirizzo= Via Ripafratta 13, Abbasanta
 read:AziendaEntity:Tesla:cap= 09071
-```
-An example of bucket for a messaggio entity is shown below:
 
-```
+
 read:MessaggioEntity:213:testo= Per favore finanziami!
 read:MessaggioEntity:213:stake=2000
 read:MessaggioEntity:213:data= 2019/12/23
-```
 
-An example of bucket for a progetto entity is shown below:
 
-```
 read:ProgettoEntity:2143:nome= Ampliamento ala ovest
 read:ProgettoEntity:2143:descrizione= Ampliamento ala ovest ambulatorio 14 Abbasanta Centro
 read:ProgettoEntity:2143:budget= 900000
@@ -183,30 +178,30 @@ The picture below shows the simplified ER relational model in order to retrieve 
 
 * Messaggio table - when clients send messages to each other, this information is shared by them storing it in the MySQL database.
 
-Let us note that for logical and consistency reasons, agencies are to be inserted - and thus _written_ - directly in the MySQL database.
+
+
 In addition every client could also update or delete the first two of this informations; this action in a key-value database is the same as a "write" operation, but it has to be translate to a relational insert-update-delete ones. 
 
-In order to do this the key-value database must store additional information: for the **delete** ones, it is necessary to store the "action" that MySQL must perform ( delete ), the name of the entity involved ( Finanziamento or Progetto ) and its identifier. For the **update** ones instead, it is necessary not also the "action" (update), the name and the identifier of the entity, but even the name of the attribute that they want to change and its updated value.
+In order to do this the key-value database must store additional information: for the **delete** ones, it is necessary to store the "action" that MySQL must perform ( delete ), the name of the entity involved ( Finanziamento or Progetto ) and its identifier. For the **update** ones instead, it is necessary not only the "action" (update), the name and the identifier of the entity, but also the name of the attribute that they want to change and its updated value.
 
+Let us note that for logical and consistency reasons, agencies are to be inserted - and thus _written_ - directly in the MySQL database.
+An example of bucket might be the following:
 
-For a progetto entity, an example of bucket might be the following:
-
-```
-write:ProgettoEntity:132323:nome= Ampliamento 2.0 
-write:ProgettoEntity:132323:descrizione= ampliare l'ala ovest dell'ospedale
-write:ProgettoEntity:132323:budget= 300000
-```
-For an messaggio entity, an example of bucket might be the following:
 ```
 write:MessaggioEntity:434341:testo= Finanzia il mio progetto
 write:MessaggioEntity:434341:stake= 20000
-write:MessaggioEntity:434341:data= 
+write:MessaggioEntity:434341:data= 2019/12/17
+
+
+write:delete:ProgettoEntity:132323:nome= Ampliamento2.0 
+write:delete:ProgettoEntity:132323:descrizione= ampliare l'ala ovest dell'ospedale
+write:delete:ProgettoEntity:132323:budget= 300000
+
+
+write:update:FinanziamentoEntity:2345:budget=5900
+write:update:FinanziamentoEntity:2345:azienda=Ecord
 ```
-For a finanziamento entity, an example of bucket might be the following:
-```
-write:FinanziamentoEntity:2345:budget=5900
-write:FinanziamentoEntity:2345:azienda=Ecord
-```
+
 ### Choose the key
 In a key-value database, the **key** is represented by a string that identifies uniquely a value in the model. In this case, the **values** of the key-value database are related to the values of the **attributes** of entities in the relational model.
 
@@ -223,7 +218,6 @@ An example of bucket is shown below:
 read:MessaggioEntity:147939:testo = Ciao Mario, finanzia il mio progetto
 read:MessaggioEntity:147939:mittente = Tesla
 read:MessaggioEntity:147939:stake = 1000
-
 ```
 ### Sharding
 At this point it is possibile to make another observation: there is no reason to store all of these information together in the same database. In fact the read-information and the write-information are not strong logically correlated and they are requested and inserted from the key-value database in different part of the entire system at different times.
