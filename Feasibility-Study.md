@@ -82,7 +82,7 @@ If it is created a horizontal partition considering only the requests that diffe
 ## Conclusions
 The implementation of a key-value data model in the application could improve the performance of the system due to the advantages listed in the points above.
 
-Specifically, at the clients side, due to high speed performance in write/read of the application, the translating of the data model could improve clients responsiveness.     
+Specifically, at the clients side, due to high speed performance in write/read of the application, the translating of the data model could improve client responsiveness.     
 
 At the server side, creating a key-value cluster could avoid the single point of failure represented by the presence of a single MySQL server, such as network fails. 
 
@@ -93,7 +93,7 @@ In this section there are analyzed the main problems and the proposed solutions 
 We start from doing some considerations on the ER diagram of the database  used in the application and shown in the picture below:
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/ER.png)
 
-The entities of this database are strongly related between themselves. Every relationship's type are "one to many" and there are entity which alone are not very meaningful. This kind of model is not simple to translate to a not-relational one.
+The entities of this database are strongly related between themselves. Every relationship types are "one to many" and there are entity which alone are not very meaningful. This kind of model is not simple to translate to a not-relational one.
 
 The reason of the complexity of doing such a thing is that it is necessary to translate the relationship between all the entities of the relational model in the key-value ones. Due to do this the key-value data model has to provide a very complex structure of the key ( in particular when there are more than one "foreign-key" in the relational model, a case that happens in the database shown before, for example with the entity _Finanziamento_  ).
 
@@ -127,10 +127,10 @@ First of all to guarantee availability it is important that every client is able
 In addition, due to the fact that the system must guarantee both partition protection and availability, it is important to make a **two-phase commit** procedure between the two databases. 
 In fact this implementation avoids the lost of informations if a part of the network fails: all transactions must be performed to the key-value database and than they copied to the MySQL server. In case that MySQL goes offline, the key-value database maintains transactions in memory and must wait that MySQL returns online. In case that key-value database goes offline, instead client must perform all transaction directly to MySQL server.
 
-Since that there is the necessity to maintains a certain level of **consistency** of the datas onthe nodes, it is necessary to provide an update-routine that periodically gets all the updated information from the MySQL server and replace the old-ones in the key-value database.
+Since that there is the necessity to maintains a certain level of **consistency** of the datas on the nodes, it is necessary to provide an update-routine that periodically gets all the updated information from the MySQL server and replace the old-ones in the key-value database.
 
 ## Key-Value database analysis
-Due to the fact that the system has to perform a two-phase commit it is important to understand what informations clients needs to **write** and **reads**. If the key-value database store only this two type of informations (reads-information and writes-informations) the structure of the data-model could be more simply to the relational one.
+Due to the fact that the system has to perform a two-phase commit it is important to understand what informations the clients have to **write** and **reads**. If the key-value database store only this two type of informations (reads-information and writes-informations) the structure of the data-model could be more simply than the relational one.
 
 ### Reads-informations
 It starts from the consideration that the key-value model has to handle only the specific-client-side information that are stored in the relational model. If this kinds of information are extracted from the relational model a new relational model, as shown below, is obtained.
@@ -167,7 +167,7 @@ read:ProgettoEntity:2143:progress=23.3
 read:ProgettoEntity:2143:stake=2300
 ```
 ### Writes-informations
-Every client needs to write only few informations to the server; theses informations are stored by MySQL-server and, in order to make a two-phase commit, are previously stored in the key-value database, so it is important to keep all the informations consistent with the relational model.
+Every client needs to write only few informations to the server; these informations are stored by MySQL-server and, in order to make a two-phase commit, are previously stored in the key-value database, so it is important to keep all the informations consistent with the relational model.
 
 The picture below shows the simplified ER relational model in order to retrieve only the write-client-side information. 
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/er_simply_wr.png)
@@ -276,7 +276,7 @@ MessaggioEntity:32:stake=5400
 MessaggioEntity:32:data= 2019/10/2
 ```
 # Benefits-Cost Analysis 
-The translation between the initial MySQL data model and his software architecture and the new sharded key-value model changes drastically all back-end of the applications. 
+The translation between the initial MySQL data model and its software architecture to the new sharded key-value model changes drastically all back-end of the applications. 
 
 This changes are related to the switch from a simple single-server multi-client architecture to a more complex ones with the presence of one MySQL main-server, a set of key-value sharded cluster for each clients and the clients applications.
 
@@ -288,7 +288,7 @@ The system explained above presents a lot of advantages from the previous ones; 
 
 * **High protection to network fails**: due to the fact that the whole data model is distributed, the lost of a single node deteriorates the performance of the application but does nott invalidate complitely its usage.
 
-Furthermore, this implementation boasts a high level of scalability in terms of clients connected to the server because the insertion of a new client in the network doesn't represent an expensive increase of main-server work.  
+Furthermore, this implementation provides a high level of scalability in terms of clients connected to the server because the insertion of a new client in the network doesn't represent an expensive increase of main-server work.  
 
 The main **disadvantages** about the translation of the model regards the **cost** of this implementation: the system needs to provide a 4-node cluster to each client and the cost of this, given that this new architecture is done to manage an high increase in the number of the client joining the network, could be very high.
 
