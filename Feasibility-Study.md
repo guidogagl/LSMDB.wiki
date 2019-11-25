@@ -258,11 +258,9 @@ FinanziamentoEntity:31:budget=1500
 ```
 In the "delete" shard one may have:
 ```
-MessaggioEntity:25
+MessaggioEntity:25:stake=0
 
-FinanziamentoEntity:2345
-
-ProgettoEntity:29
+ProgettoEntity:29:stake=0
 ```
 In the "read" shard one may have:
 ```
