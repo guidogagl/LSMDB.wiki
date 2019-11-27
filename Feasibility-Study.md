@@ -201,7 +201,7 @@ read:ProgettoEntity:2143:stake=2300
 write:insert:MessaggioEntity:434341:testo = Finanzia il mio progetto
 write:insert:MessaggioEntity:434341:stake = 20000
 write:insert:MessaggioEntity:434341:data = 2019/12/17
-write:insert:MessaggioEntity:434341:destinatario_id=Ecord
+write:insert:MessaggioEntity:434341:destinatario=Ecord
 write:insert:MessaggioEntity:434341:mittente=Tesla
 write:insert:MessaggioEntity:434341:progetto= Abbattiamo le barriere
 
