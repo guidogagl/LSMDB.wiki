@@ -209,7 +209,7 @@ write:delete:ProgettoEntity:132323:budget= 300000
 write:update:FinanziamentoEntity:2345:budget=5900
 write:update:FinanziamentoEntity:2345:azienda=Ecord
 ```
-```
+
 ### Sharding
 At this point it is possibile to make another observation: there is no reason to store all of these information together in the same database. In fact the read-information and the write-information are not strong logically correlated and they are requested and inserted from the key-value database in different part of the entire system at different times.
 
