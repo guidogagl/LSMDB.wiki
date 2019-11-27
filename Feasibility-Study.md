@@ -198,13 +198,11 @@ read:ProgettoEntity:2143:budget= 900000
 read:ProgettoEntity:2143:progress=23.3
 read:ProgettoEntity:2143:stake=2300
 
-write:MessaggioEntity:434341:testo= Finanzia il mio progetto
-write:MessaggioEntity:434341:stake= 20000
-write:MessaggioEntity:434341:data= 2019/12/17
+write:insert:MessaggioEntity:434341:testo = Finanzia il mio progetto
+write:insert:MessaggioEntity:434341:stake = 20000
+write:insert:MessaggioEntity:434341:data = 2019/12/17
 
-write:delete:ProgettoEntity:132323:nome= Ampliamento2.0 
-write:delete:ProgettoEntity:132323:descrizione= ampliare l'ala ovest dell'ospedale
-write:delete:ProgettoEntity:132323:budget= 300000
+write:delete:ProgettoEntity:132323
 
 write:update:FinanziamentoEntity:2345:budget=5900
 write:update:FinanziamentoEntity:2345:azienda=Ecord
@@ -224,13 +222,18 @@ Another advantage of this solution is related to the choice of the key in the ke
 
 So in this case it is possibile to simply eliminate the "read" and "write" keyword inserted in the key before, simplifying the key structure.
 
-Following this though flow it is possible to apply all the considerations done from the read and write informations, with the update, insert and delete ones. In order to do this, it is necessary to create a cluster of 4 shards, such that  every one of them contains its specific information. This method simplifes a lot the key structure of the key-value model, that in this case will became the same for all the shards.
-
-The picture below shows the software architecture of the new system with a cluster of 4 shard.
-![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/fs_sfw_sh2.png)
-
 In the "write" shard one may have:
+```
+insert:MessaggioEntity:434341:testo = Finanzia il mio progetto
+insert:MessaggioEntity:434341:stake = 20000
+insert:MessaggioEntity:434341:data = 2019/12/17
 
+delete:ProgettoEntity:132323
+
+update:FinanziamentoEntity:2345:budget=5900
+update:FinanziamentoEntity:2345:azienda=Ecord
+```
+In the "read" shard one may have:
 ```
 ProgettoEntity:3232:nome=Parigi2019
 ProgettoEntity:3232:descrizione=Andiamo a Parigi
@@ -240,29 +243,27 @@ ProgettoEntity:3232:azienda=Tesla
 MessaggioEntity:12:testo= Necessario finanziamento!
 MessaggioEntity:12:stake=2500
 MessaggioEntity:12:data= 2019/11/14
-```
+``` 
+
+Following this though flow it is possible to apply all the considerations done from the read and write informations, with the update, insert and delete ones. In order to do this, it is necessary to create a cluster of 4 shards, such that  every one of them contains its specific information. This method simplifes a lot the key structure of the key-value model, that in this case will became the same for all the shards.
+
+The picture below shows the software architecture of the new system with a cluster of 4 shard.
+![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/fs_sfw_sh2.png)
+
+
 In the "update" shard one may have:
 ```
 FinanziamentoEntity:15:budget=2300
-
 FinanziamentoEntity:31:budget=1500
 ```
+
 In the "delete" shard one may have:
 ```
-MessaggioEntity:25:stake=0
-
-ProgettoEntity:29:stake=0
+MessaggioEntity:25
 ```
-In the "read" shard one may have:
+In the "insert shard one may have:
 ```
-ProgettoEntity:3232:nome=Roma2019
-ProgettoEntity:3232:descrizione=Andiamo a Roma
-ProgettoEntity:3232:budget=4500
-ProgettoEntity:3232:azienda=Tesla
 
-MessaggioEntity:32:testo= Necessario finanziamento!
-MessaggioEntity:32:stake=5400
-MessaggioEntity:32:data= 2019/10/2
 ```
 # Benefits-Cost Analysis 
 The translation between the initial MySQL data model and its software architecture to the new sharded key-value model changes drastically all back-end of the applications. 
