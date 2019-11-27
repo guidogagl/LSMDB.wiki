@@ -201,11 +201,44 @@ read:ProgettoEntity:2143:stake=2300
 write:insert:MessaggioEntity:434341:testo = Finanzia il mio progetto
 write:insert:MessaggioEntity:434341:stake = 20000
 write:insert:MessaggioEntity:434341:data = 2019/12/17
+write:insert:MessaggioEntity:434341:destinatario_id=Ecord
+write:insert:MessaggioEntity:434341:mittente=Tesla
+write:insert:MessaggioEntity:434341:progetto= Abbattiamo le barriere
+
+write:insert:ProgettoEntity:4343:nome= Chiusura conto
+write:insert:ProgettoEntity:4343:descrizione= Vogliamo chiudere il conto dell'azienda
+write:insert:ProgettoEntity:4343:budget= 900000
+write:insert:ProgettoEntity:4343:progress=23.3
+write:insert:ProgettoEntity:4343:stake=2300
+write:insert:ProgettoEntity:4343:azienda=Ecord
+
+write:insert:FinanziamentoEntity:3232:budget = 4500
+write:insert:FinanziamentoEntity:3232:azienda = GB
+write:insert:FinanziamentoEntity:3232:progetto = NewProject
+
 
 write:delete:ProgettoEntity:132323
 
-write:update:FinanziamentoEntity:2345:budget=5900
-write:update:FinanziamentoEntity:2345:azienda=Ecord
+write:delete:MessaggioEntity:1212
+
+write:delete:FinanziamentoEntity:65
+
+
+write:update:FinanziamentoEntity:2345:budget = 5900
+write:update:FinanziamentoEntity:2345:azienda = Ecord
+write:update:FinanziamentoEntity:2345:progetto = MyProject
+
+write:update:ProgettoEntity:131:nome = MyProject
+write:update:ProgettoEntity:131:descrizione = Voglio portare l'uomo sulla Luna
+write:update:ProgettoEntity:131:budget = 34000
+write:update:ProgettoEntity:131:azienda = Ecord
+
+write:update:MessaggioEntity:545:testo=Finanzia il mio progetto
+write:update:MessaggioEntity:545:progetto= Progetto939
+write:update:MessaggioEntity:545:destinatario=Ecord
+write:update:MessaggioEntity:545:mittente=Tesla
+write:update:MessaggioEntity:545:stake = 4000
+write:update:MessaggioEntity:545:data = 2019/12/24
 ```
 
 ### Sharding
@@ -227,11 +260,41 @@ In the "write" shard one may have:
 insert:MessaggioEntity:434341:testo = Finanzia il mio progetto
 insert:MessaggioEntity:434341:stake = 20000
 insert:MessaggioEntity:434341:data = 2019/12/17
+insert:MessaggioEntity:43431:destinatario=Tesla
+insert:MessaggioEntity:43431:mittente=Ecord
+insert:MessaggioEntity:43431:progetto=MyProject
+
+insert:ProgettoEntity:4343:nome= Chiusura conto
+insert:ProgettoEntity:4343:descrizione= Vogliamo chiudere il conto dell'azienda
+insert:ProgettoEntity:4343:budget= 900000
+insert:ProgettoEntity:4343:progress=23.3
+insert:ProgettoEntity:4343:stake=2300
+insert:ProgettoEntity:4343:azienda=Ecord
+
+insert:FinanziamentoEntity:3232:budget = 4500
+insert:FinanziamentoEntity:3232:azienda = GB
+insert:FinanziamentoEntity:3232:progetto = NewProject
+
 
 delete:ProgettoEntity:132323
+delete:MessaggioEntity:44
+delete:FinanziamentoEntity:342
 
 update:FinanziamentoEntity:2345:budget=5900
 update:FinanziamentoEntity:2345:azienda=Ecord
+update:FinanziamentoEntity:2345:progetto = MyProject
+
+update:ProgettoEntity:131:nome = MyProject
+update:ProgettoEntity:131:descrizione = Voglio portare l'uomo sulla Luna
+update:ProgettoEntity:131:budget = 34000
+update:ProgettoEntity:131:azienda = Ecord
+
+update:MessaggioEntity:545:testo=Finanzia il mio progetto
+update:MessaggioEntity:545:progetto= Progetto939
+update:MessaggioEntity:545:destinatario=Ecord
+update:MessaggioEntity:545:mittente=Tesla
+update:MessaggioEntity:545:stake = 4000
+update:MessaggioEntity:545:data = 2019/12/24
 ```
 In the "read" shard one may have:
 ```
@@ -243,6 +306,16 @@ ProgettoEntity:3232:azienda=Tesla
 MessaggioEntity:12:testo= Necessario finanziamento!
 MessaggioEntity:12:stake=2500
 MessaggioEntity:12:data= 2019/11/14
+MessaggioEntity:12:destinatario=Tesla
+MessaggioEntity12:mittente=Ecord
+MessaggioEntity:12:progetto= MyProject
+
+
+AziendaEntity:Tesla:password=Tesla
+AziendaEntity:Tesla:urlLogo=https://it.wikipedia.org/wiki/Tesla_(azienda)#/media/File:Tesla_Motors.svg
+AziendaEntity:Tesla:urlSito=www.tesla.com
+AziendaEntity:Tesla:indirizzo= Via Ripafratta 13, Abbasanta
+AziendaEntity:Tesla:cap= 09071
 ``` 
 
 Following this though flow it is possible to apply all the considerations done from the read and write informations, with the update, insert and delete ones. In order to do this, it is necessary to create a cluster of 4 shards, such that  every one of them contains its specific information. This method simplifes a lot the key structure of the key-value model, that in this case will became the same for all the shards.
