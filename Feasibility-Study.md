@@ -200,6 +200,7 @@ read:ProgettoEntity:2143:descrizione= Ampliamento ala ovest ambulatorio 14 Abbas
 read:ProgettoEntity:2143:budget= 900000
 read:ProgettoEntity:2143:progress=23.3
 read:ProgettoEntity:2143:stake=2300
+read:ProgettoEntity:2143:azienda=Ecord
 
 write:insert:MessaggioEntity:434341:testo = Finanzia il mio progetto
 write:insert:MessaggioEntity:434341:stake = 20000
@@ -235,6 +236,8 @@ write:update:ProgettoEntity:131:nome = MyProject
 write:update:ProgettoEntity:131:descrizione = Voglio portare l'uomo sulla Luna
 write:update:ProgettoEntity:131:budget = 34000
 write:update:ProgettoEntity:131:azienda = Ecord
+write:insert:ProgettoEntity:131:progress=23.3
+write:insert:ProgettoEntity:131:stake=2300
 
 write:update:MessaggioEntity:545:testo=Finanzia il mio progetto
 write:update:MessaggioEntity:545:progetto= Progetto939
@@ -293,6 +296,9 @@ update:ProgettoEntity:131:nome = MyProject
 update:ProgettoEntity:131:descrizione = Voglio portare l'uomo sulla Luna
 update:ProgettoEntity:131:budget = 34000
 update:ProgettoEntity:131:azienda = Ecord
+update:ProgettoEntity:131:progress=54.3
+update:ProgettoEntity:4343:stake=3400
+
 
 update:MessaggioEntity:545:testo=Finanzia il mio progetto
 update:MessaggioEntity:545:progetto= Progetto939
@@ -307,6 +313,8 @@ ProgettoEntity:3232:nome=Parigi2019
 ProgettoEntity:3232:descrizione=Andiamo a Parigi
 ProgettoEntity:3232:budget=32400
 ProgettoEntity:3232:azienda=Tesla
+ProgettoEntity:3232:progress=23.3
+ProgettoEntity:3232:stake=2300
 
 MessaggioEntity:12:testo= Necessario finanziamento!
 MessaggioEntity:12:stake=2500
@@ -335,6 +343,8 @@ ProgettoEntity:3232:nome=Parigi2019
 ProgettoEntity:3232:descrizione=Andiamo a Parigi
 ProgettoEntity:3232:budget=32400
 ProgettoEntity:3232:azienda=Tesla
+ProgettoEntity:3232:progress=23.3
+ProgettoEntity:3232:stake=2300
 
 MessaggioEntity:12:testo= Necessario finanziamento!
 MessaggioEntity:12:stake=2500
@@ -361,6 +371,8 @@ ProgettoEntity:43:nome=Parigi2019
 ProgettoEntity:43:descrizione=Andiamo a Parigi
 ProgettoEntity:43:budget=32400
 ProgettoEntity:43:azienda=Tesla
+ProgettoEntity:43:progress=2.89
+ProgettoEntity:43:stake=1000
 
 MessaggioEntity:65:testo= Necessario finanziamento!
 MessaggioEntity:65:stake=2500
@@ -388,6 +400,9 @@ ProgettoEntity:56:nome=WorldWideShut
 ProgettoEntity:43:descrizione= Let us close the Internet
 ProgettoEntity:43:budget=54400
 ProgettoEntity:43:azienda=MyFirm
+ProgettoEntity:43:progress=59
+ProgettoEntity:43:stake=2300
+
 
 MessaggioEntity:65:testo= Necessario finanziamento!
 MessaggioEntity:65:stake=4300
