@@ -191,6 +191,9 @@ read:AziendaEntity:Tesla:cap= 09071
 read:MessaggioEntity:213:testo= Per favore finanziami!
 read:MessaggioEntity:213:stake=2000
 read:MessaggioEntity:213:data= 2019/12/23
+read:MessaggioEntity:213:destinatario=Ecord
+read:MessaggioEntity:213:mittente=Tesla
+read:MessaggioEntity:213:progetto= Abbattiamo le barriere
 
 read:ProgettoEntity:2143:nome= Ampliamento ala ovest
 read:ProgettoEntity:2143:descrizione= Ampliamento ala ovest ambulatorio 14 Abbasanta Centro
