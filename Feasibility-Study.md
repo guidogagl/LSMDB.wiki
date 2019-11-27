@@ -147,25 +147,6 @@ Every client needs to read specific informations obtained by querying the MySQL 
 
 An example of the bucket is shown below:
 
-```
-read:AziendaEntity:Tesla:password=Tesla
-read:AziendaEntity:Tesla:urlLogo=https://it.wikipedia.org/wiki/Tesla_(azienda)#/media/File:Tesla_Motors.svg
-read:AziendaEntity:Tesla:urlSito=www.tesla.com
-read:AziendaEntity:Tesla:indirizzo= Via Ripafratta 13, Abbasanta
-read:AziendaEntity:Tesla:cap= 09071
-
-
-read:MessaggioEntity:213:testo= Per favore finanziami!
-read:MessaggioEntity:213:stake=2000
-read:MessaggioEntity:213:data= 2019/12/23
-
-
-read:ProgettoEntity:2143:nome= Ampliamento ala ovest
-read:ProgettoEntity:2143:descrizione= Ampliamento ala ovest ambulatorio 14 Abbasanta Centro
-read:ProgettoEntity:2143:budget= 900000
-read:ProgettoEntity:2143:progress=23.3
-read:ProgettoEntity:2143:stake=2300
-```
 ### Writes-informations
 Every client needs to write only few informations to the server; these informations are stored by MySQL-server and, in order to make a two-phase commit, are previously stored in the key-value database, so it is important to keep all the informations consistent with the relational model.
 
@@ -187,21 +168,6 @@ In order to do this the key-value database must store additional information: fo
 Let us note that for logical and consistency reasons, agencies are to be inserted - and thus _written_ - directly in the MySQL database.
 An example of bucket might be the following:
 
-```
-write:MessaggioEntity:434341:testo= Finanzia il mio progetto
-write:MessaggioEntity:434341:stake= 20000
-write:MessaggioEntity:434341:data= 2019/12/17
-
-
-write:delete:ProgettoEntity:132323:nome= Ampliamento2.0 
-write:delete:ProgettoEntity:132323:descrizione= ampliare l'ala ovest dell'ospedale
-write:delete:ProgettoEntity:132323:budget= 300000
-
-
-write:update:FinanziamentoEntity:2345:budget=5900
-write:update:FinanziamentoEntity:2345:azienda=Ecord
-```
-
 ### Choose the key
 In a key-value database, the **key** is represented by a string that identifies uniquely a value in the model. In this case, the **values** of the key-value database are related to the values of the **attributes** of entities in the relational model.
 
@@ -214,10 +180,35 @@ Then, if the information is related to a **write** operation it is important to 
 Finally the key must show the **entity** related to the information stored, the **primary-key** that identifies the row of the relational model related to the information and, at the end, the name of the attribute of the relational model related to the information stored.
 
 An example of bucket is shown below:
+
 ```
-read:MessaggioEntity:147939:testo = Ciao Mario, finanzia il mio progetto
-read:MessaggioEntity:147939:mittente = Tesla
-read:MessaggioEntity:147939:stake = 1000
+read:AziendaEntity:Tesla:password=Tesla
+read:AziendaEntity:Tesla:urlLogo=https://it.wikipedia.org/wiki/Tesla_(azienda)#/media/File:Tesla_Motors.svg
+read:AziendaEntity:Tesla:urlSito=www.tesla.com
+read:AziendaEntity:Tesla:indirizzo= Via Ripafratta 13, Abbasanta
+read:AziendaEntity:Tesla:cap= 09071
+
+read:MessaggioEntity:213:testo= Per favore finanziami!
+read:MessaggioEntity:213:stake=2000
+read:MessaggioEntity:213:data= 2019/12/23
+
+read:ProgettoEntity:2143:nome= Ampliamento ala ovest
+read:ProgettoEntity:2143:descrizione= Ampliamento ala ovest ambulatorio 14 Abbasanta Centro
+read:ProgettoEntity:2143:budget= 900000
+read:ProgettoEntity:2143:progress=23.3
+read:ProgettoEntity:2143:stake=2300
+
+write:MessaggioEntity:434341:testo= Finanzia il mio progetto
+write:MessaggioEntity:434341:stake= 20000
+write:MessaggioEntity:434341:data= 2019/12/17
+
+write:delete:ProgettoEntity:132323:nome= Ampliamento2.0 
+write:delete:ProgettoEntity:132323:descrizione= ampliare l'ala ovest dell'ospedale
+write:delete:ProgettoEntity:132323:budget= 300000
+
+write:update:FinanziamentoEntity:2345:budget=5900
+write:update:FinanziamentoEntity:2345:azienda=Ecord
+```
 ```
 ### Sharding
 At this point it is possibile to make another observation: there is no reason to store all of these information together in the same database. In fact the read-information and the write-information are not strong logically correlated and they are requested and inserted from the key-value database in different part of the entire system at different times.
