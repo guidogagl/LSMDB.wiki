@@ -325,20 +325,73 @@ Following this though flow it is possible to apply all the considerations done f
 The picture below shows the software architecture of the new system with a cluster of 4 shard.
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/fs_sfw_sh2.png)
 
+In the "read" shard one may have:
+
+```
+ProgettoEntity:3232:nome=Parigi2019
+ProgettoEntity:3232:descrizione=Andiamo a Parigi
+ProgettoEntity:3232:budget=32400
+ProgettoEntity:3232:azienda=Tesla
+
+MessaggioEntity:12:testo= Necessario finanziamento!
+MessaggioEntity:12:stake=2500
+MessaggioEntity:12:data= 2019/11/14
+MessaggioEntity:12:destinatario=Tesla
+MessaggioEntity12:mittente=Ecord
+MessaggioEntity:12:progetto= MyProject
+
+AziendaEntity:Tesla:password=Tesla
+AziendaEntity:Tesla:urlLogo=https://it.wikipedia.org/wiki/Tesla_(azienda)#/media/File:Tesla_Motors.svg
+AziendaEntity:Tesla:urlSito=www.tesla.com
+AziendaEntity:Tesla:indirizzo= Via Ripafratta 13, Abbasanta
+AziendaEntity:Tesla:cap= 09071
+
+```
 
 In the "update" shard one may have:
 ```
 FinanziamentoEntity:15:budget=2300
-FinanziamentoEntity:31:budget=1500
+FinanziamentoEntity:15:progetto=MyProject
+FinanziamentoEntity:15:azienda=Ecord
+
+ProgettoEntity:43:nome=Parigi2019
+ProgettoEntity:43:descrizione=Andiamo a Parigi
+ProgettoEntity:43:budget=32400
+ProgettoEntity:43:azienda=Tesla
+
+MessaggioEntity:65:testo= Necessario finanziamento!
+MessaggioEntity:65:stake=2500
+MessaggioEntity:65:data= 2019/11/14
+MessaggioEntity:65:destinatario=Tesla
+MessaggioEntity:65:mittente=Ecord
+MessaggioEntity:65:progetto= MyProject
 ```
 
 In the "delete" shard one may have:
 ```
 MessaggioEntity:25
+
+ProgettoEntity:43
+
+FinanziamentoEntity:57
 ```
 In the "insert shard one may have:
 ```
+FinanziamentoEntity:43:budget=5600
+FinanziamentoEntity:43:progetto=MyProject
+FinanziamentoEntity:43:azienda=Tesla
 
+ProgettoEntity:56:nome=WorldWideShut
+ProgettoEntity:43:descrizione= Let us close the Internet
+ProgettoEntity:43:budget=54400
+ProgettoEntity:43:azienda=MyFirm
+
+MessaggioEntity:65:testo= Necessario finanziamento!
+MessaggioEntity:65:stake=4300
+MessaggioEntity:65:data= 2019/10/14
+MessaggioEntity:65:destinatario=Tesla
+MessaggioEntity:65:mittente=Ecord
+MessaggioEntity:65:progetto= TheProject
 ```
 # Benefits-Cost Analysis 
 The translation between the initial MySQL data model and its software architecture to the new sharded key-value model changes drastically all back-end of the applications. 
