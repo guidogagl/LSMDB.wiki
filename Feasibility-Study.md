@@ -277,7 +277,9 @@ insert:FinanziamentoEntity:3232:progetto = NewProject
 
 
 delete:ProgettoEntity:132323
+
 delete:MessaggioEntity:44
+
 delete:FinanziamentoEntity:342
 
 update:FinanziamentoEntity:2345:budget=5900
