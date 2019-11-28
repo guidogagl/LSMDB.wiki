@@ -114,10 +114,13 @@ The routine that perform the two-phase commit will get the EntityName and the id
 - **readAllEntity(String cache,String entityName)**:List<Vector<String>> return all the values belonging to a certain type of entity in a shard 
 
 ### DepositoDatiLevelDb
-DepositoDatiLevelDb extends the DepositoDati class of the jpaConnect package. Using this method the class is able to communicate with both MySQL-Server and key-value shards using respectively the _Connect_ classes in the jpaConnect and levelDbConnect package. This is made to allow the routines that perform the two-phase commit to handle both connection using an unique object.
+DepositoDatiLevelDb extends the DepositoDati class of the jpaConnect package. Using this method the class is able to communicate with both MySQL-Server and key-value shards using respectively the _Connect_ classes in the jpaConnect and levelDbConnect package. This is made to allow the routines that perform the two-phase commit to handle both connection using unique object.
 
 DepositoDatiLevelDb provides a set of application-dependent methods to interact with one of the shard.The classic method consists on ordering the values passed as arguments in the same way of their relative attributes, execute one of the functions provided by the Connect class and then, if needed, return the results in a way that can be interpretable by the class that called the function.
 
+Every time a new DepositoDatiLevelDb object is constructed, a new Connect-object is created and are created even vectors that contains strings of all the attribute's names of the entities stored in the key-value databases.
+
+When it is called a DepositoDatiLevelDb methods for retrieving values from key-value databases, the class perform always the same paradigma, consisting on control if the connection with the key-value-database is open,    
 **Private attributes**
 
 - **conn:Connection**=null
