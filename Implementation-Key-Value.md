@@ -1,4 +1,4 @@
-**Key-Value implementation**
+# Key-Value implementation
 
 ![SoftwareArchitectureDiagram](https://github.com/guidogagl/LSMDB/blob/master/img/softwareArchitectureKVMulti.png)
 
@@ -10,8 +10,11 @@ The handle of the shards-key-value-database is performed using the following **p
 * **lvDbConnect**: This package represent the back-end of the application and provides the system to connect himself to the leveldb databases and perform action on them.
 * **applicationMiddle**: The Gestore class in this package provides routines to handle the two-phase commit method introduced in the feasibility study.
 
-First of all let's to explore the lvDbConnect packaged, which is formed by two classes: _Connect_ and _DepositoDatiLevelDb_.
-1) **Connect**
+First of all lets to explore **lvDbConnect package**, which is formed by two classes: _Connect_ and _DepositoDatiLevelDb_.
+
+## lvDbConnect
+
+### **Connect**
 
 The Connect class has the purpose of hiding to the DepositoDatiLevelDb any information related
 to the connection with the shards forming the horizontal partition of the data in the database, so
@@ -79,14 +82,24 @@ try {
        // connection close
     }
 ```
-It is used a batch to perform a write operation on the key-value database because it is important to maintains consistency from the entities stored in the key-value database with the ones stored in the MySQL server. If a entity does not contains all the attributes that are necessary to store it in the relational model it is not possibile copy it in the main server, so it is better that the entity is not stored even in the key-value database ( operation failed ).
+It is used a batch to perform a write operation on the key-value database because it is important to maintains consistency from the entities stored in the key-value database with the ones stored in the MySQL server. If entity does not contains all the attributes that are necessary to store it in the relational model it is not possibile copy it in the main server, so it is better that the entity is not stored even in the key-value database ( operation failed ).
 
-Private attributes
+Note that every write's operations in the key-value model is performed in the same way, independently on which shard it is looking for. The key-structure of the key-value database is always the same in every database, but the delete-shard in the feasibility study was implemented using the structure:
+```
+EntityName:id
+```
+In this implementation even the delete shard maintains the same structure of the other shards in order to unify the write and search methods for every of them. So the structure used in for the delete-shard is
+```
+EntityName:id:oneAttribute = attributeValue
+```
+The routine that perform the two-phase commit will get the EntityName and the id of the object, that the user want to delete in the relational model, from the delete-shard and it will not consider the attribute name and value. 
+
+**Private attributes:**
 
 - **option:Option** = new Option() 
 - **db:Db**=null 
 
-Public Methods
+**Public Methods**
 
 - **isSetup()**:Boolean - checks wheter the connection to one of the shards was succesfull or not 
 - **Connect()**:void create the default connection with the read shard 
@@ -100,14 +113,10 @@ Public Methods
 - **readEntity(String cache,String entityName,String primaryKey)**:List<Vector<String>> - return a list of all the values belonging to the specified entity in a shard 
 - **readAllEntity(String cache,String entityName)**:List<Vector<String>> return all the values belonging to a certain type of entity in a shard 
 
+### DepositoDatiLevelDb
+DepositoDatiLevelDb extends the DepositoDati class of the jpaConnect package. Using this method the class is able to communicate with both MySQL-Server and key-value shards using respectively the _Connect_ classes in the jpaConnect and levelDbConnect package. This is made to allow the routines that perform the two-phase commit to handle both connection using an unique object.
 
-
-2)**DepositoDatiLevelDb**
-
-
-DepositoDatiLevelDb provides a set of application-dependent methods to interact with one of the shard.The classic method consists on
-ordering the values passed as arguments in the same way of their relative attributes, execute one of the functions provided by the Connect class
-and then, if needed, return the results in a way that can be interpretable by the class that called the function
+DepositoDatiLevelDb provides a set of application-dependent methods to interact with one of the shard.The classic method consists on ordering the values passed as arguments in the same way of their relative attributes, execute one of the functions provided by the Connect class and then, if needed, return the results in a way that can be interpretable by the class that called the function.
 
 **Private attributes**
 
