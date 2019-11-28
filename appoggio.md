@@ -1,11 +1,11 @@
-## Design entities
+# Design entities
 
-# Entities in the system
+## Entities in the system
 Analyzing the lifecycle of our application and its use cases, one may identify the following as the most poignant components of the system:
-* **Azienda**: it represents the agencies using the application and interacting in the network.
-* **Progetto**: it represents the projects created by one agency and  which the network of companies can fund.
-* **Finanziamento**: it represents the share given to a specific project by an agency.
-* **Messaggio**: it is a communication containing a funding request for a specific project which one agency sends to another one; this request may be either accepted or discarded.
+* **Azienda**: it represents the _agencies_ using the application and interacting in the network.
+* **Progetto**: it represents the _projects_ created by one agency and  which the network of companies can fund.
+* **Finanziamento**: it represents the _fundings_ given to a specific project by an agency.
+* **Messaggio**: it represents the _messages_ containing a funding request for a specific project which one agency sends to another one; this request may be either accepted or discarded.
 
 These elements are intertwined by some relationships:
 
@@ -13,7 +13,7 @@ These elements are intertwined by some relationships:
 * Each _message_ is related to a _couple_ of agencies, one that sends the message and one that receives it. Each agency may send and receive many messages (or even none). Moreover, each message is related to one and only one specific project, while a project may have many (or no) messages about itself.
 * Each _funding_ is presented by one agency with respect to one project. Each agency may present (or not) one or more fundings for a specific project, which in return may be financed by different agencies, as well as not having any funding.
 
-# Translation to Java model
+## Translation to Java model
 
 
 An Entity in JPA represents a table that is saved into the database and each instance of an Entity represents a row of that table. 
@@ -24,15 +24,8 @@ The implementation of JPA has led  to the writing of four different JPA Entities
 In the FinancingEntity class you can find a foreign key that refers to the primary key of the 'progetto' table. In this case there are situations, when you want to access a project, in which you are not interested in the funding made on it. For this reason we prefer to make an additional call to the 'funding' table in the database, using the project_id field, when we want to go back to the funding for the specified project, rather than maintaing in the memory the list of funding for each project. 
 
 **1) AgenziaEntity**
-Class _AziendaEntity_ represents the table _Azienda_ in the database.
-Logically, its features are:
-
-- **nomeAzienda** - each company is supposed to have a different name.
-- **cap**
-- **indirizzo** 
-- **password** 
-- **urlLogo** - represents the reference (relative or absolute) to the company logo that is displayed in the application.
-- **urlSito** - represents the reference to the company's website.
+Class _AziendaEntity_ represents the agencies interacting in the network.
+Each agency should have a unique business name and upon registration it should provide, other than a password, its physical contact information (address and ZIP code) as well as Web identification data (its website and a visual logo).
 
 In the Java code, this is translated to the following:
 
@@ -86,13 +79,7 @@ _Getter_ and _setter_ methods are specified for each and every attribute, for re
 **2)ProgettoEntity**
 
 The entity corresponds to table _progetto_ in the database, that is to a project presented by a company belonging to the _azienda_ table. 
-From a logical point of view, its features are:
-
-- **id** -  uniquely identifies the project in the database
-- **budget** - sum of money that the company that creates the project wants to obtain through the application to finance the entire project.
-- **descrizione** - description of the project
-- **nome** - name of the project. It is assigned by the company that creates it ( there may be several projects with the same name )
-- **azienda_id** - name (companyName) of the company that created the project.
+From a logical point of view, each project should be uniquely identified by an id; in a human-friendly modelisation, a natural-language comprehensible name is provided, as well as a description of its aims. The agency presenting is specified, as well as the budget to be matched in the network.
 
 As what regards the intertwining between a project and its agency, in ProgettoEntity the @ManyToOne annotation allows the creation a foreign key related to the primary key of the 'azienda' table, so as to translate the relationship 1:N between the tables 'azienda' and 'progetto'.
 In this case we have decided to use a unidirectional relationship to avoid having to create, within AziendaEntity, a list containing all the projects created by the company. For our purposes, in fact, every time we want to get all the information about a company, we are not also interested in getting the list of projects created by it. 
@@ -145,11 +132,7 @@ One may note that there is not need to keep the list of all messages sent for ea
 **3) FinanziamentoEntity**
 
 Class _FinanziamentoEntity_ represents the funding.
-Its features are:
-- **id** -  uniquely identifies the funding.
-- **budget** - amount of money that the financing company has decided to invest in the financed project.
-- **azienda** - name (nameCompany) of the company that created the financing.
-- **progetto** - identification ( id ) of the project to be financed
+Each funding should be identified by a unique id. The agency presenting it, the project to which it is devolded and its entity (that is, the actual amount of the share) should be specified.
 
 This is translated to the following Java code:
 Its private attributes, drawn from the fields of the corresponding table, are:
@@ -198,18 +181,7 @@ In the cycle of life of the application there are situations, when the user may 
 
 **4) MessaggioEntity**
 
-Class _MessaggioEntity_ contains information regarding the messages sent in the network, that is the text, the stake requested, the sender and the receiver, the project it refers to and the date in which the message was sent. 
-Its main features are:
-
-   * id -  uniquely identifies the message in the database.
-   * mittente - name of the company (companyName) that writes (creates) the message.
-   * destinatario - name of the company (companyName) receiving the message.
-   * progetto - identification ( id ) of the project for which you intend to apply for funding through the message.
-   *  testo - description of the message
-   *  stake - the amount of money required to finance the project that is the subject of the message.
-   *  data - date the message was sent.
-
-
+Class _MessaggioEntity_ contains information regarding the messages sent in the network, that is the text, the stake requested, the sender and the receiver, the project it refers to and the date in which the message was sent. It should be identified univocally by a numerical id.
 
 Which translates to the following private attributes:
 ```
@@ -253,11 +225,50 @@ The usual getter and setter methods are provided.
 
 Let us note that with regard to the messages received from each company, to get the list, we should still access the database and get, in addition to the desired list, all the other information about the company (useless for updating the table Message Table). So we prefer to access the database, using the name of the company that has logged in, rather than bring with us unnecessary information and update it constantly.
 
+## SQL modelization
 
-
+From the syntax of the JPA implementation of the entities, it is quite natural to extrapolate the scheme of the corresponding ER scheme from the system at hand:
 
 ![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/ER.png)
 
+Feature analysis brings to define the following keys for each table:
 
+**1) Agenzia**
+
+- **nomeAzienda** - each company is supposed to have a different name.
+- **cap**
+- **indirizzo** 
+- **password** 
+- **urlLogo** - represents the reference (relative or absolute) to the company logo that is displayed in the application.
+- **urlSito** - represents the reference to the company's website.
+
+**2) Progetto**
+- **id** -  primary key, uniquely identifies the project in the database
+- **budget** - sum of money that the company that creates the project wants to obtain through the application to finance the entire project.
+- **descrizione** - description of the project
+- **nome** - name of the project. It is assigned by the company that creates it ( there may be several projects with the same name )
+- **azienda_id** - name (companyName) of the company that created the project. It is a _foreign key_.
+
+**3) FinanziamentoEntity**
+
+- **id** -  primary key, uniquely identifies the funding.
+- **budget** - amount of money that the financing company has decided to invest in the financed project.
+- **azienda** - name (nameCompany) of the company that created the financing. It is a foreign key.
+- **progetto** - identification ( id ) of the project to be financed. It is a foreign key.
+
+**4) FinanziamentoEntity**
+
+   * id -  primary key, uniquely identifies the message in the database.
+   * mittente - name of the agency (companyName) that writes (creates) the message. It is a foreign key.
+   * destinatario - name of the company (companyName) receiving the message. It is a foreign key.
+   * progetto - identification ( id ) of the project for which you intend to apply for funding through the message. It is a foreign key.
+   *  testo - textual description of the message
+   *  stake - the amount of money required to finance the project that is the subject of the message.
+   *  data - date the message was sent.
+
+
+Which, after carefully anaklysing, the features analysed above for each _table_, brings us to this JPA-oriented implementation:
+
+![JPA ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/JPA_ER_Diagram.png)
 
 
