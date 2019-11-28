@@ -27,7 +27,7 @@ In the FinancingEntity class you can find a foreign key that refers to the prima
 Class _AziendaEntity_ represents the table _Azienda_ in the database.
 Logically, its features are:
 
-- **nomeAzienda** - primary key, each company is supposed to have a different name.
+- **nomeAzienda** - each company is supposed to have a different name.
 - **cap**
 - **indirizzo** 
 - **password** 
@@ -88,7 +88,7 @@ _Getter_ and _setter_ methods are specified for each and every attribute, for re
 The entity corresponds to table _progetto_ in the database, that is to a project presented by a company belonging to the _azienda_ table. 
 From a logical point of view, its features are:
 
-- **id** - primary key, uniquely identifies the project in the database
+- **id** -  uniquely identifies the project in the database
 - **budget** - sum of money that the company that creates the project wants to obtain through the application to finance the entire project.
 - **descrizione** - description of the project
 - **nome** - name of the project. It is assigned by the company that creates it ( there may be several projects with the same name )
@@ -146,7 +146,7 @@ One may note that there is not need to keep the list of all messages sent for ea
 
 Class _FinanziamentoEntity_ represents the funding.
 Its features are:
-- **id** - primary key, uniquely identifies the funding in the database.
+- **id** -  uniquely identifies the funding.
 - **budget** - amount of money that the financing company has decided to invest in the financed project.
 - **azienda** - name (nameCompany) of the company that created the financing.
 - **progetto** - identification ( id ) of the project to be financed
@@ -200,6 +200,14 @@ In the cycle of life of the application there are situations, when the user may 
 
 Class _MessaggioEntity_ contains information regarding the messages sent in the network, that is the text, the stake requested, the sender and the receiver, the project it refers to and the date in which the message was sent. 
 Its main features are:
+
+   * id -  uniquely identifies the message in the database.
+   * mittente - name of the company (companyName) that writes (creates) the message.
+   * destinatario - name of the company (companyName) receiving the message.
+   * progetto - identification ( id ) of the project for which you intend to apply for funding through the message.
+   *  testo - description of the message
+   *  stake - the amount of money required to finance the project that is the subject of the message.
+   *  data - date the message was sent.
 
 
 
