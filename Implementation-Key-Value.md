@@ -2,98 +2,84 @@
 
 ![SoftwareArchitectureDiagram](https://github.com/guidogagl/LSMDB/blob/master/img/softwareArchitectureKVMulti.png)
 
-As explained in the feasibility study, we have decided to entirely translate our relational model into a key-value one  . The buckets of key-value data will be stored on the client-side in a shard-cluster and constantly updated from a routine executed by the Gestore class.
+As explained in the feasibility study, in this project it is decided to entirely translate the relational model into a key-value one. The bucket of key-value data will be stored on the client-side and it is implemented by the use of 4 shard, constantly updated from a routine executed by the Gestore class.
 
-The classes are implemented using the Java programming language
+The classes are implemented using the Java programming language and the key-value databases are implemented using the [leveldb library ported in the Java programming language.](https://github.com/dain/leveldb).
 
-The two classes of the lvDbConnect are Connect and DepositoDatiLevelDb
+The handle of the shards-key-value-database is performed using the following **packages**.
+* **lvDbConnect**: This package represent the back-end of the application and provides the system to connect himself to the leveldb databases and perform action on them.
+* **applicationMiddle**: The Gestore class in this package provides routines to handle the two-phase commit method introduced in the feasibility study.
 
+First of all let's to explore the lvDbConnect packaged, which is formed by two classes: _Connect_ and _DepositoDatiLevelDb_.
 1) **Connect**
 
 The Connect class has the purpose of hiding to the DepositoDatiLevelDb any information related
-to the connection with the shards forming the horizontal partition of the data in the database,so
+to the connection with the shards forming the horizontal partition of the data in the database, so
 this class realizes the lower back-end level of the application.
-The class provides a public function allowing,depending on the name specified in the argument,
+
+The connection and the creation between and of one specific shard is performed simply "opening" the connection to a specific file with the _createIfMissing_ option setted up.
+
+```
+options.createIfMissing(true);
+try {
+    db =  factory.open( new File("key-value-database-name"), options);
+    } catch (IOException e) {
+     // handle exception, then
+     db = null;
+    }
+```
+
+The class provides a public function allowing, depending on the name specified in the argument,
 to switch from one shard to another one, where it will be executed the action.
 
 ```
-
 this.close();
-    	if(str.equals("read")){
-    		 options.createIfMissing(true);
-    	        try {
-    	            db =  factory.open( new File("levelDbStore"), options);
-    	        } catch (IOException e) {
-    	            e.printStackTrace();
-    	            db = null;
-    	        }
-    	}
-    	else if(str.equals("delete")) 
-    	{
-    		options.createIfMissing(true);
-	        try 
-	        {
-	            db =  factory.open( new File("levelDbDeleteStore"), options);
-	        } catch (IOException e) 
-	        {
-	            e.printStackTrace();
-	            db = null;
-	        }
-    	}
-    	else if(str.equals("insert"))
-    	{
-    		options.createIfMissing(true);
-	        try {
-	            db =  factory.open( new File("levelDbInsertStore"), options);
-	        } catch (IOException e) {
-	            e.printStackTrace();
-	            db = null;
-	        }
-    	}
-    	else if(str.equals("update")) 
-    	{
-    		options.createIfMissing(true);
-	        try {
-	            db =  factory.open( new File("levelDbUpdateStore"), options);
-	        } catch (IOException e) {
-	            e.printStackTrace();
-	            db = null;
-	        }
-    	}
-
+    if(str.equals("read"))
+        // connect to "read-shard"	   	    
+    else if(str.equals("delete")) 
+    	// connect to "delete-shard"
+    else if(str.equals("insert"))
+       // connect to "insert-shard"	
+    else if(str.equals("update")) 
+       // connect to "update-shard"
 ```
-
 This function is part of the paradigm used for all the other functions defined in the class:
 change the connection, execute the operation, close the connection.
 
-example
+The code below shows an example of this paradigm.
+``` 
+   this.changeConnection(cache);
+   try{
+      // perform operations
 
+   } catch (Exception e ){
+      // handle exception
+
+   } finally {
+     // close operations and connection
+
+     this.close();     	
+   }
 ```
 
-this.changeConnection(cache);
-    	
-        WriteBatch batch = db.createWriteBatch();
-        String primaryKey = entityName + ":" + values.get(0);
-
-        try {
-            for( int i = 1; i < attributes.size() ; i++){
-                String key = primaryKey + ":" + attributes.get(i);
-                batch.put( bytes(key), bytes(values.get(i)));
-            }
-            db.write(batch);
-        } catch (Exception e ){
-            e.printStackTrace();
-        } finally {
-        	try {
-        		batch.close();
-        		this.close();
-        	}catch(IOException e) {
-        		e.printStackTrace();
-        	}
-        }
-
-
+When the _Connect's_ methods try to write on the key-value databases, they use the key-structure explained in the feasibility study, in order to do so the algorithm used is explained above:
+``` 
+WriteBatch batch = db.createWriteBatch();
+String primaryKey = entityName + ":" + values.get(0);
+try {
+    for( int i = 1; i < attributes.size() ; i++){
+        String key = primaryKey + ":" + attributes.get(i);
+        batch.put( bytes(key), bytes(values.get(i)));
+    }
+    db.write(batch);
+    } catch (Exception e ){
+       // handle exception       
+    } finally {
+       // batch close
+       // connection close
+    }
 ```
+It is used a batch to perform a write operation on the key-value database because it is important to maintains consistency from the entities stored in the key-value database with the ones stored in the MySQL server. If a entity does not contains all the attributes that are necessary to store it in the relational model it is not possibile copy it in the main server, so it is better that the entity is not stored even in the key-value database ( operation failed ).
 
 Private attributes
 
