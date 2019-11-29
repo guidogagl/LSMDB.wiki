@@ -113,9 +113,7 @@ The routine that perform the two-phase commit will get the EntityName and the id
 - **readEntity(String cache,String entityName,String primaryKey)**:List<Vector<String>> - return a list of all the values belonging to the specified entity in a shard 
 - **readAllEntity(String cache,String entityName)**:List<Vector<String>> return all the values belonging to a certain type of entity in a shard. 
 
-
-### DepositoDatiLevelDb
-
+### DepositoDatiLevelDb
 DepositoDatiLevelDb extends the DepositoDati class of the jpaConnect package. Using this method the class is able to communicate with both MySQL-Server and key-value shards using respectively the _Connect_ classes in the jpaConnect and levelDbConnect package. This is made to allow the routines that perform the two-phase commit to handle both connection using unique object.
 
 DepositoDatiLevelDb provides a set of application-dependent methods to interact with one of the shard.The classic method consists on ordering the values passed as arguments in the same way of their relative attributes, execute one of the functions provided by the Connect class and then, if needed, return the results in a way that can be interpretable by the class that called the function.
@@ -168,7 +166,7 @@ In order to solve the point 1 problem, it is assumed that there are no rows with
 - **routinesInExecution:boolean**=false 
 
 
-Public methods
+**Public methods**
 
 - **createConnection()**:Boolean - it checks whether the connection to the database was successful or not
 - **getEntityFromLevelDb(String EntityName, String entityID )**:Vector<String> - returns the list of instances present in the read shard with the value of Entity name and Primary Key equal to those specified as a function parameter
@@ -207,9 +205,9 @@ Public methods
 - **deleteEntitiesInMySql(String agencyName)**:void - retrive from the delete shard all the entities that must be deleted from the mysql db
 
 
-**Gestore**
+### Gestore
 
-The class Gestore has the purpose of creating a "scheduler" that will execute the routine of data exchange from shards to database and viceversa,and then update the messages table,projects table and agencies box, every 30 seconds
+The class Gestore has the purpose of creating a "scheduler" that will execute the routine of data exchange from shards to database and viceversa, then the routine has to update the messages table, projects table and agencies box, every 30 seconds
 
 Private attributes:
 
@@ -224,7 +222,7 @@ Private attributes:
 - **KV_active:Boolean**
 
 
-Public methods
+**Public methods**
 
 - **Gestore(DepositoDatiLevelDb d,TableProjects tp,TableMessage tm,ChoiceBox cb,String agencyName)** - class constructor, initializes the class attributes with the variables passed as the argument
 
@@ -275,7 +273,7 @@ timer.schedule(task, 0, 15000);
 
 ```
 
-Private methods
+**Private methods**
 
 - **aggiorna():void** -retrieves from the database/read shard the projects and messages related to the agency that previously logged in, and also all the agencies, and updates all the specific constructs
 
