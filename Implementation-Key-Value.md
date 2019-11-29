@@ -51,7 +51,7 @@ change the connection, execute the operation, close the connection.
 
 The code below shows an example of this paradigm.
 ``` 
-   this.changeConnection(cache);
+   this.changeConnection("action_to_perform");
    try{
       // perform operations
 
@@ -124,19 +124,35 @@ Every time a new DepositoDatiLevelDb object is constructed, there are created ve
 
 When it is called DepositoDatiLevelDb's method, first of all, it is necessary to acquire the lock on the object, because there are two entities ( user and background-routine ) that share the same connection to the key-value databases, so the system needs to be sure that this operations are performed in mutual exclusion.
 ```
-// getLock code
+AtomicBoolean lock = new AtomicBoolean(false);
 
+// getLock code
+    synchronized(lock) {
+    	if(lock.get()==true)
+            try {
+    		lock.wait();
+    	    }catch(Exception e){
+            // handle exception
+            
+            }else
+    	        lock.set(true);
+    
 // freeLock code
+    synchronized(lock){
+        lock.set(false);
+        lock.notifyAll();
+    }
 ``` 
 
-If it is called a DepositoDatiLevelDb's method which want to access to the "read" shard, to retrieving datas that must to be shown to the user, the paradigma used consist on call a Connect function in order to get datas, control if datas are corrupted or empty and sequentialises them in order to prepare them to the user interface 
+If it is called a DepositoDatiLevelDb's method which want to access to the "read" shard, to retrieving datas that must to be shown to the user, the paradigma used consist on call a _Connect_ function in order to get datas, control if datas are corrupted or empty and sequentialises them in order to prepare them to the user interface. 
 
-If it is called a DepositoDatiLevelDb's method which want to access to the "insert" shard then multiple operations must be performed in order to maintains a good level of consistency:
+If it is called a DepositoDatiLevelDb's method which want to access to the "write" shards then multiple operations must be performed in order to maintains a good level of consistency:
 1. The system needs to be sure that the primaryKey of the relational model would be preserved to be unique.
-2. The system needs to write the data in the specific insert-shard.
+2. The system needs to write the data in the specific write-shard.
 3. Than the system needs to control if this insertion would change the read-shard.
 4. If it does, the system must access to the read-shard to maintain the consistency of the shards.
 
+In order to solve the point 1 problem, it is assumed that there are no rows with Id higher than 1000000 ( that is because it is assumed that in the relational database the are less than 1000000 rows for each entity, if this value will reach, the application will have to be simply updated changing this number ), so when the user want to insert new entity in insert-shard the entity will takes an Id higher than 1000000. After that, the system updates the other shards with the new entity. Doing such a thing, it is possibile to distinguish in the other shards which rows have been inserted from the user but are not copied yet in the relation database.  
 
  
     
