@@ -111,16 +111,35 @@ The routine that perform the two-phase commit will get the EntityName and the id
 - **updateSingleValue(String cache,String entityName,String primaryKey,String attribute,String newValue)**:update an attribute of entity of a shard,all specified in the arguments,with the new value 
 - **readSingleValue(String cache,String entityName,String primaryKey,String attribute)**:String- return the value of the attribute of the entity in the specified shard 
 - **readEntity(String cache,String entityName,String primaryKey)**:List<Vector<String>> - return a list of all the values belonging to the specified entity in a shard 
-- **readAllEntity(String cache,String entityName)**:List<Vector<String>> return all the values belonging to a certain type of entity in a shard 
+- **readAllEntity(String cache,String entityName)**:List<Vector<String>> return all the values belonging to a certain type of entity in a shard. 
+
 
 ### DepositoDatiLevelDb
+
 DepositoDatiLevelDb extends the DepositoDati class of the jpaConnect package. Using this method the class is able to communicate with both MySQL-Server and key-value shards using respectively the _Connect_ classes in the jpaConnect and levelDbConnect package. This is made to allow the routines that perform the two-phase commit to handle both connection using unique object.
 
 DepositoDatiLevelDb provides a set of application-dependent methods to interact with one of the shard.The classic method consists on ordering the values passed as arguments in the same way of their relative attributes, execute one of the functions provided by the Connect class and then, if needed, return the results in a way that can be interpretable by the class that called the function.
 
-Every time a new DepositoDatiLevelDb object is constructed, a new Connect-object is created and are created even vectors that contains strings of all the attribute's names of the entities stored in the key-value databases.
+Every time a new DepositoDatiLevelDb object is constructed, there are created vectors that contains strings of all the attribute's names of the entities stored in the key-value databases.
 
-When it is called a DepositoDatiLevelDb methods for retrieving values from key-value databases, the class perform always the same paradigma, consisting on control if the connection with the key-value-database is open,    
+When it is called DepositoDatiLevelDb's method, first of all, it is necessary to acquire the lock on the object, because there are two entities ( user and background-routine ) that share the same connection to the key-value databases, so the system needs to be sure that this operations are performed in mutual exclusion.
+```
+// getLock code
+
+// freeLock code
+``` 
+
+If it is called a DepositoDatiLevelDb's method which want to access to the "read" shard, to retrieving datas that must to be shown to the user, the paradigma used consist on call a Connect function in order to get datas, control if datas are corrupted or empty and sequentialises them in order to prepare them to the user interface 
+
+If it is called a DepositoDatiLevelDb's method which want to access to the "insert" shard then multiple operations must be performed in order to maintains a good level of consistency:
+1. The system needs to be sure that the primaryKey of the relational model would be preserved to be unique.
+2. The system needs to write the data in the specific insert-shard.
+3. Than the system needs to control if this insertion would change the read-shard.
+4. If it does, the system must access to the read-shard to maintain the consistency of the shards.
+
+
+ 
+    
 **Private attributes**
 
 - **conn:Connection**=null
