@@ -349,5 +349,5 @@ Public Methods:
 !["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/javaImplementation2.png)
 *Fig. 2: The picture represents the applicationMiddle package*
 
-(cliccare questo link se si è interessati a vedere questa ultima immagine ingrandita)
+(cliccare questo link se si è interessati a vedere quest'ultima immagine ingrandita)
 https://github.com/guidogagl/LSMDB/blob/master/img/javaImplementation2.png
