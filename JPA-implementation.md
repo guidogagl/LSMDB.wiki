@@ -3,7 +3,7 @@
 The software architecture-jpa shares with the software architecture-jdbc both the fact of being multi-client and the three-level structure (front-end, middleware and back-end) whose two out of three are identical (front end and middleware). What distinguishes them is the back-end level.
 In this case, in fact, the back-end, although having the same task, is made up of the following packages:
 
-- **JpAEntities** : is a software abstraction of the tables that make up the database, and as such each table involved is mapped onto a class
+- **JPAEntities** : is a software abstraction of the tables that make up the database, and as such each table involved is mapped onto a class
 - **JPAConnect** : uses the structure provided by the JPAEntities package to interact with the database
 
 ### jpaEntities package
