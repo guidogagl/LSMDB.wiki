@@ -125,21 +125,23 @@ When it is called DepositoDatiLevelDb's method, first of all, it is necessary to
 AtomicBoolean lock = new AtomicBoolean(false);
 
 // getLock code
-    synchronized(lock) {
-    	if(lock.get()==true)
-            try {
-    		lock.wait();
-    	    }catch(Exception e){
-            // handle exception
-            
-            }else
-    	        lock.set(true);
+    synchronized(lock) 
+    	{
+    		if(lock.get()==true)
+    			try 
+    		{
+    			lock.wait();
+    		}catch(Exception e) {e.printStackTrace();}
+    		else
+    			lock.set(true);
+    	}
     
 // freeLock code
-    synchronized(lock){
-        lock.set(false);
-        lock.notifyAll();
-    }
+    synchronized(lock)
+    	{
+    		lock.set(false);
+    		lock.notifyAll();
+    	}
 ``` 
 
 If it is called a DepositoDatiLevelDb's method which want to access to the "read" shard, to retrieving datas that must to be shown to the user, the paradigma used consist on call a _Connect_ function in order to get datas, control if datas are corrupted or empty and sequentialises them in order to prepare them to the user interface. 
@@ -207,7 +209,7 @@ In order to solve the point 1 problem, it is assumed that there are no rows with
 
 ### Gestore
 
-The class Gestore has the purpose of creating a "scheduler" that will execute the routine of data exchange from shards to database and viceversa, then the routine has to update the messages table, projects table and agencies box, every 30 seconds
+The class Gestore has the purpose of creating a "scheduler" that will execute the routine of data exchange from shards to database and viceversa, then the routine has to update the messages table, projects table and agencies box, every 30 seconds (this class belongs to the applicationMiddle package)
 
 Private attributes:
 
@@ -224,7 +226,7 @@ Private attributes:
 
 **Public methods**
 
-- **Gestore(DepositoDatiLevelDb d,TableProjects tp,TableMessage tm,ChoiceBox cb,String agencyName)** - class constructor, initializes the class attributes with the variables passed as the argument
+- **Gestore(DepositoDatiLevelDb d,TableProjects tp,TableMessage tm,ChoiceBox cb,String agencyName)** - class constructor, initializes the class attributes with the variables passed as the argument 
 
 - **setStatusMySql(Boolean value):void** - it initializes the Mysql_active variable with the value passed as the argument of the function
 
