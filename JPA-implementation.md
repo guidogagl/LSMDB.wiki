@@ -6,10 +6,6 @@ In this case, in fact, the back-end, although having the same task, is made up o
 - **JpAEntities** : is a software abstraction of the tables that make up the database, and as such each table involved is mapped onto a class
 - **JPAConnect** : uses the structure provided by the JPAEntities package to interact with the database
 
-!["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/switchButtons.PNG)
-*Fig. 15: The picture represents how the switch buttons will appear*
-
-
 ### jpaEntities package
 
 The JPA Entities package consists of four classes: AziendaEntity, FinanziamentoEntity, MessaggioEntity, ProgettoEntity. Each Entity represents a table that is saved in the database and each instance of an Entity represents a row of that table.
