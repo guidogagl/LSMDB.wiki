@@ -80,7 +80,12 @@ The user can decide to refuse a received message by selecting the corresponding 
 !["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/DeleteMessage.PNG)
 *Fig. 13: The picture represents how the interface will appear before deleting a received message*
 
-Finally, the user can send a new message to a company by entering a text, a stake and the id of the project to which the message refers, in their corresponding fields, and selecting the company receiving the message, Fig. 14.
+The user can send a new message to a company by entering a text, a stake and the id of the project to which the message refers, in their corresponding fields, and selecting the company receiving the message, Fig. 14.
 
 !["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/SendMessage.PNG)
 *Fig. 14: The picture represents how the interface will appear before sending a new message*
+
+Finally, only for simulative purpose, we've added two buttons, one for keyValue connection and one for mysql connection( through jpa). Setting one of them to red will cause the relative connection to go down, setting to green the viceversa.
+
+!["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/UseCaseImages/switchButtons.PNG)
+*Fig. 15: The picture represents how the switch buttons will appear*
