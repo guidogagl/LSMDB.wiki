@@ -12,7 +12,7 @@ The handle of the shards-key-value-database is performed using the following **p
 
 First of all lets to explore **lvDbConnect package**, which is formed by two classes: _Connect_ and _DepositoDatiLevelDb_.
 
-## lvDbConnect
+## lvDbConnect Package
 
 ### **Connect**
 
@@ -288,53 +288,7 @@ timer.schedule(task, 0, 15000);
 }
 
 ```
+###Java Diagram
 
-### wrapperDbs
-This is an abstract interface class which has been create to simply handle the simulation of the online-offline switch of the clusters and the MySQL-Server.
-
-Using this class the system can switch connection to databases simply assign an object of DepositoDati ( jpaConnect package ), if it want to connect only to the MySQL-Server, or an object of DepositoDatiLevelDb, to an instance of wrapperDbs in Fundracing class.
-```
-// creation of the object at the beginning ( it is assumed key-value online )
-private DepositoDati dbMySql = new DepositoDati();
-private DepositoDati dbKV=new DepositoDatiLevelDb();
-
-private wrapperDbs deposito=dbKV;
-
-// when want to switch
-deposito = dbMySql;
-```
-**Public Methods**
-- public abstract List<RowTableProjects> getProjectsWithoutStake();
-- public abstract Vector<String> getAgency(String agencyName,String password);
-- public abstract void getLock();
-- public abstract void freeLock();
-- public abstract void setAggiornamentoFatto(boolean b);
-- public abstract boolean getAggiornamentoFatto();
-- public abstract void deleteMessage(int i);
-- public abstract List<RowTableMessage> getMessages(String agencyName);
-- public abstract void updateStake(int selectedStake, String agencyName, int selectedProjectId, boolean add) ;
-- public abstract List<RowTableProjects> getProjects(String agencyName);
-- public abstract void insertProject(Vector<String>vector);
-- public abstract boolean iAmOwner(int selectedProjectId, String agencyName);
-- public abstract List<String> getListAgency();
-- public abstract void deleteMyStake(int selectedProjectId, String agencyName);
-- public abstract void deleteProject(int selectedProjectId);
-- public abstract Boolean isMyStake(String agencyName, int selectedProjectId) ;
-- public abstract int getSommaStakes(int selectedProjectID);
-- public abstract List<Vector<String>> getProject(int idProgetto);
-- public abstract void insertMessage(Vector<String>vector);
-- public abstract void close();
-- public abstract String getDescriptionProject(int selectedProjectID);
-- public abstract String getDescriptionMessage(int selectedMessageID);
-- public  abstract Vector<String> getAgency(String agencyName);
-- public abstract void insertAgency(Vector<String> val);
-- public abstract void clearCache(String name);
-- public abstract void deleteEntitiesInMysql();
-- public abstract void copyMessagesInDB(List<Vector<String>>a);
-- public abstract List<Vector<String>> getMessagesWrites();
-- public abstract  List<Vector<String>> getProjectsWrites();
-- public abstract void copyProjectAndFundsInDB(List<Vector<String>> projects,String agencyName);
-- public abstract  void readProgettoFromMySql(String agencyName);
-- public abstract void readMessaggioFromMySql(String agencyName);
-- public abstract void readAziendaFromMySql();
-
+!["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/javaImplementation3.png)
+*Fig. 2: The picture represents the  package lvDbConnect*
