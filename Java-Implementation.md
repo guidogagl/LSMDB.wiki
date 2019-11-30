@@ -341,10 +341,10 @@ Public Methods:
 - **getListAgency(): List<String>** - returns all the agencies in the database
 - **insertMessage(Vector<String>):void** - inserts in the database a new message containing the data passed as argument
 
-###Java Diagrams
+### Java Diagrams
 
 !["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/javaImplementation1.png)
-*Fig. 15: The picture represents the applicationFront package*
+*Fig. 1: The picture represents the applicationFront package*
 
 !["dominating_sets_example2"](https://github.com/guidogagl/LSMDB/blob/master/img/javaImplementation1.png)
-*Fig. 15: The picture represents the applicationMiddle package*
+*Fig. 2: The picture represents the applicationMiddle package*
