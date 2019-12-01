@@ -2,12 +2,12 @@
 
 ![SoftwareArchitectureDiagram](https://github.com/guidogagl/LSMDB/blob/master/img/softwareArchitectureKVMulti.png)
 
-As explained in the feasibility study, in this project it is decided to entirely translate the relational model into a key-value one. The bucket of key-value data will be stored on the client-side and it is implemented by the use of 4 shard, constantly updated from a routine executed by the Gestore class.
+As explained in the feasibility study, in this project it has been decided to entirely translate the relational model into a key-value one. The bucket of key-value data will be stored on the client-side into 4 shard, constantly updated from a routine executed by the Gestore class.
 
 The classes are implemented using the Java programming language and the key-value databases are implemented using the [leveldb library ported in the Java programming language.](https://github.com/dain/leveldb).
 
 The handle of the shards-key-value-database is performed using the following **packages**.
-* **lvDbConnect**: This package represent the back-end of the application and provides the system to connect himself to the leveldb databases and perform action on them.
+* **lvDbConnect**: This package represent the back-end of the application and allows the system to connect itself to the leveldb databases and perform actions on them.
 * **applicationMiddle**: The _Gestore_ class in this package provides routines to handle the two-phase commit method introduced in the feasibility study. The _wrapperDbs_ class has been created to simply handle the switch between the connection with the shards and the main server.
 
 First of all lets to explore **lvDbConnect package**, which is formed by two classes: _Connect_ and _DepositoDatiLevelDb_.
@@ -20,7 +20,7 @@ The Connect class has the purpose of hiding to the DepositoDatiLevelDb any infor
 to the connection with the shards forming the horizontal partition of the data in the database, so
 this class realizes the lower back-end level of the application.
 
-The connection and the creation between and of one specific shard is performed simply "opening" the connection to a specific file with the _createIfMissing_ option setted up.
+The creation of a connection between the client and one of the specific shard is performed simply by "opening" the connection to a specific file with the _createIfMissing_ option setted up.
 
 ```
 options.createIfMissing(true);
@@ -33,7 +33,7 @@ try {
 ```
 
 The class provides a public function allowing, depending on the name specified in the argument,
-to switch from one shard to another one, where it will be executed the action.
+to switch from one shard to another one  where it will be executed the action.
 
 ```
 this.close();
@@ -65,7 +65,7 @@ The code below shows an example of this paradigm.
    }
 ```
 
-When the _Connect's_ methods try to write on the key-value databases, they use the key-structure explained in the feasibility study, in order to do so the algorithm used is explained above:
+When the _Connect's_ methods write on one of the key-value databases, they use the key-structure explained in the feasibility study; in order to do so the algorithm used is explained below:
 ``` 
 WriteBatch batch = db.createWriteBatch();
 String primaryKey = entityName + ":" + values.get(0);
@@ -82,9 +82,9 @@ try {
        // connection close
     }
 ```
-It is used a batch to perform a write operation on the key-value database because it is important to maintains consistency from the entities stored in the key-value database with the ones stored in the MySQL server. If entity does not contains all the attributes that are necessary to store it in the relational model it is not possibile copy it in the main server, so it is better that the entity is not stored even in the key-value database ( operation failed ).
+It is used a batch to perform a write operation on the key-value database because it is important to maintains consistency from the entities stored in the key-value database with the ones stored in the MySQL server. If entity does not contains all the attributes that are necessary to store it in the relational model, it is not possibile to do the copy operation in the main server, so it's  better that the entity is not stored even in the key-value database ( operation failed ).
 
-Note that every write's operations in the key-value model is performed in the same way, independently on which shard it is looking for. The key-structure of the key-value database is always the same in every database, but the delete-shard in the feasibility study was implemented using the structure:
+Note that every write operations in the key-value model is performed in the same way, independently on which shard it is looking for. The key-structure of the key-value database is always the same in every database, but the delete-shard in the feasibility study was implemented using the structure:
 ```
 EntityName:id
 ```
@@ -114,13 +114,13 @@ The routine that perform the two-phase commit will get the EntityName and the id
 - **readAllEntity(String cache,String entityName)**:List<Vector<String>> return all the values belonging to a certain type of entity in a shard. 
 
 ### DepositoDatiLevelDb
-DepositoDatiLevelDb extends the DepositoDati class of the jpaConnect package. Using this method the class is able to communicate with both MySQL-Server and key-value shards using respectively the _Connect_ classes in the jpaConnect and levelDbConnect package. This is made to allow the routines that perform the two-phase commit to handle both connection using unique object.
+DepositoDatiLevelDb extends the DepositoDati class of the jpaConnect package. Using this method the class is able to communicate with both MySQL-Server and key-value shards using respectively the _Connect_ classes in the jpaConnect and levelDbConnect package. This is made to allow the routines that perform the two-phase commit to handle both connection using an unique object.
 
 DepositoDatiLevelDb provides a set of application-dependent methods to interact with one of the shard.The classic method consists on ordering the values passed as arguments in the same way of their relative attributes, execute one of the functions provided by the Connect class and then, if needed, return the results in a way that can be interpretable by the class that called the function.
 
 Every time a new DepositoDatiLevelDb object is constructed, there are created vectors that contains strings of all the attribute's names of the entities stored in the key-value databases.
 
-When it is called DepositoDatiLevelDb's method, first of all, it is necessary to acquire the lock on the object, because there are two entities ( user and background-routine ) that share the same connection to the key-value databases, so the system needs to be sure that this operations are performed in mutual exclusion.
+When it is called DepositoDatiLevelDb's method, first of all, it is necessary to acquire the lock on the object, because there are two entities ( user and background-routine ) that share the same connection to the key-value databases, so the system needs to be sure that the operations are performed in mutual exclusion.
 ```
 AtomicBoolean lock = new AtomicBoolean(false);
 
@@ -144,7 +144,7 @@ AtomicBoolean lock = new AtomicBoolean(false);
     	}
 ``` 
 
-If it is called a DepositoDatiLevelDb's method which want to access to the "read" shard, to retrieving datas that must to be shown to the user, the paradigma used consist on call a _Connect_ function in order to get datas, control if datas are corrupted or empty and sequentialises them in order to prepare them to the user interface. 
+If it is called a DepositoDatiLevelDb's method which want to access to the "read" shard  to retrieve the datas that must be shown to the user, the paradigma used consists on calling a _Connect_ function in order to get datas, controlling if datas are corrupted or empty and then sequentialising them in order to prepare them to the user interface. 
 
 If it is called a DepositoDatiLevelDb's method which want to access to the "write" shards then multiple operations must be performed in order to maintains a good level of consistency:
 1. The system needs to be sure that the primaryKey of the relational model would be preserved to be unique.
@@ -209,7 +209,7 @@ In order to solve the point 1 problem, it is assumed that there are no rows with
 
 ### Gestore
 
-The class Gestore has the purpose of creating a "scheduler" that will execute the routine of data exchange from shards to database and viceversa, then the routine has to update the messages table, projects table and agencies box, every 30 seconds (this class belongs to the applicationMiddle package)
+The class Gestore has the purpose of creating a "scheduler" that will execute the routine of data exchange from shards to database and viceversa; then the routine has to update the messages table, projects table and agencies box, every 60 seconds (this class belongs to the applicationMiddle package)
 
 Private attributes:
 
