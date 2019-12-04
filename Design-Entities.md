@@ -1,5 +1,3 @@
-# Design entities
-
 ## Entities in the system
 Analyzing the lifecycle of our application and its use cases, one may identify the following as the most poignant components of the system:
 * **Azienda**: it represents the _agencies_ using the application and interacting in the network.
