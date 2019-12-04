@@ -225,49 +225,7 @@ The usual getter and setter methods are provided.
 
 Let us note that with regard to the messages received from each company, to get the list, we should still access the database and get, in addition to the desired list, all the other information about the company (useless for updating the table Message Table). So we prefer to access the database, using the name of the company that has logged in, rather than bring with us unnecessary information and update it constantly.
 
-## SQL modelization
-
-From the syntax of the JPA implementation of the entities, it is quite natural to extrapolate the scheme of the corresponding ER scheme from the system at hand:
-
-![ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/ER.png)
-
-Feature analysis brings to define the following keys for each table:
-
-**1) Agenzia**
-
-- **nomeAzienda** - each company is supposed to have a different name.
-- **cap**
-- **indirizzo** 
-- **password** 
-- **urlLogo** - represents the reference (relative or absolute) to the company logo that is displayed in the application.
-- **urlSito** - represents the reference to the company's website.
-
-**2) Progetto**
-- **id** -  primary key, uniquely identifies the project in the database
-- **budget** - sum of money that the company that creates the project wants to obtain through the application to finance the entire project.
-- **descrizione** - description of the project
-- **nome** - name of the project. It is assigned by the company that creates it ( there may be several projects with the same name )
-- **azienda_id** - name (companyName) of the company that created the project. It is a _foreign key_.
-
-**3) FinanziamentoEntity**
-
-- **id** -  primary key, uniquely identifies the funding.
-- **budget** - amount of money that the financing company has decided to invest in the financed project.
-- **azienda** - name (nameCompany) of the company that created the financing. It is a foreign key.
-- **progetto** - identification ( id ) of the project to be financed. It is a foreign key.
-
-**4) FinanziamentoEntity**
-
-   * id -  primary key, uniquely identifies the message in the database.
-   * mittente - name of the agency (companyName) that writes (creates) the message. It is a foreign key.
-   * destinatario - name of the company (companyName) receiving the message. It is a foreign key.
-   * progetto - identification ( id ) of the project for which you intend to apply for funding through the message. It is a foreign key.
-   *  testo - textual description of the message
-   *  stake - the amount of money required to finance the project that is the subject of the message.
-   *  data - date the message was sent.
-
-
-Which, after carefully anaklysing, the features analysed above for each _table_, brings us to this JPA-oriented implementation:
+The features analysed above for each _table_, brings us to this JPA-oriented implementation:
 
 ![JPA ER diagram](https://github.com/guidogagl/LSMDB/blob/master/img/JPA_ER_Diagram.png)
 
