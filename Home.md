@@ -5,10 +5,9 @@ There are listed the steps of the final documentation of the workgroup 1 from th
 3. [Actors and Requirements](https://github.com/guidogagl/LSMDB/wiki/Actors-and-Requirements)
 4. [UML Diagram of Use Cases](https://github.com/guidogagl/LSMDB/wiki/UML-Diagram-of-Use-Cases)
 5. [UML Diagram of Analysis Classes](https://github.com/guidogagl/LSMDB/blob/master/img/classiDiAnalisi.png)
-6. [Entities Design](https://github.com/guidogagl/LSMDB/wiki/Entities-Design)
-7. [Implementation](https://github.com/guidogagl/LSMDB/wiki/Implementation)
+6. [JPA Entities Design](https://github.com/guidogagl/LSMDB/wiki/Design-Entities), [JPA Implementation](https://github.com/guidogagl/LSMDB/wiki/JPA-implementation) and the finally  [Database Structure](https://github.com/guidogagl/LSMDB/wiki/Database-Structure)
+7. [Java Implementation](https://github.com/guidogagl/LSMDB/wiki/Java-Implementation)
 8. [Manual of Usage](https://github.com/guidogagl/LSMDB/wiki/Manual-of-Usage)
-9. [Database Structure)(https://github.com/guidogagl/LSMDB/wiki/Database-Structure)
 
 Finally a [feasibility study](https://github.com/guidogagl/LSMDB/wiki/Feasibility-Study) was produced, concerning the possibility of translating the data model to a key-value model and a possible [implementation](https://github.com/guidogagl/LSMDB/wiki/Implementation-Key-Value).
 
